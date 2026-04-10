@@ -1,0 +1,86 @@
+using Microsoft.AspNetCore.Mvc;
+using EquityYouthApp.DTOs;
+using EquityYouthApp.Models;
+using EquityYouthApp.Data;
+
+[ApiController]
+[Route("api/nationalities")]
+public class NationalityController : ControllerBase
+{
+    private readonly AppDbContext _context;
+
+    public NationalityController(AppDbContext context)
+    {
+        _context = context;
+    }
+
+    // ===========================
+    // Ajouter une nationalité
+    // ===========================
+    [HttpPost]
+    public IActionResult Create([FromBody] NationalityFromDto dto)
+    {
+        if (!ModelState.IsValid)
+            return BadRequest(ModelState);
+
+        // Vérifier si la nationalité existe déjà
+        if (_context.Nationalities.Any(n => n.NationalityName == dto.nationalityName))
+            return Conflict(new { message = "Nationality already exists." });
+
+        var nationality = new Nationality
+        {
+            NationalityName = dto.nationalityName
+        };
+
+        _context.Nationalities.Add(nationality);
+        _context.SaveChanges();
+
+        return Ok(new { message = "Nationality created successfully", nationalityId = nationality.NationalityId });
+    }
+
+    // ===========================
+    // Récupérer toutes les nationalités
+    // ===========================
+    [HttpGet]
+    public IActionResult GetAll()
+    {
+        var nationalities = _context.Nationalities
+            .Select(n => new
+            {
+                n.NationalityId,
+                n.NationalityName,
+                EntrepreneurCount = n.Entrepreneurs.Count
+            })
+            .ToList();
+
+        return Ok(nationalities);
+    }
+
+    // ===========================
+    // Récupérer une nationalité par ID
+    // ===========================
+    [HttpGet("{id}")]
+    public IActionResult GetById(Guid id)
+    {
+        var nationality = _context.Nationalities
+            .Where(n => n.NationalityId == id)
+            .Select(n => new
+            {
+                n.NationalityId,
+                n.NationalityName,
+                Entrepreneurs = n.Entrepreneurs.Select(e => new
+                {
+                    e.EntrepreneurId,
+                    e.FirstName,
+                    e.LastName,
+                    e.Nickname
+                })
+            })
+            .FirstOrDefault();
+
+        if (nationality == null)
+            return NotFound(new { message = "Nationality not found." });
+
+        return Ok(nationality);
+    }
+}

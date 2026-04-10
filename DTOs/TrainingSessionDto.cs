@@ -1,0 +1,43 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace EquityYouthApp.DTOs
+{
+    public class TrainingSessionDto : IValidatableObject
+    {
+        [Required(ErrorMessage = "Training module is required.")]
+        public Guid TrainingModuleId { get; set; }
+
+        [Required(ErrorMessage = "Start date is required.")]
+        public DateOnly StartDate { get; set; }
+
+        [Required(ErrorMessage = "End date is required.")]
+        public DateOnly EndDate { get; set; }
+
+        [Required(ErrorMessage = "Start time is required.")]
+        public TimeSpan StartTime { get; set; }
+
+        [Required(ErrorMessage = "End time is required.")]
+        public TimeSpan EndTime { get; set; }
+
+        [MaxLength(150, ErrorMessage = "Location cannot exceed 150 characters.")]
+        public string? Location { get; set; }
+
+        // Validation personnalisée
+        public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+        {
+            if (EndDate < StartDate)
+            {
+                yield return new ValidationResult(
+                    "End date must be after start date.",
+                    new[] { nameof(EndDate), nameof(StartDate) });
+            }
+
+            if (EndDate == StartDate && EndTime <= StartTime)
+            {
+                yield return new ValidationResult(
+                    "End time must be after start time when start and end dates are the same.",
+                    new[] { nameof(EndTime), nameof(StartTime) });
+            }
+        }
+    }
+}

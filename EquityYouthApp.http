@@ -1,0 +1,6 @@
+@EquityYouthApp_HostAddress = http://localhost:8586
+
+GET {{EquityYouthApp_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
