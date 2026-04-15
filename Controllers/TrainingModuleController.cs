@@ -24,7 +24,7 @@ public class TrainingModuleController : ControllerBase
         if (!ModelState.IsValid)
             return BadRequest(ModelState);
 
-        var StatusId = Guid.Parse("7f8c1de3-396d-4774-a408-342ac008bb04");
+        var StatusId = Guid.Parse("7f8f81d7-6530-48be-a6ab-6151d23f54e0");
 
         // Vérifier si le module existe déjà (par titre)
         if (_context.TrainingModules.Any(t => t.TrainingTitle == dto.title))
@@ -52,6 +52,9 @@ public class TrainingModuleController : ControllerBase
     [HttpGet]
     public IActionResult GetAll()
     {
+        var InitiatedStatusId = Guid.Parse("7f8f81d7-6530-48be-a6ab-6151d23f54e0");
+        var InProgressId = Guid.Parse("7f8c1de3-396d-4774-a408-342ac008bb04");
+
         var modules = _context.TrainingModules
             .Select(t => new
             {
@@ -59,10 +62,14 @@ public class TrainingModuleController : ControllerBase
                 t.TrainingTitle,
                 t.UnitOfTime,
                 t.Duration,
+                t.TrainingStatusId,
                 t.Description,
-                Statut = t.TrainingStatusId == Guid.Parse("7f8c1de3-396d-4774-a408-342ac008bb04") 
-                    ? "En cours" 
-                    : "Terminée"
+
+                Status = t.TrainingStatusId == InitiatedStatusId
+                    ? "Initiated"
+                    : t.TrainingStatusId == InProgressId
+                        ? "In Progress"
+                        : "Completed"
             })
             .ToList();
 
@@ -75,6 +82,9 @@ public class TrainingModuleController : ControllerBase
     [HttpGet("{id}")]
     public IActionResult GetById(Guid id)
     {
+        var InitiatedStatusId = Guid.Parse("7f8f81d7-6530-48be-a6ab-6151d23f54e0");
+        var InProgressId = Guid.Parse("7f8c1de3-396d-4774-a408-342ac008bb04");
+
         var module = _context.TrainingModules
             .Where(t => t.TrainingModuleId == id)
             .Select(t => new
@@ -83,10 +93,14 @@ public class TrainingModuleController : ControllerBase
                 t.TrainingTitle,
                 t.UnitOfTime,
                 t.Duration,
+                t.TrainingStatusId,
                 t.Description,
-                Statut = t.TrainingStatusId == Guid.Parse("7f8c1de3-396d-4774-a408-342ac008bb04") 
-                ? "En cours" 
-                : "Terminée"
+
+                Status = t.TrainingStatusId == InitiatedStatusId
+                    ? "Initiated"
+                    : t.TrainingStatusId == InProgressId
+                        ? "In Progress"
+                        : "Completed"
             })
             .FirstOrDefault();
 
@@ -99,6 +113,9 @@ public class TrainingModuleController : ControllerBase
     [HttpGet("{id}/entrepreneurs")]
     public async Task<IActionResult> GetTrainingModuleWithEntrepreneurs(Guid id)
     {
+        var InitiatedStatusId = Guid.Parse("7f8f81d7-6530-48be-a6ab-6151d23f54e0");
+        var InProgressId = Guid.Parse("7f8c1de3-396d-4774-a408-342ac008bb04");
+
         var module = await _context.TrainingModules
             .Where(m => m.TrainingModuleId == id)
             .Select(m => new
@@ -106,11 +123,17 @@ public class TrainingModuleController : ControllerBase
                 m.TrainingModuleId,
                 m.TrainingTitle,
                 m.Description,
-                Statut = m.TrainingStatusId == Guid.Parse("7f8c1de3-396d-4774-a408-342ac008bb04")
-                    ? "En cours"
-                    : "Terminée",
+                m.TrainingStatusId,
+
+                Status = m.TrainingStatusId == InitiatedStatusId
+                    ? "Initiated"
+                    : m.TrainingStatusId == InProgressId
+                        ? "In Progress"
+                        : "Completed",
+
                 m.UnitOfTime,
                 m.Duration,
+
                 TrainingSessions = m.TrainingSessions
                     .Select(ts => new
                     {
@@ -120,13 +143,16 @@ public class TrainingModuleController : ControllerBase
                         ts.StartTime,
                         ts.EndTime,
                         ts.Location,
+
                         Entrepreneurs = ts.EntrepreneurTrainingSessions
                             .Select(et => new
                             {
                                 et.Entrepreneur.EntrepreneurId,
                                 et.Entrepreneur.FirstName,
                                 et.Entrepreneur.LastName,
-                                et.Entrepreneur.GenderEntrepreneur
+                                et.Entrepreneur.GenderEntrepreneur,
+                                et.Entrepreneur.PhoneNumber,
+                                et.Entrepreneur.EmailEntrepreneur
                             })
                             .OrderBy(e => e.FirstName)
                             .ToList()
@@ -139,5 +165,42 @@ public class TrainingModuleController : ControllerBase
             return NotFound("Training module not found.");
 
         return Ok(module);
+    }
+
+    [HttpPatch("{id}")]
+    public async Task<IActionResult> UpdateTrainingStatus(Guid id, [FromBody] UpdateTrainingDto dto)
+    {
+        if (!ModelState.IsValid)
+            return BadRequest(ModelState);
+
+        // Vérifier si le module existe
+        var trainingModule = await _context.TrainingModules
+            .FirstOrDefaultAsync(t => t.TrainingModuleId == id);
+
+        if (trainingModule == null)
+            return NotFound($"Training module with ID {id} not found.");
+
+        // Vérifier si le statut existe
+        var statusExists = await _context.TrainingStatuses
+            .AnyAsync(s => s.TrainingStatusId == dto.TrainingStatusId);
+
+        if (!statusExists)
+            return BadRequest($"Training status with ID {dto.TrainingStatusId} does not exist.");
+
+        // Mise à jour
+        
+        trainingModule.TrainingStatusId = dto.TrainingStatusId;
+        trainingModule.Duration = dto.Duration;
+        trainingModule.MaximumParticipantTrainingModule = dto.MaximumParticipantTrainingModule;
+        trainingModule.UpdatedAt = DateTime.UtcNow;
+
+        await _context.SaveChangesAsync();
+
+        return Ok(new
+        {
+            message = "Training status updated successfully",
+            trainingModuleId = trainingModule.TrainingModuleId,
+            newStatusId = trainingModule.TrainingStatusId
+        });
     }
 }

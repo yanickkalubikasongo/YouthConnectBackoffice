@@ -13,7 +13,8 @@ namespace EquityYouthApp.Models
         public string WorkshopStatusName { get; set; } = string.Empty;
         public ICollection<Workshop> Workshops { get; set; } = new List<Workshop>();
 
-        public DateOnly ? CreatedAt { get; set; } = null;
+        [Required]
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime ? UpdatedAt { get; set; } = null;
     }
 }

@@ -35,49 +35,108 @@ namespace EquityYouthApp.Controllers
             return Ok(attendance);
         }
 
-        [HttpPost]
-        public async Task<ActionResult> Create([FromBody] WorkshopAttendanceFromDto dto)
+        [HttpPost("record-or-update-multiple")]
+        public async Task<ActionResult> CreateOrUpdateMultiple([FromBody] WorkshopAttendanceBatchDto dto)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            // Vérifier si l'entrepreneur est inscrit à ce workshop
-            var isRegistered = await _context.EntrepreneurWorkshopSessions
-                .AnyAsync(x =>
-                    x.EntrepreneurId == dto.entrepreneurId &&
-                    x.WorkshopSessionId == dto.workshopId
-                );
+            if (dto.WorkshopSessionId == Guid.Empty || dto.Attendances == null || !dto.Attendances.Any())
+                return BadRequest("Invalid workshop session or attendances list.");
 
-            if (!isRegistered)
+            if (dto.Date > DateTime.UtcNow)
+                return BadRequest("Attendance date cannot be in the future.");
+
+            // 🔎 Vérifier existence workshop session
+            var workshop = await _context.WorkshopSessions
+                .Include(w => w.EntrepreneurWorkshopSessions)
+                .FirstOrDefaultAsync(w => w.WorkshopSessionId == dto.WorkshopSessionId);
+
+            if (workshop == null)
+                return NotFound("Workshop session not found.");
+
+            var results = new List<object>();
+
+            foreach (var item in dto.Attendances)
             {
-                return BadRequest("Entrepreneur is not registered for this workshop.");
+                if (item.EntrepreneurId == Guid.Empty)
+                {
+                    results.Add(new
+                    {
+                        item.EntrepreneurId,
+                        Status = "Error",
+                        Message = "Invalid Entrepreneur ID"
+                    });
+                    continue;
+                }
+
+                // 🔎 Vérifier inscription
+                var isRegistered = await _context.EntrepreneurWorkshopSessions
+                    .AnyAsync(x =>
+                        x.EntrepreneurId == item.EntrepreneurId &&
+                        x.WorkshopSessionId == dto.WorkshopSessionId
+                    );
+
+                if (!isRegistered)
+                {
+                    results.Add(new
+                    {
+                        item.EntrepreneurId,
+                        Status = "Error",
+                        Message = "Not registered"
+                    });
+                    continue;
+                }
+
+                var minutes = item.IsPresent ? item.Minutes : 0;
+
+                // 🔎 Vérifier existence attendance (upsert)
+                var existing = await _context.WorkshopSessionAttendances
+                    .FirstOrDefaultAsync(a =>
+                        a.EntrepreneurId == item.EntrepreneurId &&
+                        a.WorkshopSessionId == dto.WorkshopSessionId &&
+                        a.Date.Date == dto.Date.Date
+                    );
+
+                if (existing != null)
+                {
+                    // ✏️ UPDATE
+                    existing.IsPresent = item.IsPresent;
+                    existing.Minutes = minutes;
+                    existing.Date = dto.Date;
+                    existing.UpdatedAt = DateTime.UtcNow;
+
+                    results.Add(new
+                    {
+                        item.EntrepreneurId,
+                        Status = "Updated",
+                        Message = "Updated successfully"
+                    });
+                }
+                else
+                {
+                    // ➕ CREATE
+                    var attendance = new WorkshopSessionAttendance
+                    {
+                        AttendanceId = Guid.NewGuid(),
+                        EntrepreneurId = item.EntrepreneurId,
+                        WorkshopSessionId = dto.WorkshopSessionId,
+                        IsPresent = item.IsPresent,
+                        Minutes = minutes,
+                        Date = dto.Date,
+                        CreatedAt = DateOnly.FromDateTime(DateTime.UtcNow)
+                    };
+
+                    _context.WorkshopSessionAttendances.Add(attendance);
+
+                    results.Add(new
+                    {
+                        item.EntrepreneurId,
+                        Status = "Created",
+                        Message = "Created successfully"
+                    });
+                }
             }
-
-            // Vérifier doublon (même jour)
-            var existingAttendance = await _context.WorkshopSessionAttendances
-                .FirstOrDefaultAsync(a =>
-                    a.EntrepreneurId == dto.entrepreneurId &&
-                    a.WorkshopSessionId == dto.workshopId &&
-                    a.Date.Date == dto.date.Date
-                );
-
-            if (existingAttendance != null)
-            {
-                return Conflict("Attendance has already been marked for this day.");
-            }
-
-            var attendance = new WorkshopSessionAttendance
-            {
-                AttendanceId = Guid.NewGuid(),
-                EntrepreneurId = dto.entrepreneurId,
-                WorkshopSessionId = dto.workshopId,
-                IsPresent = dto.isPresent,
-                Date = dto.date,
-                Minutes = dto.minutes,
-                CreatedAt = DateTime.UtcNow  
-            };
-
-            _context.WorkshopSessionAttendances.Add(attendance);
 
             try
             {
@@ -88,7 +147,7 @@ namespace EquityYouthApp.Controllers
                 return StatusCode(500, ex.InnerException?.Message ?? ex.Message);
             }
 
-            return CreatedAtAction(nameof(GetById), new { id = attendance.AttendanceId }, attendance);
+            return Ok(results);
         }
     }
 }

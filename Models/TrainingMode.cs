@@ -13,7 +13,8 @@ namespace EquityYouthApp.Models
         public string TrainingModeName { get; set; } = string.Empty;
         public ICollection<EntrepreneurTrainingSession> EntrepreneurTrainingSessions { get; set; } = new List<EntrepreneurTrainingSession>();
 
-        public DateOnly ? CreatedAt { get; set; } = null;
+        [Required]
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime ? UpdatedAt { get; set; } = null;
     }
 }

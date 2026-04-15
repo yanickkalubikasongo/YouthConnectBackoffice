@@ -73,7 +73,6 @@ public class NationalityController : ControllerBase
                     e.EntrepreneurId,
                     e.FirstName,
                     e.LastName,
-                    e.Nickname
                 })
             })
             .FirstOrDefault();

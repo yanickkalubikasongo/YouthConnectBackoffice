@@ -21,7 +21,7 @@ namespace EquityYouthApp.Models
         [JsonIgnore]
         public Province Province { get; set; } = null!;    
         [Required]
-        public DateTime CreatedAt { get; set; } = DateTime.Now;
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime ? UpdatedAt { get; set; } = null;
     }
 }

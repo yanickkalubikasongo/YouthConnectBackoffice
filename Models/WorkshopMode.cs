@@ -12,9 +12,8 @@ namespace EquityYouthApp.Models
         [Required, MaxLength(10)]
         public string WorkshopModeName { get; set; } = string.Empty;
 
- //       public ICollection<EntrepreneurWorkshop> Entrepreneurs { get; set; } = new List<EntrepreneurWorkshop>();
-
-        public DateOnly ? CreatedAt { get; set; } = null;
+        public ICollection<EntrepreneurWorkshopSession> EntrepreneurWorkshopSessions { get; set; } = new List<EntrepreneurWorkshopSession>();
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime ? UpdatedAt { get; set; } = null;
     }
 }

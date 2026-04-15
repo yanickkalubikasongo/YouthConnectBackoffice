@@ -11,9 +11,10 @@ namespace EquityYouthApp.Models
 
         [Required, MaxLength(30)]
         public string EntrepreneurStatusName { get; set; } = string.Empty;
-        public ICollection<Entrepreneur> Entrepreneurs { get; set; } = new List<Entrepreneur>();
+        public ICollection<EntrepreneurEntrepreneurStatus> Entrepreneurs { get; set; } = new List<EntrepreneurEntrepreneurStatus>();
         
-        public DateOnly ? CreatedAt { get; set; } = null;
+        [Required]
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime ? UpdatedAt { get; set; } = null;
     }
 

@@ -11,9 +11,11 @@ namespace EquityYouthApp.Models
 
         [Required, MaxLength(30)]
         public string ProjectStatusName { get; set; } = string.Empty;
-        public ICollection<FundingProposal> FundingProposals { get; set; } = new List<FundingProposal>();
 
-        public DateOnly ? CreatedAt { get; set; } = null;
+        public ICollection<FundingProposalProjectStatus> FundingProposalProjectStatuses { get; set; } = new List<FundingProposalProjectStatus>();
+
+        [Required]
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime ? UpdatedAt { get; set; } = null;
     }
 }

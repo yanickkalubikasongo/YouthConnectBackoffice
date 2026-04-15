@@ -22,9 +22,8 @@ namespace EquityYouthApp.Models
 
         [MaxLength(30)]
         public string TaxNumber { get; set; } = string.Empty;
-
-        [Required, MaxLength(250)]
-        public string CompanyAddress { get; set; } = string.Empty;
+        public Guid LocationId { get; set; }
+        public Location Location { get; set; } = null!;
 
         [Required, MaxLength(30)]
         public string AddressReference { get; set; } = string.Empty;

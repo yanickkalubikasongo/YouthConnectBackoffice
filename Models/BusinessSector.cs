@@ -10,7 +10,8 @@ namespace EquityYouthApp.Models
         [Required, MaxLength(15)]
         public string SectorName { get; set; } = string.Empty;
        
-        public DateOnly ?CreatedAt { get; set; } = null;
+        [Required]
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime ? UpdatedAt { get; set; } = null;
         public ICollection<Company> Companies { get; set; } = new List<Company>();
     }

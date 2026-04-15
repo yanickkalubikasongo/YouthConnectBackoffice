@@ -23,9 +23,10 @@ Log.Logger = new LoggerConfiguration()
 
 builder.Host.UseSerilog();
 
-// =======================
+// =================================
 // CONTROLLERS + JSON + MODEL BINDER
-// =======================
+// =================================
+
 builder.Services.AddControllers(options =>
 {
     // Binder global (form-data, query)
@@ -88,6 +89,15 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
 );
 
+builder.Services.AddScoped<EmailService>();
+
+builder.Services.Configure<NotificationSettings>(
+    builder.Configuration.GetSection("NotificationService"));
+
+builder.Services.AddHttpClient<NotificationService>();
+builder.Services.AddScoped<NotificationService>();
+
+
 // =======================
 // CORS
 // =======================
@@ -144,15 +154,6 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             }
         };
     });
-
-// =======================
-// AUTHORIZATION
-// =======================
-builder.Services.AddAuthorization(options =>
-{
-    options.AddPolicy("BankInsurance", policy =>
-        policy.RequireClaim("scope", "BankInsurance:BankInsurance"));
-});
 
 // =======================
 // BUILD

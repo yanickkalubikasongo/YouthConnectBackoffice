@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+/*using Microsoft.AspNetCore.Mvc;
 using EquityYouthApp.Models;
 using Microsoft.EntityFrameworkCore;
 using EquityYouthApp.Data;
@@ -53,13 +53,13 @@ public class DashboardController : ControllerBase
 
         var countFundingProposals = _context.FundingProposals
             .Count(fp => fp.ProjectStatusId == statusId);
-  /*      
+        
         var TrainedParticipants = await _context.Entrepreneurs
             .CountAsync(e => 
                 e.EntrepreneurTrainingSessions.Any() 
                 || 
                 e.EntrepreneurWorkshops.Any()
-            );*/
+            );
 
         return Ok(new 
         {
@@ -76,8 +76,8 @@ public class DashboardController : ControllerBase
             TotalFundingProposalsApproved = countFundingProposals//, // Total projets approuvés
  //           TotalTrainedParticipants = TrainedParticipants // le nombre des participants dans la formation (participation d'au-moins un atelier ou formation)
         });
-    }
-
+    }*/
+/*
     [HttpGet("training-management")]
     public async Task<IActionResult> TrainingManagement()
     {
@@ -108,7 +108,8 @@ public class DashboardController : ControllerBase
             TotalMinutes = totalMinutes // Totale des minutes de formation
 
         });
-    }
+    }*/
+/*
     [HttpGet("funding-proposal")]
     public async Task<IActionResult> FundingProposal()
     {
@@ -136,8 +137,8 @@ public class DashboardController : ControllerBase
             TotalUnderReview = totalUnderReview, // Total en revision
             TotalRequestedAmount = totalRequestedAmount // Somme des montants approuvé
         });
-    }
-
+    }*/
+/*
     [HttpGet("career-workshop")]
     public async Task<IActionResult> Careerworkshops()
     {
@@ -166,8 +167,8 @@ public class DashboardController : ControllerBase
             TotalCompletedWorkshops = totalCompletedWorkshops, // Total terminé
             TotalOngoingWorkshops = totalOngoingWorkshops // Total en cours
         });
-    }
-
+    }*/
+/*
     [HttpGet("gender")]
     public async Task<IActionResult> totalByGender()
     {
@@ -197,7 +198,7 @@ public class DashboardController : ControllerBase
             TotalByGender = totalByGender, // Total des aspirants entrepreneurs par genre
             TopProvinces = topProvinces // Top 8 des provinces
         });
-    }
+    }*/
 /*
     [HttpGet("youth-development")]
     public async Task<IActionResult> YouthDevelopment()
@@ -232,4 +233,4 @@ public class DashboardController : ControllerBase
             TrainingModules = modulesWithCounts
         });
     }*/
-}
+//}

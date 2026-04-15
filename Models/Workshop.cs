@@ -24,12 +24,12 @@ namespace EquityYouthApp.Models
         [ForeignKey(nameof(WorkshopStatusId))]
         [JsonIgnore]
         public WorkshopStatus WorkshopStatus { get; set; } = null!;
-        public short Duration { get; set; }
+        public int Duration { get; set; }
 
         [Range(1, 255)]
         public byte MaximumParticipantWorkshop { get; set; }
         public ICollection<EntrepreneurWorkshopSession> EntrepreneurWorkshopSessions { get; set; } = new List<EntrepreneurWorkshopSession>();
-        public DateTime ? CreatedAt { get; set; } = null;
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime ? UpdatedAt { get; set; } = null;
     }
 }

@@ -13,7 +13,7 @@ namespace EquityYouthApp.Models
         public string BankName { get; set; } = string.Empty;
 
         [Required]
-        public DateTime CreatedAt { get; set; } = DateTime.Now;
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime ? UpdatedAt { get; set; } = null;
 
         public ICollection<Company> Companies { get; set; } = new List<Company>();

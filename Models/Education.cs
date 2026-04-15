@@ -13,7 +13,8 @@ namespace EquityYouthApp.Models
         public string EducationName { get; set; } = string.Empty;
         public ICollection<Entrepreneur> Entrepreneurs { get; set; } = new List<Entrepreneur>();
 
-        public DateOnly ? CreatedAt { get; set; } = null;
+        [Required]
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateOnly ? UpdatedAt { get; set; } = null;
     }
 }

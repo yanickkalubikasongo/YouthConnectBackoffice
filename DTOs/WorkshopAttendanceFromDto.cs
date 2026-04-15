@@ -2,21 +2,25 @@ using System.ComponentModel.DataAnnotations;
 
 namespace EquityYouthApp.DTOs
 {
-    public class WorkshopAttendanceFromDto
+    public class WorkshopAttendanceBatchDto
     {
-        [Required(ErrorMessage = "Entrepreneur Id is required")]
-        public Guid entrepreneurId { get; set; }
-
-        [Required(ErrorMessage = "Workshop Id is required")]
-        public Guid workshopId { get; set; }
+        [Required]
+        public Guid WorkshopSessionId { get; set; }
 
         [Required]
-        public bool isPresent { get; set; } = false;
+        public DateTime Date { get; set; }
 
-        [Required(ErrorMessage = "Date is required")]
-        public DateTime date { get; set; }
+        public List<WorkshopAttendanceItemDto> Attendances { get; set; } = new();
+    }
 
-        [Required(ErrorMessage = "Minutes is required")]
-        public short minutes { get; set; }
+    public class WorkshopAttendanceItemDto
+    {
+        [Required]
+        public Guid EntrepreneurId { get; set; }
+
+        [Required]
+        public bool IsPresent { get; set; }
+
+        public int Minutes { get; set; } = 0;
     }
 }

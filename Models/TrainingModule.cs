@@ -32,7 +32,8 @@ namespace EquityYouthApp.Models
 
         public ICollection<TrainingSession> TrainingSessions { get; set; } = new List<TrainingSession>();
 
-        public DateTime ? CreatedAt { get; set; } = null;
+        [Required]
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime ? UpdatedAt { get; set; } = null;
     }
 }

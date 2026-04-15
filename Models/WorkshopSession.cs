@@ -35,10 +35,8 @@ namespace EquityYouthApp.Models
         public string? Location { get; set; }
 
         // Relation avec les participants (entrepreneurs ou autre)
-        public ICollection<EntrepreneurWorkshopSession> EntrepreneurWorkshopSessions { get; set; } 
-            = new List<EntrepreneurWorkshopSession>();
-
-        public DateTime? CreatedAt { get; set; } = null;
+        public ICollection<EntrepreneurWorkshopSession> EntrepreneurWorkshopSessions { get; set; } = new List<EntrepreneurWorkshopSession>();
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime? UpdatedAt { get; set; } = null;
     }
 }

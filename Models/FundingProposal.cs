@@ -34,11 +34,7 @@ namespace EquityYouthApp.Models
         [JsonIgnore]
         public Entrepreneur Entrepreneur { get; set; } = null!;
 
-        [Required]
-        public Guid ProjectStatusId { get; set; }
-        [ForeignKey(nameof(ProjectStatusId))]
-        [JsonIgnore]
-        public ProjectStatus ProjectStatus { get; set; } = null!;
+        public ICollection<FundingProposalProjectStatus> FundingProposalProjectStatuses { get; set; } = new List<FundingProposalProjectStatus>();
 
         public DateTime ? CreatedAt { get; set; } = null;
         public DateTime ? UpdatedAt { get; set; } = null;

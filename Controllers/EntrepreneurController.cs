@@ -1,66 +1,21 @@
-using Microsoft.AspNetCore.Mvc;
+/*using Microsoft.AspNetCore.Mvc;
 using EquityYouthApp.DTOs;
 using EquityYouthApp.Models;
 using EquityYouthApp.Data;
 using Microsoft.EntityFrameworkCore;
+using EquityYouthApp.Services;
 
 [ApiController]
 [Route("api/entrepreneurs")]
 public class EntrepreneurController : ControllerBase
 {
     private readonly AppDbContext _context;
+    private readonly NotificationService _notificationService;
 
-    public EntrepreneurController(AppDbContext context)
+    public EntrepreneurController(AppDbContext context, NotificationService notificationService)
     {
         _context = context;
-    }
-
-    [HttpPost("training-module-attendance")]
-    public async Task<IActionResult> TrainingSessionAttendance([FromBody] TrainingModuleAttendanceFromDto dto)
-    {
-        // Validation automatique grâce à [ApiController] + [Required]
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
-        // Vérifier que l'entrepreneur existe
-        var entrepreneur = await _context.Entrepreneurs
-            .FirstOrDefaultAsync(e => e.EntrepreneurId == dto.entrepreneurId);
-        if (entrepreneur == null)
-            return NotFound($"Entrepreneur with Id {dto.entrepreneurId} not found.");
-
-        // Vérifier que le module de formation existe
-        var module = await _context.TrainingModules
-            .FirstOrDefaultAsync(tm => tm.TrainingModuleId == dto.trainingModuleId);
-        if (module == null)
-            return NotFound($"Training module with Id {dto.trainingModuleId} not found.");
-
-        // Vérifier que l'entrepreneur est inscrit à ce module
-        var enrollment = await _context.EntrepreneurTrainingSessions
-            .FirstOrDefaultAsync(etm => etm.EntrepreneurId == dto.entrepreneurId 
-                                        && etm.TrainingSessionId == dto.trainingModuleId);
-        if (enrollment == null)
-            return BadRequest("Entrepreneur is not enrolled in this training module.");
-
-        // Créer la présence
-        var attendance = new TrainingSessionAttendance
-        {
-            EntrepreneurId = dto.entrepreneurId,
-            TrainingSessionId = dto.trainingModuleId,
-            IsPresent = dto.isPresent,
-            Date = dto.date,
-            Minutes = dto.minutes,
-            EntrepreneurTrainingSession = enrollment // Relation obligatoire, non-nullable
-        };
-
-        // Ajouter et sauvegarder
-        _context.Set<TrainingSessionAttendance>().Add(attendance);
-        await _context.SaveChangesAsync();
-
-        return Ok(new 
-        { 
-            Message = "Attendance recorded successfully.", 
-            attendanceId = attendance.AttendanceId 
-        });
+        _notificationService = notificationService;
     }
 
     [HttpPost]
@@ -71,22 +26,20 @@ public class EntrepreneurController : ControllerBase
 
         var StatusId = Guid.Parse("2b3c4d5e-0007-4f5e-8b2c-777777777777");
 
-        // Vérifier si l'entreprise existe déjà
         if (await _context.Companies.AnyAsync(c => c.CompanyName == dto.companyName))
             return Conflict(new { message = "Company already exists." });
 
-        // Récupérer le premier statut d'entrepreneur si aucun n'est passé
         var firstStatusEntrepreneur = await _context.EntrepreneurStatuses
-                                        .OrderBy(s => s.EntrepreneurStatusName)
-                                        .FirstOrDefaultAsync();
+            .OrderBy(s => s.EntrepreneurStatusName)
+            .FirstOrDefaultAsync();
 
         var firstStatusProject = await _context.ProjectStatuses
-                                        .OrderBy(s => s.ProjectStatusName)
-                                        .FirstOrDefaultAsync();
+            .OrderBy(s => s.ProjectStatusName)
+            .FirstOrDefaultAsync();
 
-         var firstStatusCompany = await _context.CompanyTypes
-                                        .OrderBy(s => s.CompanyTypeName)
-                                        .FirstOrDefaultAsync();
+        var firstStatusCompany = await _context.CompanyTypes
+            .OrderBy(s => s.CompanyTypeName)
+            .FirstOrDefaultAsync();
 
         if (firstStatusEntrepreneur == null)
             return BadRequest("Aucun statut d'entrepreneur n'est défini en base.");
@@ -97,7 +50,6 @@ public class EntrepreneurController : ControllerBase
         if (firstStatusCompany == null)
             return BadRequest("Aucun statut du projet n'est défini en base.");
 
-        // Créer l'entité Entrepreneur
         var entrepreneur = new Entrepreneur
         {
             FirstName = dto.firstName,
@@ -120,7 +72,6 @@ public class EntrepreneurController : ControllerBase
             CreatedAt = DateTime.UtcNow
         };
 
-        // Créer l'entité Company liée
         var company = new Company
         {
             CompanyName = dto.companyName,
@@ -140,20 +91,18 @@ public class EntrepreneurController : ControllerBase
             BankId = dto.bank,
             TaxNumber = dto.taxNumber,
             RegistrationNumber = dto.registrationNumber,
-            Entrepreneur = entrepreneur, // Lier au Entrepreneur
+            Entrepreneur = entrepreneur,
             CreatedAt = DateTime.UtcNow
         };
 
-        // Ajouter les entités à la base
         _context.Entrepreneurs.Add(entrepreneur);
         _context.Companies.Add(company);
 
-        // Créer le FundingProposal après que Entrepreneur ait un ID
         var fundingProposal = new FundingProposal
         {
             FundingProposalName = dto.fundingProposalName,
             FundingProposalDescription = dto.fundingProposalDescription,
-            EntrepreneurId = entrepreneur.EntrepreneurId, // EF Core gère les IDs automatiquement
+            EntrepreneurId = entrepreneur.EntrepreneurId,
             ProjectStatusId = firstStatusProject.ProjectStatusId,
             RequestedAmount = dto.requestedAmount,
             ProjectedJobs = dto.projectedJob,
@@ -163,14 +112,28 @@ public class EntrepreneurController : ControllerBase
 
         _context.FundingProposals.Add(fundingProposal);
 
-        // 🔹 Sauvegarder les changements en async
         await _context.SaveChangesAsync();
 
-        return Ok(new { message = "Registration successful" });
+        // APPEL NOTIFICATION SERVICE
+        
+        var (success, message) = await _notificationService.SendAsync(
+        dto.emailEntrepreneur,
+        "Votre inscription a été enregistrée avec succès.",
+        "fr"
+        );
+
+        return Ok(new
+        {
+            message = success
+                ? "Registration successful"
+                : $"Registration successful but notification failed: {message}",
+            emailSent = success,
+            error = success ? null : message
+        });
     }
 
-    [HttpPatch("certification")]
-    public async Task<IActionResult> UpdateEntrepreneurCertification([FromBody] EntrepreneurUpdateFromDto dto)
+    [HttpPatch("status")]
+    public async Task<IActionResult> UpdateEntrepreneurStatus([FromBody] EntrepreneurUpdateFromDto dto)
     {
         if (!ModelState.IsValid)
             return BadRequest(ModelState);
@@ -181,43 +144,64 @@ public class EntrepreneurController : ControllerBase
         if (entrepreneur == null)
             return NotFound(new { message = "Entrepreneur not found." });
 
-        // GUID du statut Certified
-        var certifiedStatusId = Guid.Parse("2b3c4d5e-0002-4f5e-8b2c-222222222222");
+        var statusExists = await _context.EntrepreneurStatuses
+            .AnyAsync(s => s.EntrepreneurStatusId == dto.entrepreneurStatusId);
 
-        // Vérifier si déjà certifié
-        if (entrepreneur.EntrepreneurStatusId == certifiedStatusId && dto.certified)
-        {
-            return BadRequest(new
+        if (!statusExists)
+            return BadRequest(new { message = "Invalid status." });
+
+        entrepreneur.EntrepreneurStatusId = dto.entrepreneurStatusId;
+        entrepreneur.UpdatedAt = DateTime.UtcNow;
+
+        await _context.SaveChangesAsync();
+
+        // Recharger avec navigation
+        var result = await _context.Entrepreneurs
+            .Where(e => e.EntrepreneurId == entrepreneur.EntrepreneurId)
+            .Select(e => new
             {
-                message = "Entrepreneur is already certified."
-            });
-        }
+                entrepreneurId = e.EntrepreneurId,
+                firstName = e.FirstName,
+                email = e.EmailEntrepreneur,
+                statusId = e.EntrepreneurStatusId,
+                statusName = e.EntrepreneurStatus.EntrepreneurStatusName
+            })
+            .FirstOrDefaultAsync();
 
-        // Mise à jour du statut
-        if (dto.certified)
+        // =========================
+        // ✅ ENVOI EMAIL (SAFE)
+        // =========================
+        if (result != null && !string.IsNullOrWhiteSpace(result.email))
         {
-            entrepreneur.EntrepreneurStatusId = certifiedStatusId;
-        }
-
-        try
-        {
-            await _context.SaveChangesAsync();
-        }
-        catch (DbUpdateException ex)
-        {
-            return StatusCode(500, new
+            try
             {
-                message = "Failed to update entrepreneur.",
-                details = ex.Message
-            });
+                var subject = "Mise à jour de votre statut";
+
+                var body = $@"
+                    <p>Bonjour <b>{result.firstName}</b>,</p>
+                    <p>Votre statut a été mis à jour avec succès.</p>
+                    <p><b>Nouveau statut :</b> {result.statusName}</p>
+                    <br/>
+                    <p>Merci.</p>
+                ";
+
+                await _notificationService.SendEmailAsync(
+                    result.email,
+                    subject,
+                    body,
+                    true
+                );
+            }
+            catch (Exception ex)
+            {
+                // On ne casse pas l'API si email échoue
+                Serilog.Log.Logger
+                    .ForContext("notification", true)
+                    .Error(ex, "Email statut failed for {Email}", result.email);
+            }
         }
 
-        return Ok(new
-        {
-            message = "Entrepreneur certification updated successfully.",
-            entrepreneurId = entrepreneur.EntrepreneurId,
-            statusId = entrepreneur.EntrepreneurStatusId
-        });
+        return Ok(result);
     }
 
     [HttpGet("{id}")]
@@ -232,7 +216,6 @@ public class EntrepreneurController : ControllerBase
                 e.FirstName,
                 e.LastName,
                 e.MiddleName,
-                e.Nickname,
                 e.GenderEntrepreneur,
                 e.PhoneNumber,
                 e.EmailEntrepreneur,
@@ -266,7 +249,11 @@ public class EntrepreneurController : ControllerBase
                     e.EmploymentStatus!.EmploymentStatusId,
                     e.EmploymentStatus!.EmploymentStatusName
                 },
-
+                EntrepreneurStatus = new
+                {
+                    e.EntrepreneurStatus!.EntrepreneurStatusId,
+                    e.EntrepreneurStatus!.EntrepreneurStatusName
+                },
                 // COMPANY
                 Company = new
                 {
@@ -333,7 +320,6 @@ public class EntrepreneurController : ControllerBase
                 e.FirstName,
                 e.LastName,
                 e.MiddleName,
-                e.Nickname,
                 e.GenderEntrepreneur,
                 e.PhoneNumber,
                 e.EmailEntrepreneur,
@@ -366,6 +352,11 @@ public class EntrepreneurController : ControllerBase
                 {
                     e.EmploymentStatus!.EmploymentStatusId,
                     e.EmploymentStatus!.EmploymentStatusName
+                },
+                EntrepreneurStatus = new
+                {
+                    e.EntrepreneurStatus!.EntrepreneurStatusId,
+                    e.EntrepreneurStatus!.EntrepreneurStatusName
                 },
 
                 // COMPANY
@@ -431,10 +422,14 @@ public class EntrepreneurController : ControllerBase
                 e.FirstName,
                 e.LastName,
                 e.MiddleName,
-                e.Nickname,
                 e.PhoneNumber,
                 e.EmailEntrepreneur,
 
+                EntrepreneurStatus = new
+                {
+                    e.EntrepreneurStatus!.EntrepreneurStatusId,
+                    e.EntrepreneurStatus!.EntrepreneurStatusName
+                },
                 FundingProposal = new 
                 {
                     e.FundingProposal!.EstimatedRevenue,
@@ -460,4 +455,4 @@ public class EntrepreneurController : ControllerBase
 
         return Ok(entrepreneur);
     }
-}
+}*/

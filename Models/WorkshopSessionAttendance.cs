@@ -16,7 +16,8 @@ namespace EquityYouthApp.Models
         public DateTime Date { get; set; }
         public int Minutes { get; set; } = 0;
 
-        public DateTime ? CreatedAt { get; set; } = null;
+        [Required]
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime ? UpdatedAt { get; set; } = null;
 
         [Required]

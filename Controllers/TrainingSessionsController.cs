@@ -22,7 +22,8 @@ public class TrainingSessionsController : ControllerBase
     {
         var sessions = await _context.TrainingSessions
             .Include(ts => ts.EntrepreneurTrainingSessions)
-            .OrderBy(ts => ts.SessionOrder) // important pour l’ordre
+                .ThenInclude(ets => ets.Entrepreneur)
+            .OrderBy(ts => ts.SessionOrder)
             .ToListAsync();
 
         var result = sessions
@@ -39,7 +40,16 @@ public class TrainingSessionsController : ControllerBase
                     ts.StartTime,
                     ts.EndTime,
                     ts.Location,
-                    Entrepreneurs = ts.EntrepreneurTrainingSessions
+
+                    Entrepreneurs = ts.EntrepreneurTrainingSessions.Select(ets => new
+                    {
+                        ets.Entrepreneur.EntrepreneurId,
+                        ets.Entrepreneur.FirstName,
+                        ets.Entrepreneur.LastName,
+                        ets.Entrepreneur.MiddleName,
+                        ets.Entrepreneur.PhoneNumber,
+                        ets.Entrepreneur.EmailEntrepreneur
+                    }).ToList()
                 })
             )
             .ToList();
@@ -54,6 +64,7 @@ public class TrainingSessionsController : ControllerBase
     {
         var ts = await _context.TrainingSessions
             .Include(t => t.EntrepreneurTrainingSessions)
+                .ThenInclude(ets => ets.Entrepreneur)
             .FirstOrDefaultAsync(t => t.TrainingSessionId == id);
 
         if (ts == null) return NotFound();
@@ -61,10 +72,9 @@ public class TrainingSessionsController : ControllerBase
         // récupérer toutes les sessions du même module
         var sessions = await _context.TrainingSessions
             .Where(t => t.TrainingModuleId == ts.TrainingModuleId)
-            .OrderBy(t => t.SessionOrder) // ou StartDate
+            .OrderBy(t => t.SessionOrder)
             .ToListAsync();
 
-        // trouver l’index de la session actuelle
         var index = sessions.FindIndex(s => s.TrainingSessionId == id);
 
         var result = new
@@ -77,7 +87,16 @@ public class TrainingSessionsController : ControllerBase
             ts.StartTime,
             ts.EndTime,
             ts.Location,
-            Entrepreneurs = ts.EntrepreneurTrainingSessions
+
+            Entrepreneurs = ts.EntrepreneurTrainingSessions.Select(ets => new
+            {
+                ets.Entrepreneur.EntrepreneurId,
+                ets.Entrepreneur.FirstName,
+                ets.Entrepreneur.LastName,
+                ets.Entrepreneur.MiddleName,
+                ets.Entrepreneur.PhoneNumber,
+                ets.Entrepreneur.EmailEntrepreneur
+            }).ToList()
         };
 
         return Ok(result);
@@ -110,9 +129,6 @@ public class TrainingSessionsController : ControllerBase
 
         _context.TrainingSessions.Add(session);
         await _context.SaveChangesAsync();
-
-        // Mettre à jour le DTO avec l'ID généré
-       // dto.CreatedAt = session.CreatedAt;
         
         return CreatedAtAction(nameof(GetById), new { id = session.TrainingSessionId }, dto);
     }

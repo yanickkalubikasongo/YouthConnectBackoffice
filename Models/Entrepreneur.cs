@@ -18,9 +18,6 @@ namespace EquityYouthApp.Models
         [MaxLength(15)]
         public string MiddleName { get; set; } = string.Empty;
 
-        [MaxLength(15)]
-        public string Nickname { get; set; } = string.Empty;
-
         [Required]
         public string PhoneNumber { get; set; } = string.Empty;
 
@@ -65,13 +62,10 @@ namespace EquityYouthApp.Models
 
         // 1..1 inverse Company
         public Company? Company { get; set; }
-
-        [Required]
-        public Guid EntrepreneurStatusId { get; set; }
-
-        [ForeignKey(nameof(EntrepreneurStatusId))]
-        [JsonIgnore]
-        public EntrepreneurStatus EntrepreneurStatus { get; set; } = null!;
+        
+        public Guid LocationId { get; set; }
+        
+        public Location Location { get; set; } = null!;
 
         // Dans Entrepreneur
         [Required]
@@ -89,14 +83,14 @@ namespace EquityYouthApp.Models
         public EmploymentStatus EmploymentStatus { get; set; } = null!;
 
         public Guid? SpouseId { get; set; }
-
-        [ForeignKey(nameof(SpouseId))]
-        public Entrepreneur? Spouse { get; set; }
+        public Spouse ? Spouse { get; set; } 
         public ICollection<EntrepreneurTrainingSession> EntrepreneurTrainingSessions { get; set; } = new List<EntrepreneurTrainingSession>();
         public ICollection<EntrepreneurWorkshopSession> EntrepreneurWorkshopSessions { get; set; } = new List<EntrepreneurWorkshopSession>();
+        public ICollection<EntrepreneurEntrepreneurStatus> EntrepreneurStatuses { get; set; } = new List<EntrepreneurEntrepreneurStatus>();
         public FundingProposal FundingProposal { get; set; } = null!;
 
-        public DateTime ? CreatedAt { get; set; } = null;
+        [Required]
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime ? UpdatedAt { get; set; } = null;
     }
 }

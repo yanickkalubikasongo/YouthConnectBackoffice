@@ -72,19 +72,19 @@ namespace EquityYouthApp.Migrations
                         new
                         {
                             SectorId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             SectorName = "Commerce"
                         },
                         new
                         {
                             SectorId = new Guid("7f8c1de3-396d-4774-a408-342ac008bb04"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             SectorName = "Services"
                         },
                         new
                         {
                             SectorId = new Guid("7f8f81d7-6530-48be-a6ab-6151d23f54e0"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             SectorName = "Production"
                         });
                 });
@@ -250,49 +250,49 @@ namespace EquityYouthApp.Migrations
                         {
                             CompanyTypeId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
                             CompanyTypeName = "Boutique",
-                            CreatedAt = new DateOnly(2026, 4, 9)
+                            CreatedAt = new DateOnly(2026, 4, 15)
                         },
                         new
                         {
                             CompanyTypeId = new Guid("7f8c1de3-396d-4774-a408-342ac008bb04"),
                             CompanyTypeName = "Commerce en ligne",
-                            CreatedAt = new DateOnly(2026, 4, 9)
+                            CreatedAt = new DateOnly(2026, 4, 15)
                         },
                         new
                         {
                             CompanyTypeId = new Guid("7f8f81d7-6530-48be-a6ab-6151d23f54e0"),
                             CompanyTypeName = "Food truck",
-                            CreatedAt = new DateOnly(2026, 4, 9)
+                            CreatedAt = new DateOnly(2026, 4, 15)
                         },
                         new
                         {
                             CompanyTypeId = new Guid("86bf26ac-428a-4c37-8266-1b65c59ab151"),
                             CompanyTypeName = "Étalage",
-                            CreatedAt = new DateOnly(2026, 4, 9)
+                            CreatedAt = new DateOnly(2026, 4, 15)
                         },
                         new
                         {
                             CompanyTypeId = new Guid("b9d6f9c6-5957-41c6-81ad-98dfe1f75c55"),
                             CompanyTypeName = "Garage",
-                            CreatedAt = new DateOnly(2026, 4, 9)
+                            CreatedAt = new DateOnly(2026, 4, 15)
                         },
                         new
                         {
                             CompanyTypeId = new Guid("ea504c3e-231d-4711-af21-d5a687bcb2a6"),
                             CompanyTypeName = "Imprimerie",
-                            CreatedAt = new DateOnly(2026, 4, 9)
+                            CreatedAt = new DateOnly(2026, 4, 15)
                         },
                         new
                         {
                             CompanyTypeId = new Guid("ea504c3e-231d-4711-af21-d5a687bcb2a8"),
                             CompanyTypeName = "Pharmacie",
-                            CreatedAt = new DateOnly(2026, 4, 9)
+                            CreatedAt = new DateOnly(2026, 4, 15)
                         },
                         new
                         {
                             CompanyTypeId = new Guid("ea504c3e-231d-4711-af21-d5a687bcb2a7"),
                             CompanyTypeName = "Autre",
-                            CreatedAt = new DateOnly(2026, 4, 9)
+                            CreatedAt = new DateOnly(2026, 4, 15)
                         });
                 });
 
@@ -324,37 +324,37 @@ namespace EquityYouthApp.Migrations
                         new
                         {
                             EducationId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             EducationName = "Graduat"
                         },
                         new
                         {
                             EducationId = new Guid("7f8c1de3-396d-4774-a408-342ac008bb04"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             EducationName = "Licence"
                         },
                         new
                         {
                             EducationId = new Guid("7f8f81d7-6530-48be-a6ab-6151d23f54e0"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             EducationName = "Primaires"
                         },
                         new
                         {
                             EducationId = new Guid("86bf26ac-428a-4c37-8266-1b65c59ab151"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             EducationName = "Autres"
                         },
                         new
                         {
                             EducationId = new Guid("b9d6f9c6-5957-41c6-81ad-98dfe1f75c55"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             EducationName = "Diplôme d’État"
                         },
                         new
                         {
                             EducationId = new Guid("ea504c3e-231d-4711-af21-d5a687bcb2a6"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             EducationName = "Sans"
                         });
                 });
@@ -387,25 +387,25 @@ namespace EquityYouthApp.Migrations
                         new
                         {
                             EmploymentStatusId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             EmploymentStatusName = "Auto-entrepreneur"
                         },
                         new
                         {
                             EmploymentStatusId = new Guid("7f8c1de3-396d-4774-a408-342ac008bb04"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             EmploymentStatusName = "Chômeur"
                         },
                         new
                         {
                             EmploymentStatusId = new Guid("7f8f81d7-6530-48be-a6ab-6151d23f54e0"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             EmploymentStatusName = "Employé"
                         },
                         new
                         {
                             EmploymentStatusId = new Guid("86bf26ac-428a-4c37-8266-1b65c59ab151"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             EmploymentStatusName = "Etudiant"
                         });
                 });
@@ -543,43 +543,43 @@ namespace EquityYouthApp.Migrations
                         new
                         {
                             EntrepreneurStatusId = new Guid("2b3c4d5e-0001-4f5e-8b2c-111111111111"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             EntrepreneurStatusName = "Approuvé"
                         },
                         new
                         {
                             EntrepreneurStatusId = new Guid("2b3c4d5e-0002-4f5e-8b2c-222222222222"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             EntrepreneurStatusName = "Certifié"
                         },
                         new
                         {
                             EntrepreneurStatusId = new Guid("2b3c4d5e-0003-4f5e-8b2c-333333333333"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             EntrepreneurStatusName = "Compte ouvert"
                         },
                         new
                         {
                             EntrepreneurStatusId = new Guid("2b3c4d5e-0004-4f5e-8b2c-444444444444"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             EntrepreneurStatusName = "Dossier soumis"
                         },
                         new
                         {
                             EntrepreneurStatusId = new Guid("2b3c4d5e-0005-4f5e-8b2c-555555555555"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             EntrepreneurStatusName = "Formation compléte"
                         },
                         new
                         {
                             EntrepreneurStatusId = new Guid("2b3c4d5e-0006-4f5e-8b2c-666666666666"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             EntrepreneurStatusName = "Formation en cours"
                         },
                         new
                         {
                             EntrepreneurStatusId = new Guid("2b3c4d5e-0007-4f5e-8b2c-777777777777"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             EntrepreneurStatusName = "Inscrit"
                         });
                 });
@@ -722,31 +722,31 @@ namespace EquityYouthApp.Migrations
                         new
                         {
                             MaritalStatusId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             MaritalStatusName = "Célibataire"
                         },
                         new
                         {
                             MaritalStatusId = new Guid("7f8c1de3-396d-4774-a408-342ac008bb04"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             MaritalStatusName = "Divorcé·e"
                         },
                         new
                         {
                             MaritalStatusId = new Guid("7f8f81d7-6530-48be-a6ab-6151d23f54e0"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             MaritalStatusName = "Marié·e"
                         },
                         new
                         {
                             MaritalStatusId = new Guid("86bf26ac-428a-4c37-8266-1b65c59ab151"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             MaritalStatusName = "Séparé·e"
                         },
                         new
                         {
                             MaritalStatusId = new Guid("b9d6f9c6-5957-41c6-81ad-98dfe1f75c55"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             MaritalStatusName = "Veuf·ve"
                         });
                 });
@@ -779,589 +779,589 @@ namespace EquityYouthApp.Migrations
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0001-4f6e-8c3d-111111111111"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Algérien / Algérienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0002-4f6e-8c3d-222222222222"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Allemand / Allemande"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0003-4f6e-8c3d-333333333333"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Américain / Américaine (États-Unis)"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0004-4f6e-8c3d-444444444444"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Anglais / Anglaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0005-4f6e-8c3d-555555555555"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Angolais / Angolaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0006-4f6e-8c3d-666666666666"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Argentin / Argentine"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0007-4f6e-8c3d-777777777777"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Australien / Australienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0008-4f6e-8c3d-888888888888"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Autrichien / Autrichienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0009-4f6e-8c3d-999999999999"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Bangladais / Bangladaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0010-4f6e-8c3d-101010101010"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Belge / Belge"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0011-4f6e-8c3d-111111111112"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Béninois / Béninoise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0012-4f6e-8c3d-121212121212"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Botswanais / Botswanaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0013-4f6e-8c3d-131313131313"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Brésilien / Brésilienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0014-4f6e-8c3d-141414141414"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Burundais / Burundaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0015-4f6e-8c3d-151515151515"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Burkinabé / Burkinabée"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0016-4f6e-8c3d-161616161616"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Cambodgien / Cambodgienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0017-4f6e-8c3d-171717171717"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Camerounais / Camerounaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0018-4f6e-8c3d-181818181818"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Canadien / Canadienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0019-4f6e-8c3d-191919191919"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Centrafricain / Centrafricaine"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0020-4f6e-8c3d-202020202020"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Chilien / Chilienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0021-4f6e-8c3d-212121212121"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Chinois / Chinoise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0022-4f6e-8c3d-222222222223"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Colombien / Colombienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0023-4f6e-8c3d-232323232323"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Comorien / Comorienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0024-4f6e-8c3d-242424242424"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Congolais / Congolaise (Congo-Brazzaville)"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0025-4f6e-8c3d-252525252525"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Congolais / Congolaise (RDC)"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0026-4f6e-8c3d-262626262626"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Coréen / Coréenne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0027-4f6e-8c3d-272727272727"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Cubain / Cubaine"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0028-4f6e-8c3d-282828282828"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Danois / Danoise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0029-4f6e-8c3d-292929292929"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Djiboutien / Djiboutienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0030-4f6e-8c3d-303030303030"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Égyptien / Égyptienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0031-4f6e-8c3d-313131313131"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Émirati / Émiratie"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0032-4f6e-8c3d-323232323232"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Équatorien / Équatorienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0033-4f6e-8c3d-333333333334"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Espagnol / Espagnole"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0034-4f6e-8c3d-343434343434"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Éthiopien / Éthiopienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0035-4f6e-8c3d-353535353535"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Finlandais / Finlandaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0036-4f6e-8c3d-363636363636"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Fidjien / Fidjienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0037-4f6e-8c3d-373737373737"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Français / Française"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0038-4f6e-8c3d-383838383838"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Gabonais / Gabonaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0039-4f6e-8c3d-393939393939"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Ghanéen / Ghanéenne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0040-4f6e-8c3d-404040404040"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Grec / Grecque"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0041-4f6e-8c3d-414141414141"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Guinéen / Guinéenne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0042-4f6e-8c3d-424242424242"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Haïtien / Haïtienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0043-4f6e-8c3d-434343434343"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Hongrois / Hongroise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0044-4f6e-8c3d-444444444445"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Indien / Indienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0045-4f6e-8c3d-454545454545"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Indonésien / Indonésienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0046-4f6e-8c3d-464646464646"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Irakien / Irakienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0047-4f6e-8c3d-474747474747"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Iranien / Iranienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0048-4f6e-8c3d-484848484848"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Irlandais / Irlandaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0049-4f6e-8c3d-494949494949"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Italien / Italienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0050-4f6e-8c3d-505050505050"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Ivoirien / Ivoirienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0051-4f6e-8c3d-515151515151"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Japonais / Japonaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0052-4f6e-8c3d-525252525252"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Jordanien / Jordanienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0053-4f6e-8c3d-535353535353"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Kenyan / Kényane"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0054-4f6e-8c3d-545454545454"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Koweïtien / Koweïtienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0055-4f6e-8c3d-555555555556"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Libanais / Libanaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0056-4f6e-8c3d-565656565656"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Libyen / Libyenne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0057-4f6e-8c3d-575757575757"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Malien / Malienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0058-4f6e-8c3d-585858585858"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Marocain / Marocaine"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0059-4f6e-8c3d-595959595959"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Mauritanien / Mauritanienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0060-4f6e-8c3d-606060606060"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Malagasy / Malgache"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0061-4f6e-8c3d-616161616161"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Mexicain / Mexicaine"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0062-4f6e-8c3d-626262626262"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Mozambicain / Mozambicaine"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0063-4f6e-8c3d-636363636363"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Namibien / Namibienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0064-4f6e-8c3d-646464646464"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Néerlandais / Néerlandaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0065-4f6e-8c3d-656565656565"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Néo-Zélandais / Néo-Zélandaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0066-4f6e-8c3d-666666666667"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Nigérian / Nigériane"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0067-4f6e-8c3d-676767676767"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Nigérien / Nigérienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0068-4f6e-8c3d-686868686868"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Norvégien / Norvégienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0069-4f6e-8c3d-696969696969"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Ougandais / Ougandaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0070-4f6e-8c3d-707070707070"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Pakistanais / Pakistanaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0071-4f6e-8c3d-717171717171"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Péruvien / Péruvienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0072-4f6e-8c3d-727272727272"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Philippin / Philippine"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0073-4f6e-8c3d-737373737373"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Polonais / Polonaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0074-4f6e-8c3d-747474747474"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Portugais / Portugaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0075-4f6e-8c3d-757575757575"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Qatarien / Qatarienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0076-4f6e-8c3d-767676767676"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Roumain / Roumaine"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0077-4f6e-8c3d-777777777778"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Russe / Russe"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0078-4f6e-8c3d-787878787878"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Rwandais / Rwandaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0079-4f6e-8c3d-797979797979"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Saoudien / Saoudienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0080-4f6e-8c3d-808080808080"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Sénégalais / Sénégalaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0081-4f6e-8c3d-818181818181"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Serbe / Serbe"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0082-4f6e-8c3d-828282828282"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Somalien / Somalienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0083-4f6e-8c3d-838383838383"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Soudanais / Soudanaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0084-4f6e-8c3d-848484848484"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Sud-Africain / Sud-Africaine"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0085-4f6e-8c3d-858585858585"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Suédois / Suédoise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0086-4f6e-8c3d-868686868686"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Suisse / Suisse"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0087-4f6e-8c3d-878787878787"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Syrien / Syrienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0088-4f6e-8c3d-888888888889"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Tchadien / Tchadienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0089-4f6e-8c3d-898989898989"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Tanzanien / Tanzanienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0090-4f6e-8c3d-909090909090"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Thaïlandais / Thaïlandaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0091-4f6e-8c3d-919191919191"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Togolais / Togolaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0092-4f6e-8c3d-929292929292"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Tunisien / Tunisienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0093-4f6e-8c3d-939393939393"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Turc / Turque"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0094-4f6e-8c3d-949494949494"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Ukrainien / Ukrainienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0095-4f6e-8c3d-959595959595"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Vénézuélien / Vénézuélienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0096-4f6e-8c3d-969696969696"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Vietnamien / Vietnamienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0097-4f6e-8c3d-979797979797"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Zambien / Zambienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0098-4f6e-8c3d-989898989898"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             NationalityName = "Zimbabwéen / Zimbabwéenne"
                         });
                 });
@@ -1394,13 +1394,13 @@ namespace EquityYouthApp.Migrations
                         new
                         {
                             OwnershipTypeId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             OwnershipTypeName = "Collective"
                         },
                         new
                         {
                             OwnershipTypeId = new Guid("7f8c1de3-396d-4774-a408-342ac008bb04"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             OwnershipTypeName = "Individuelle"
                         });
                 });
@@ -1433,25 +1433,25 @@ namespace EquityYouthApp.Migrations
                         new
                         {
                             ProjectStatusId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProjectStatusName = "Approuvé"
                         },
                         new
                         {
                             ProjectStatusId = new Guid("7f8c1de3-396d-4774-a408-342ac008bb04"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProjectStatusName = "En revision"
                         },
                         new
                         {
                             ProjectStatusId = new Guid("7f8f81d7-6530-48be-a6ab-6151d23f54e0"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProjectStatusName = "Rejeté"
                         },
                         new
                         {
                             ProjectStatusId = new Guid("86bf26ac-428a-4c37-8266-1b65c59ab151"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProjectStatusName = "Soumis"
                         });
                 });
@@ -1484,157 +1484,157 @@ namespace EquityYouthApp.Migrations
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0001-4f5e-8a1b-111111111111"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Bas-Uele"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0002-4f5e-8a1b-222222222222"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Équateur"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0003-4f5e-8a1b-333333333333"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Haut-Katanga"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0004-4f5e-8a1b-444444444444"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Haut-Lomami"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0005-4f5e-8a1b-555555555555"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Haut-Uele"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0006-4f5e-8a1b-666666666666"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Ituri"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0007-4f5e-8a1b-777777777777"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Kasaï"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0008-4f5e-8a1b-888888888888"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Kasaï-Central"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0009-4f5e-8a1b-999999999999"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Kasaï-Oriental"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0010-4f5e-8a1b-101010101010"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Kinshasa"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0011-4f5e-8a1b-111111111110"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Kongo-Central"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0012-4f5e-8a1b-121212121212"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Kwango"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0013-4f5e-8a1b-131313131313"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Kwilu"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0014-4f5e-8a1b-141414141414"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Lomami"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0015-4f5e-8a1b-151515151515"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Lualaba"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0016-4f5e-8a1b-161616161616"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Mai-Ndombe"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0017-4f5e-8a1b-171717171717"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Maniema"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0018-4f5e-8a1b-181818181818"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Mongala"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0019-4f5e-8a1b-191919191919"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Nord-Kivu"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0020-4f5e-8a1b-202020202020"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Nord-Ubangi"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0021-4f5e-8a1b-212121212121"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Sankuru"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0022-4f5e-8a1b-222222222222"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Sud-Kivu"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0023-4f5e-8a1b-232323232323"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Sud-Ubangi"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0024-4f5e-8a1b-242424242424"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Tanganyika"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0025-4f5e-8a1b-252525252525"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Tshopo"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0026-4f5e-8a1b-262626262626"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             ProvinceName = "Tshuapa"
                         });
                 });
@@ -1667,19 +1667,19 @@ namespace EquityYouthApp.Migrations
                         new
                         {
                             TrainingModeId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             TrainingModeName = "In-person"
                         },
                         new
                         {
                             TrainingModeId = new Guid("7f8c1de3-396d-4774-a408-342ac008bb04"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             TrainingModeName = "Online"
                         },
                         new
                         {
                             TrainingModeId = new Guid("7f8f81d7-6530-48be-a6ab-6151d23f54e0"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             TrainingModeName = "Hybrid"
                         });
                 });
@@ -1830,20 +1830,26 @@ namespace EquityYouthApp.Migrations
                     b.HasIndex("TrainingStatusName")
                         .IsUnique();
 
-                    b.ToTable("TrainingStatus");
+                    b.ToTable("TrainingStatuses");
 
                     b.HasData(
                         new
                         {
-                            TrainingStatusId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
-                            TrainingStatusName = "Terminé"
+                            TrainingStatusId = new Guid("7f8f81d7-6530-48be-a6ab-6151d23f54e0"),
+                            CreatedAt = new DateOnly(2026, 4, 15),
+                            TrainingStatusName = "Initiated"
                         },
                         new
                         {
                             TrainingStatusId = new Guid("7f8c1de3-396d-4774-a408-342ac008bb04"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
-                            TrainingStatusName = "En cours"
+                            CreatedAt = new DateOnly(2026, 4, 15),
+                            TrainingStatusName = "In Progress"
+                        },
+                        new
+                        {
+                            TrainingStatusId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
+                            CreatedAt = new DateOnly(2026, 4, 15),
+                            TrainingStatusName = "Completed"
                         });
                 });
 
@@ -1861,8 +1867,8 @@ namespace EquityYouthApp.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
-                    b.Property<short>("Duration")
-                        .HasColumnType("smallint");
+                    b.Property<int>("Duration")
+                        .HasColumnType("int");
 
                     b.Property<byte>("MaximumParticipantWorkshop")
                         .HasColumnType("tinyint");
@@ -1921,19 +1927,19 @@ namespace EquityYouthApp.Migrations
                         new
                         {
                             WorkshopModeId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             WorkshopModeName = "In-person"
                         },
                         new
                         {
                             WorkshopModeId = new Guid("7f8c1de3-396d-4774-a408-342ac008bb04"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             WorkshopModeName = "Online"
                         },
                         new
                         {
                             WorkshopModeId = new Guid("7f8f81d7-6530-48be-a6ab-6151d23f54e0"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
+                            CreatedAt = new DateOnly(2026, 4, 15),
                             WorkshopModeName = "Hybrid"
                         });
                 });
@@ -1988,8 +1994,8 @@ namespace EquityYouthApp.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTime?>("CreatedAt")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly?>("CreatedAt")
+                        .HasColumnType("date");
 
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime2");
@@ -2038,20 +2044,26 @@ namespace EquityYouthApp.Migrations
                     b.HasIndex("WorkshopStatusName")
                         .IsUnique();
 
-                    b.ToTable("WorkshopStatus");
+                    b.ToTable("WorkshopStatuses");
 
                     b.HasData(
                         new
                         {
-                            WorkshopStatusId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
-                            WorkshopStatusName = "Terminé"
+                            WorkshopStatusId = new Guid("7f8f81d7-6530-48be-a6ab-6151d23f54e0"),
+                            CreatedAt = new DateOnly(2026, 4, 15),
+                            WorkshopStatusName = "Initiated"
                         },
                         new
                         {
                             WorkshopStatusId = new Guid("7f8c1de3-396d-4774-a408-342ac008bb04"),
-                            CreatedAt = new DateOnly(2026, 4, 9),
-                            WorkshopStatusName = "En cours"
+                            CreatedAt = new DateOnly(2026, 4, 15),
+                            WorkshopStatusName = "In Progress"
+                        },
+                        new
+                        {
+                            WorkshopStatusId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
+                            CreatedAt = new DateOnly(2026, 4, 15),
+                            WorkshopStatusName = "Completed"
                         });
                 });
 
@@ -2215,7 +2227,7 @@ namespace EquityYouthApp.Migrations
                         .HasForeignKey("WorkshopId");
 
                     b.HasOne("EquityYouthApp.Models.WorkshopMode", "WorkshopMode")
-                        .WithMany()
+                        .WithMany("EntrepreneurWorkshopSessions")
                         .HasForeignKey("WorkshopModeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -2418,6 +2430,11 @@ namespace EquityYouthApp.Migrations
                 });
 
             modelBuilder.Entity("EquityYouthApp.Models.Workshop", b =>
+                {
+                    b.Navigation("EntrepreneurWorkshopSessions");
+                });
+
+            modelBuilder.Entity("EquityYouthApp.Models.WorkshopMode", b =>
                 {
                     b.Navigation("EntrepreneurWorkshopSessions");
                 });

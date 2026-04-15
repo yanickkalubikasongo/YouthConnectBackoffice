@@ -1,0 +1,755 @@
+2026-04-15 09:54:55.444 +01:00 [INF] Executed DbCommand (149ms) [Parameters=[], CommandType='"Text"', CommandTimeout='60']
+CREATE DATABASE [EquityYouthAppDb];
+2026-04-15 09:54:55.527 +01:00 [INF] Executed DbCommand (73ms) [Parameters=[], CommandType='"Text"', CommandTimeout='60']
+IF SERVERPROPERTY('EngineEdition') <> 5
+BEGIN
+    ALTER DATABASE [EquityYouthAppDb] SET READ_COMMITTED_SNAPSHOT ON;
+END;
+2026-04-15 09:54:55.544 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-04-15 09:54:55.545 +01:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-04-15 09:54:55.557 +01:00 [INF] Executed DbCommand (11ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2026-04-15 09:54:55.578 +01:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2026-04-15 09:54:55.583 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-04-15 09:54:55.584 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-04-15 09:54:55.594 +01:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-04-15 09:54:55.599 +01:00 [INF] Applying migration '20260415085432_InitialCreate'.
+2026-04-15 09:54:55.649 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Banks] (
+    [BankId] uniqueidentifier NOT NULL,
+    [BankName] nvarchar(100) NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_Banks] PRIMARY KEY ([BankId])
+);
+2026-04-15 09:54:55.651 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [BusinessSectors] (
+    [SectorId] uniqueidentifier NOT NULL,
+    [SectorName] nvarchar(15) NOT NULL,
+    [CreatedAt] date NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_BusinessSectors] PRIMARY KEY ([SectorId])
+);
+2026-04-15 09:54:55.652 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [CompanyTypes] (
+    [CompanyTypeId] uniqueidentifier NOT NULL,
+    [CompanyTypeName] nvarchar(25) NOT NULL,
+    [CreatedAt] date NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_CompanyTypes] PRIMARY KEY ([CompanyTypeId])
+);
+2026-04-15 09:54:55.653 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Educations] (
+    [EducationId] uniqueidentifier NOT NULL,
+    [EducationName] nvarchar(45) NOT NULL,
+    [CreatedAt] date NULL,
+    [UpdatedAt] date NULL,
+    CONSTRAINT [PK_Educations] PRIMARY KEY ([EducationId])
+);
+2026-04-15 09:54:55.654 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [EmploymentStatuses] (
+    [EmploymentStatusId] uniqueidentifier NOT NULL,
+    [EmploymentStatusName] nvarchar(18) NOT NULL,
+    [CreatedAt] date NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_EmploymentStatuses] PRIMARY KEY ([EmploymentStatusId])
+);
+2026-04-15 09:54:55.655 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [EntrepreneurStatuses] (
+    [EntrepreneurStatusId] uniqueidentifier NOT NULL,
+    [EntrepreneurStatusName] nvarchar(30) NOT NULL,
+    [CreatedAt] date NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_EntrepreneurStatuses] PRIMARY KEY ([EntrepreneurStatusId])
+);
+2026-04-15 09:54:55.657 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [MaritalStatuses] (
+    [MaritalStatusId] uniqueidentifier NOT NULL,
+    [MaritalStatusName] nvarchar(15) NOT NULL,
+    [CreatedAt] date NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_MaritalStatuses] PRIMARY KEY ([MaritalStatusId])
+);
+2026-04-15 09:54:55.658 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Nationalities] (
+    [NationalityId] uniqueidentifier NOT NULL,
+    [NationalityName] nvarchar(60) NOT NULL,
+    [CreatedAt] date NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_Nationalities] PRIMARY KEY ([NationalityId])
+);
+2026-04-15 09:54:55.659 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [OwnershipTypes] (
+    [OwnershipTypeId] uniqueidentifier NOT NULL,
+    [OwnershipTypeName] nvarchar(25) NOT NULL,
+    [CreatedAt] date NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_OwnershipTypes] PRIMARY KEY ([OwnershipTypeId])
+);
+2026-04-15 09:54:55.660 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [ProjectStatuses] (
+    [ProjectStatusId] uniqueidentifier NOT NULL,
+    [ProjectStatusName] nvarchar(30) NOT NULL,
+    [CreatedAt] date NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_ProjectStatuses] PRIMARY KEY ([ProjectStatusId])
+);
+2026-04-15 09:54:55.661 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Provinces] (
+    [ProvinceId] uniqueidentifier NOT NULL,
+    [ProvinceName] nvarchar(30) NOT NULL,
+    [CreatedAt] date NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_Provinces] PRIMARY KEY ([ProvinceId])
+);
+2026-04-15 09:54:55.662 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [TrainingModes] (
+    [TrainingModeId] uniqueidentifier NOT NULL,
+    [TrainingModeName] nvarchar(10) NOT NULL,
+    [CreatedAt] date NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_TrainingModes] PRIMARY KEY ([TrainingModeId])
+);
+2026-04-15 09:54:55.663 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [TrainingStatuses] (
+    [TrainingStatusId] uniqueidentifier NOT NULL,
+    [TrainingStatusName] nvarchar(30) NOT NULL,
+    [CreatedAt] date NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_TrainingStatuses] PRIMARY KEY ([TrainingStatusId])
+);
+2026-04-15 09:54:55.664 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [WorkshopModes] (
+    [WorkshopModeId] uniqueidentifier NOT NULL,
+    [WorkshopModeName] nvarchar(10) NOT NULL,
+    [CreatedAt] date NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_WorkshopModes] PRIMARY KEY ([WorkshopModeId])
+);
+2026-04-15 09:54:55.665 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [WorkshopStatuses] (
+    [WorkshopStatusId] uniqueidentifier NOT NULL,
+    [WorkshopStatusName] nvarchar(30) NOT NULL,
+    [CreatedAt] date NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_WorkshopStatuses] PRIMARY KEY ([WorkshopStatusId])
+);
+2026-04-15 09:54:55.668 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Cities] (
+    [CityId] uniqueidentifier NOT NULL,
+    [CityName] nvarchar(50) NOT NULL,
+    [ProvinceId] uniqueidentifier NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_Cities] PRIMARY KEY ([CityId]),
+    CONSTRAINT [FK_Cities_Provinces_ProvinceId] FOREIGN KEY ([ProvinceId]) REFERENCES [Provinces] ([ProvinceId]) ON DELETE CASCADE
+);
+2026-04-15 09:54:55.672 +01:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Entrepreneurs] (
+    [EntrepreneurId] uniqueidentifier NOT NULL,
+    [FirstName] nvarchar(15) NOT NULL,
+    [LastName] nvarchar(15) NOT NULL,
+    [MiddleName] nvarchar(15) NOT NULL,
+    [Nickname] nvarchar(15) NOT NULL,
+    [PhoneNumber] nvarchar(max) NOT NULL,
+    [FaxNumber] nvarchar(15) NULL,
+    [DependentsCount] int NOT NULL,
+    [EmailEntrepreneur] nvarchar(250) NOT NULL,
+    [AddressEntrepreneur] nvarchar(100) NOT NULL,
+    [GenderEntrepreneur] nvarchar(1) NOT NULL,
+    [ProvinceId] uniqueidentifier NOT NULL,
+    [EntrepreneurItinerary] nvarchar(500) NOT NULL,
+    [NationalityId] uniqueidentifier NOT NULL,
+    [EducationId] uniqueidentifier NOT NULL,
+    [EntrepreneurStatusId] uniqueidentifier NOT NULL,
+    [MaritalStatusId] uniqueidentifier NOT NULL,
+    [EmploymentStatusId] uniqueidentifier NOT NULL,
+    [SpouseId] uniqueidentifier NULL,
+    [CreatedAt] datetime2 NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_Entrepreneurs] PRIMARY KEY ([EntrepreneurId]),
+    CONSTRAINT [FK_Entrepreneurs_Educations_EducationId] FOREIGN KEY ([EducationId]) REFERENCES [Educations] ([EducationId]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_Entrepreneurs_EmploymentStatuses_EmploymentStatusId] FOREIGN KEY ([EmploymentStatusId]) REFERENCES [EmploymentStatuses] ([EmploymentStatusId]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_Entrepreneurs_EntrepreneurStatuses_EntrepreneurStatusId] FOREIGN KEY ([EntrepreneurStatusId]) REFERENCES [EntrepreneurStatuses] ([EntrepreneurStatusId]) ON DELETE CASCADE,
+    CONSTRAINT [FK_Entrepreneurs_Entrepreneurs_SpouseId] FOREIGN KEY ([SpouseId]) REFERENCES [Entrepreneurs] ([EntrepreneurId]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_Entrepreneurs_MaritalStatuses_MaritalStatusId] FOREIGN KEY ([MaritalStatusId]) REFERENCES [MaritalStatuses] ([MaritalStatusId]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_Entrepreneurs_Nationalities_NationalityId] FOREIGN KEY ([NationalityId]) REFERENCES [Nationalities] ([NationalityId]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_Entrepreneurs_Provinces_ProvinceId] FOREIGN KEY ([ProvinceId]) REFERENCES [Provinces] ([ProvinceId]) ON DELETE NO ACTION
+);
+2026-04-15 09:54:55.674 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [TrainingModules] (
+    [TrainingModuleId] uniqueidentifier NOT NULL,
+    [TrainingTitle] nvarchar(100) NOT NULL,
+    [Description] nvarchar(250) NOT NULL,
+    [UnitOfTime] nvarchar(15) NOT NULL,
+    [MaximumParticipantTrainingModule] int NOT NULL,
+    [TrainingStatusId] uniqueidentifier NOT NULL,
+    [Duration] int NOT NULL,
+    [CreatedAt] datetime2 NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_TrainingModules] PRIMARY KEY ([TrainingModuleId]),
+    CONSTRAINT [FK_TrainingModules_TrainingStatuses_TrainingStatusId] FOREIGN KEY ([TrainingStatusId]) REFERENCES [TrainingStatuses] ([TrainingStatusId]) ON DELETE CASCADE
+);
+2026-04-15 09:54:55.675 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Workshops] (
+    [WorkshopId] uniqueidentifier NOT NULL,
+    [WorkshopTitle] nvarchar(100) NOT NULL,
+    [Description] nvarchar(500) NOT NULL,
+    [UnitOfTime] nvarchar(15) NOT NULL,
+    [WorkshopStatusId] uniqueidentifier NOT NULL,
+    [Duration] int NOT NULL,
+    [MaximumParticipantWorkshop] tinyint NOT NULL,
+    [CreatedAt] datetime2 NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_Workshops] PRIMARY KEY ([WorkshopId]),
+    CONSTRAINT [FK_Workshops_WorkshopStatuses_WorkshopStatusId] FOREIGN KEY ([WorkshopStatusId]) REFERENCES [WorkshopStatuses] ([WorkshopStatusId]) ON DELETE CASCADE
+);
+2026-04-15 09:54:55.678 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Companies] (
+    [CompanyId] uniqueidentifier NOT NULL,
+    [CompanyName] nvarchar(100) NOT NULL,
+    [OtherName] nvarchar(100) NOT NULL,
+    [Acronym] nvarchar(10) NOT NULL,
+    [TaxNumber] nvarchar(30) NOT NULL,
+    [CompanyAddress] nvarchar(250) NOT NULL,
+    [AddressReference] nvarchar(30) NOT NULL,
+    [AddressUpdatedAt] date NOT NULL,
+    [EmployeeCount] smallint NOT NULL,
+    [CityOfEstablishmentId] uniqueidentifier NOT NULL,
+    [YearOfCreation] smallint NOT NULL,
+    [CompanyItinerary] nvarchar(500) NOT NULL,
+    [BusinessActivity] nvarchar(100) NOT NULL,
+    [CompanyTypeId] uniqueidentifier NOT NULL,
+    [BankId] uniqueidentifier NOT NULL,
+    [SectorId] uniqueidentifier NOT NULL,
+    [OwnershipTypeId] uniqueidentifier NOT NULL,
+    [EntrepreneurId] uniqueidentifier NOT NULL,
+    [RegistrationNumber] nvarchar(30) NOT NULL,
+    [CreatedAt] datetime2 NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_Companies] PRIMARY KEY ([CompanyId]),
+    CONSTRAINT [FK_Companies_Banks_BankId] FOREIGN KEY ([BankId]) REFERENCES [Banks] ([BankId]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_Companies_BusinessSectors_SectorId] FOREIGN KEY ([SectorId]) REFERENCES [BusinessSectors] ([SectorId]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_Companies_Cities_CityOfEstablishmentId] FOREIGN KEY ([CityOfEstablishmentId]) REFERENCES [Cities] ([CityId]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_Companies_CompanyTypes_CompanyTypeId] FOREIGN KEY ([CompanyTypeId]) REFERENCES [CompanyTypes] ([CompanyTypeId]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_Companies_Entrepreneurs_EntrepreneurId] FOREIGN KEY ([EntrepreneurId]) REFERENCES [Entrepreneurs] ([EntrepreneurId]) ON DELETE CASCADE,
+    CONSTRAINT [FK_Companies_OwnershipTypes_OwnershipTypeId] FOREIGN KEY ([OwnershipTypeId]) REFERENCES [OwnershipTypes] ([OwnershipTypeId]) ON DELETE NO ACTION
+);
+2026-04-15 09:54:55.680 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [FundingProposals] (
+    [FundingProposalId] uniqueidentifier NOT NULL,
+    [FundingProposalName] nvarchar(100) NOT NULL,
+    [FundingProposalDescription] nvarchar(250) NOT NULL,
+    [RequestedAmount] decimal(18,2) NOT NULL,
+    [ProjectedJobs] smallint NOT NULL,
+    [EstimatedRevenue] decimal(18,2) NOT NULL,
+    [EntrepreneurId] uniqueidentifier NOT NULL,
+    [ProjectStatusId] uniqueidentifier NOT NULL,
+    [CreatedAt] datetime2 NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_FundingProposals] PRIMARY KEY ([FundingProposalId]),
+    CONSTRAINT [FK_FundingProposals_Entrepreneurs_EntrepreneurId] FOREIGN KEY ([EntrepreneurId]) REFERENCES [Entrepreneurs] ([EntrepreneurId]) ON DELETE CASCADE,
+    CONSTRAINT [FK_FundingProposals_ProjectStatuses_ProjectStatusId] FOREIGN KEY ([ProjectStatusId]) REFERENCES [ProjectStatuses] ([ProjectStatusId]) ON DELETE NO ACTION
+);
+2026-04-15 09:54:55.682 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [TrainingSessions] (
+    [TrainingSessionId] uniqueidentifier NOT NULL,
+    [SessionOrder] int NOT NULL IDENTITY,
+    [TrainingModuleId] uniqueidentifier NOT NULL,
+    [StartDate] date NOT NULL,
+    [EndDate] date NOT NULL,
+    [StartTime] time NOT NULL,
+    [EndTime] time NOT NULL,
+    [Location] nvarchar(150) NULL,
+    [CreatedAt] datetime2 NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_TrainingSessions] PRIMARY KEY ([TrainingSessionId]),
+    CONSTRAINT [FK_TrainingSessions_TrainingModules_TrainingModuleId] FOREIGN KEY ([TrainingModuleId]) REFERENCES [TrainingModules] ([TrainingModuleId]) ON DELETE CASCADE
+);
+2026-04-15 09:54:55.683 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [WorkshopSessions] (
+    [WorkshopSessionId] uniqueidentifier NOT NULL,
+    [SessionOrder] int NOT NULL IDENTITY,
+    [WorkshopId] uniqueidentifier NOT NULL,
+    [StartDate] date NOT NULL,
+    [EndDate] date NOT NULL,
+    [StartTime] time NOT NULL,
+    [EndTime] time NOT NULL,
+    [Location] nvarchar(150) NULL,
+    [CreatedAt] datetime2 NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_WorkshopSessions] PRIMARY KEY ([WorkshopSessionId]),
+    CONSTRAINT [FK_WorkshopSessions_Workshops_WorkshopId] FOREIGN KEY ([WorkshopId]) REFERENCES [Workshops] ([WorkshopId]) ON DELETE CASCADE
+);
+2026-04-15 09:54:55.685 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [EntrepreneurTrainingSessions] (
+    [EntrepreneurId] uniqueidentifier NOT NULL,
+    [TrainingSessionId] uniqueidentifier NOT NULL,
+    [TrainingModeId] uniqueidentifier NOT NULL,
+    [CreatedAt] datetime2 NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_EntrepreneurTrainingSessions] PRIMARY KEY ([EntrepreneurId], [TrainingSessionId]),
+    CONSTRAINT [FK_EntrepreneurTrainingSessions_Entrepreneurs_EntrepreneurId] FOREIGN KEY ([EntrepreneurId]) REFERENCES [Entrepreneurs] ([EntrepreneurId]) ON DELETE CASCADE,
+    CONSTRAINT [FK_EntrepreneurTrainingSessions_TrainingModes_TrainingModeId] FOREIGN KEY ([TrainingModeId]) REFERENCES [TrainingModes] ([TrainingModeId]) ON DELETE CASCADE,
+    CONSTRAINT [FK_EntrepreneurTrainingSessions_TrainingSessions_TrainingSessionId] FOREIGN KEY ([TrainingSessionId]) REFERENCES [TrainingSessions] ([TrainingSessionId]) ON DELETE CASCADE
+);
+2026-04-15 09:54:55.686 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [EntrepreneurWorkshopSessions] (
+    [EntrepreneurId] uniqueidentifier NOT NULL,
+    [WorkshopSessionId] uniqueidentifier NOT NULL,
+    [WorkshopModeId] uniqueidentifier NOT NULL,
+    [CreatedAt] datetime2 NULL,
+    [UpdatedAt] datetime2 NULL,
+    [WorkshopId] uniqueidentifier NULL,
+    CONSTRAINT [PK_EntrepreneurWorkshopSessions] PRIMARY KEY ([EntrepreneurId], [WorkshopSessionId]),
+    CONSTRAINT [FK_EntrepreneurWorkshopSessions_Entrepreneurs_EntrepreneurId] FOREIGN KEY ([EntrepreneurId]) REFERENCES [Entrepreneurs] ([EntrepreneurId]) ON DELETE CASCADE,
+    CONSTRAINT [FK_EntrepreneurWorkshopSessions_WorkshopModes_WorkshopModeId] FOREIGN KEY ([WorkshopModeId]) REFERENCES [WorkshopModes] ([WorkshopModeId]) ON DELETE CASCADE,
+    CONSTRAINT [FK_EntrepreneurWorkshopSessions_WorkshopSessions_WorkshopSessionId] FOREIGN KEY ([WorkshopSessionId]) REFERENCES [WorkshopSessions] ([WorkshopSessionId]) ON DELETE CASCADE,
+    CONSTRAINT [FK_EntrepreneurWorkshopSessions_Workshops_WorkshopId] FOREIGN KEY ([WorkshopId]) REFERENCES [Workshops] ([WorkshopId])
+);
+2026-04-15 09:54:55.688 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [TrainingSessionAttendance] (
+    [AttendanceId] uniqueidentifier NOT NULL,
+    [EntrepreneurId] uniqueidentifier NOT NULL,
+    [TrainingSessionId] uniqueidentifier NOT NULL,
+    [IsPresent] bit NOT NULL,
+    [Date] datetime2 NOT NULL,
+    [Minutes] int NOT NULL,
+    [CreatedAt] date NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_TrainingSessionAttendance] PRIMARY KEY ([AttendanceId]),
+    CONSTRAINT [FK_TrainingSessionAttendance_EntrepreneurTrainingSessions_EntrepreneurId_TrainingSessionId] FOREIGN KEY ([EntrepreneurId], [TrainingSessionId]) REFERENCES [EntrepreneurTrainingSessions] ([EntrepreneurId], [TrainingSessionId]) ON DELETE CASCADE
+);
+2026-04-15 09:54:55.689 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [WorkshopSessionAttendances] (
+    [AttendanceId] uniqueidentifier NOT NULL,
+    [EntrepreneurId] uniqueidentifier NOT NULL,
+    [WorkshopSessionId] uniqueidentifier NOT NULL,
+    [IsPresent] bit NOT NULL,
+    [Date] datetime2 NOT NULL,
+    [Minutes] int NOT NULL,
+    [CreatedAt] date NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_WorkshopSessionAttendances] PRIMARY KEY ([AttendanceId]),
+    CONSTRAINT [FK_WorkshopSessionAttendances_EntrepreneurWorkshopSessions_EntrepreneurId_WorkshopSessionId] FOREIGN KEY ([EntrepreneurId], [WorkshopSessionId]) REFERENCES [EntrepreneurWorkshopSessions] ([EntrepreneurId], [WorkshopSessionId]) ON DELETE CASCADE
+);
+2026-04-15 09:54:55.724 +01:00 [INF] Executed DbCommand (35ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'SectorId', N'CreatedAt', N'SectorName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[BusinessSectors]'))
+    SET IDENTITY_INSERT [BusinessSectors] ON;
+INSERT INTO [BusinessSectors] ([SectorId], [CreatedAt], [SectorName], [UpdatedAt])
+VALUES ('6fc93195-aa23-4e12-9dde-6a532008332d', '2026-04-15', N'Commerce', NULL),
+('7f8c1de3-396d-4774-a408-342ac008bb04', '2026-04-15', N'Services', NULL),
+('7f8f81d7-6530-48be-a6ab-6151d23f54e0', '2026-04-15', N'Production', NULL);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'SectorId', N'CreatedAt', N'SectorName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[BusinessSectors]'))
+    SET IDENTITY_INSERT [BusinessSectors] OFF;
+2026-04-15 09:54:55.734 +01:00 [INF] Executed DbCommand (10ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'CompanyTypeId', N'CompanyTypeName', N'CreatedAt', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[CompanyTypes]'))
+    SET IDENTITY_INSERT [CompanyTypes] ON;
+INSERT INTO [CompanyTypes] ([CompanyTypeId], [CompanyTypeName], [CreatedAt], [UpdatedAt])
+VALUES ('6fc93195-aa23-4e12-9dde-6a532008332d', N'Boutique', '2026-04-15', NULL),
+('7f8c1de3-396d-4774-a408-342ac008bb04', N'Commerce en ligne', '2026-04-15', NULL),
+('7f8f81d7-6530-48be-a6ab-6151d23f54e0', N'Food truck', '2026-04-15', NULL),
+('86bf26ac-428a-4c37-8266-1b65c59ab151', N'Étalage', '2026-04-15', NULL),
+('b9d6f9c6-5957-41c6-81ad-98dfe1f75c55', N'Garage', '2026-04-15', NULL),
+('ea504c3e-231d-4711-af21-d5a687bcb2a6', N'Imprimerie', '2026-04-15', NULL),
+('ea504c3e-231d-4711-af21-d5a687bcb2a7', N'Autre', '2026-04-15', NULL),
+('ea504c3e-231d-4711-af21-d5a687bcb2a8', N'Pharmacie', '2026-04-15', NULL);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'CompanyTypeId', N'CompanyTypeName', N'CreatedAt', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[CompanyTypes]'))
+    SET IDENTITY_INSERT [CompanyTypes] OFF;
+2026-04-15 09:54:55.744 +01:00 [INF] Executed DbCommand (10ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'EducationId', N'CreatedAt', N'EducationName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[Educations]'))
+    SET IDENTITY_INSERT [Educations] ON;
+INSERT INTO [Educations] ([EducationId], [CreatedAt], [EducationName], [UpdatedAt])
+VALUES ('6fc93195-aa23-4e12-9dde-6a532008332d', '2026-04-15', N'Graduat', NULL),
+('7f8c1de3-396d-4774-a408-342ac008bb04', '2026-04-15', N'Licence', NULL),
+('7f8f81d7-6530-48be-a6ab-6151d23f54e0', '2026-04-15', N'Primaires', NULL),
+('86bf26ac-428a-4c37-8266-1b65c59ab151', '2026-04-15', N'Autres', NULL),
+('b9d6f9c6-5957-41c6-81ad-98dfe1f75c55', '2026-04-15', N'Diplôme d’État', NULL),
+('ea504c3e-231d-4711-af21-d5a687bcb2a6', '2026-04-15', N'Sans', NULL);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'EducationId', N'CreatedAt', N'EducationName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[Educations]'))
+    SET IDENTITY_INSERT [Educations] OFF;
+2026-04-15 09:54:55.753 +01:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'EmploymentStatusId', N'CreatedAt', N'EmploymentStatusName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[EmploymentStatuses]'))
+    SET IDENTITY_INSERT [EmploymentStatuses] ON;
+INSERT INTO [EmploymentStatuses] ([EmploymentStatusId], [CreatedAt], [EmploymentStatusName], [UpdatedAt])
+VALUES ('6fc93195-aa23-4e12-9dde-6a532008332d', '2026-04-15', N'Auto-entrepreneur', NULL),
+('7f8c1de3-396d-4774-a408-342ac008bb04', '2026-04-15', N'Chômeur', NULL),
+('7f8f81d7-6530-48be-a6ab-6151d23f54e0', '2026-04-15', N'Employé', NULL),
+('86bf26ac-428a-4c37-8266-1b65c59ab151', '2026-04-15', N'Etudiant', NULL);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'EmploymentStatusId', N'CreatedAt', N'EmploymentStatusName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[EmploymentStatuses]'))
+    SET IDENTITY_INSERT [EmploymentStatuses] OFF;
+2026-04-15 09:54:55.763 +01:00 [INF] Executed DbCommand (10ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'EntrepreneurStatusId', N'CreatedAt', N'EntrepreneurStatusName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[EntrepreneurStatuses]'))
+    SET IDENTITY_INSERT [EntrepreneurStatuses] ON;
+INSERT INTO [EntrepreneurStatuses] ([EntrepreneurStatusId], [CreatedAt], [EntrepreneurStatusName], [UpdatedAt])
+VALUES ('2b3c4d5e-0001-4f5e-8b2c-111111111111', '2026-04-15', N'Approuvé', NULL),
+('2b3c4d5e-0002-4f5e-8b2c-222222222222', '2026-04-15', N'Certifié', NULL),
+('2b3c4d5e-0003-4f5e-8b2c-333333333333', '2026-04-15', N'Compte ouvert', NULL),
+('2b3c4d5e-0004-4f5e-8b2c-444444444444', '2026-04-15', N'Dossier soumis', NULL),
+('2b3c4d5e-0005-4f5e-8b2c-555555555555', '2026-04-15', N'Formation compléte', NULL),
+('2b3c4d5e-0006-4f5e-8b2c-666666666666', '2026-04-15', N'Formation en cours', NULL),
+('2b3c4d5e-0007-4f5e-8b2c-777777777777', '2026-04-15', N'Inscrit', NULL);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'EntrepreneurStatusId', N'CreatedAt', N'EntrepreneurStatusName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[EntrepreneurStatuses]'))
+    SET IDENTITY_INSERT [EntrepreneurStatuses] OFF;
+2026-04-15 09:54:55.772 +01:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'MaritalStatusId', N'CreatedAt', N'MaritalStatusName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[MaritalStatuses]'))
+    SET IDENTITY_INSERT [MaritalStatuses] ON;
+INSERT INTO [MaritalStatuses] ([MaritalStatusId], [CreatedAt], [MaritalStatusName], [UpdatedAt])
+VALUES ('6fc93195-aa23-4e12-9dde-6a532008332d', '2026-04-15', N'Célibataire', NULL),
+('7f8c1de3-396d-4774-a408-342ac008bb04', '2026-04-15', N'Divorcé·e', NULL),
+('7f8f81d7-6530-48be-a6ab-6151d23f54e0', '2026-04-15', N'Marié·e', NULL),
+('86bf26ac-428a-4c37-8266-1b65c59ab151', '2026-04-15', N'Séparé·e', NULL),
+('b9d6f9c6-5957-41c6-81ad-98dfe1f75c55', '2026-04-15', N'Veuf·ve', NULL);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'MaritalStatusId', N'CreatedAt', N'MaritalStatusName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[MaritalStatuses]'))
+    SET IDENTITY_INSERT [MaritalStatuses] OFF;
+2026-04-15 09:54:55.787 +01:00 [INF] Executed DbCommand (15ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'NationalityId', N'CreatedAt', N'NationalityName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[Nationalities]'))
+    SET IDENTITY_INSERT [Nationalities] ON;
+INSERT INTO [Nationalities] ([NationalityId], [CreatedAt], [NationalityName], [UpdatedAt])
+VALUES ('3a1b4c5d-0001-4f6e-8c3d-111111111111', '2026-04-15', N'Algérien / Algérienne', NULL),
+('3a1b4c5d-0002-4f6e-8c3d-222222222222', '2026-04-15', N'Allemand / Allemande', NULL),
+('3a1b4c5d-0003-4f6e-8c3d-333333333333', '2026-04-15', N'Américain / Américaine (États-Unis)', NULL),
+('3a1b4c5d-0004-4f6e-8c3d-444444444444', '2026-04-15', N'Anglais / Anglaise', NULL),
+('3a1b4c5d-0005-4f6e-8c3d-555555555555', '2026-04-15', N'Angolais / Angolaise', NULL),
+('3a1b4c5d-0006-4f6e-8c3d-666666666666', '2026-04-15', N'Argentin / Argentine', NULL),
+('3a1b4c5d-0007-4f6e-8c3d-777777777777', '2026-04-15', N'Australien / Australienne', NULL),
+('3a1b4c5d-0008-4f6e-8c3d-888888888888', '2026-04-15', N'Autrichien / Autrichienne', NULL),
+('3a1b4c5d-0009-4f6e-8c3d-999999999999', '2026-04-15', N'Bangladais / Bangladaise', NULL),
+('3a1b4c5d-0010-4f6e-8c3d-101010101010', '2026-04-15', N'Belge / Belge', NULL),
+('3a1b4c5d-0011-4f6e-8c3d-111111111112', '2026-04-15', N'Béninois / Béninoise', NULL),
+('3a1b4c5d-0012-4f6e-8c3d-121212121212', '2026-04-15', N'Botswanais / Botswanaise', NULL),
+('3a1b4c5d-0013-4f6e-8c3d-131313131313', '2026-04-15', N'Brésilien / Brésilienne', NULL),
+('3a1b4c5d-0014-4f6e-8c3d-141414141414', '2026-04-15', N'Burundais / Burundaise', NULL),
+('3a1b4c5d-0015-4f6e-8c3d-151515151515', '2026-04-15', N'Burkinabé / Burkinabée', NULL),
+('3a1b4c5d-0016-4f6e-8c3d-161616161616', '2026-04-15', N'Cambodgien / Cambodgienne', NULL),
+('3a1b4c5d-0017-4f6e-8c3d-171717171717', '2026-04-15', N'Camerounais / Camerounaise', NULL),
+('3a1b4c5d-0018-4f6e-8c3d-181818181818', '2026-04-15', N'Canadien / Canadienne', NULL),
+('3a1b4c5d-0019-4f6e-8c3d-191919191919', '2026-04-15', N'Centrafricain / Centrafricaine', NULL),
+('3a1b4c5d-0020-4f6e-8c3d-202020202020', '2026-04-15', N'Chilien / Chilienne', NULL),
+('3a1b4c5d-0021-4f6e-8c3d-212121212121', '2026-04-15', N'Chinois / Chinoise', NULL),
+('3a1b4c5d-0022-4f6e-8c3d-222222222223', '2026-04-15', N'Colombien / Colombienne', NULL),
+('3a1b4c5d-0023-4f6e-8c3d-232323232323', '2026-04-15', N'Comorien / Comorienne', NULL),
+('3a1b4c5d-0024-4f6e-8c3d-242424242424', '2026-04-15', N'Congolais / Congolaise (Congo-Brazzaville)', NULL),
+('3a1b4c5d-0025-4f6e-8c3d-252525252525', '2026-04-15', N'Congolais / Congolaise (RDC)', NULL),
+('3a1b4c5d-0026-4f6e-8c3d-262626262626', '2026-04-15', N'Coréen / Coréenne', NULL),
+('3a1b4c5d-0027-4f6e-8c3d-272727272727', '2026-04-15', N'Cubain / Cubaine', NULL),
+('3a1b4c5d-0028-4f6e-8c3d-282828282828', '2026-04-15', N'Danois / Danoise', NULL),
+('3a1b4c5d-0029-4f6e-8c3d-292929292929', '2026-04-15', N'Djiboutien / Djiboutienne', NULL),
+('3a1b4c5d-0030-4f6e-8c3d-303030303030', '2026-04-15', N'Égyptien / Égyptienne', NULL),
+('3a1b4c5d-0031-4f6e-8c3d-313131313131', '2026-04-15', N'Émirati / Émiratie', NULL),
+('3a1b4c5d-0032-4f6e-8c3d-323232323232', '2026-04-15', N'Équatorien / Équatorienne', NULL),
+('3a1b4c5d-0033-4f6e-8c3d-333333333334', '2026-04-15', N'Espagnol / Espagnole', NULL),
+('3a1b4c5d-0034-4f6e-8c3d-343434343434', '2026-04-15', N'Éthiopien / Éthiopienne', NULL),
+('3a1b4c5d-0035-4f6e-8c3d-353535353535', '2026-04-15', N'Finlandais / Finlandaise', NULL),
+('3a1b4c5d-0036-4f6e-8c3d-363636363636', '2026-04-15', N'Fidjien / Fidjienne', NULL),
+('3a1b4c5d-0037-4f6e-8c3d-373737373737', '2026-04-15', N'Français / Française', NULL),
+('3a1b4c5d-0038-4f6e-8c3d-383838383838', '2026-04-15', N'Gabonais / Gabonaise', NULL),
+('3a1b4c5d-0039-4f6e-8c3d-393939393939', '2026-04-15', N'Ghanéen / Ghanéenne', NULL),
+('3a1b4c5d-0040-4f6e-8c3d-404040404040', '2026-04-15', N'Grec / Grecque', NULL),
+('3a1b4c5d-0041-4f6e-8c3d-414141414141', '2026-04-15', N'Guinéen / Guinéenne', NULL),
+('3a1b4c5d-0042-4f6e-8c3d-424242424242', '2026-04-15', N'Haïtien / Haïtienne', NULL);
+INSERT INTO [Nationalities] ([NationalityId], [CreatedAt], [NationalityName], [UpdatedAt])
+VALUES ('3a1b4c5d-0043-4f6e-8c3d-434343434343', '2026-04-15', N'Hongrois / Hongroise', NULL),
+('3a1b4c5d-0044-4f6e-8c3d-444444444445', '2026-04-15', N'Indien / Indienne', NULL),
+('3a1b4c5d-0045-4f6e-8c3d-454545454545', '2026-04-15', N'Indonésien / Indonésienne', NULL),
+('3a1b4c5d-0046-4f6e-8c3d-464646464646', '2026-04-15', N'Irakien / Irakienne', NULL),
+('3a1b4c5d-0047-4f6e-8c3d-474747474747', '2026-04-15', N'Iranien / Iranienne', NULL),
+('3a1b4c5d-0048-4f6e-8c3d-484848484848', '2026-04-15', N'Irlandais / Irlandaise', NULL),
+('3a1b4c5d-0049-4f6e-8c3d-494949494949', '2026-04-15', N'Italien / Italienne', NULL),
+('3a1b4c5d-0050-4f6e-8c3d-505050505050', '2026-04-15', N'Ivoirien / Ivoirienne', NULL),
+('3a1b4c5d-0051-4f6e-8c3d-515151515151', '2026-04-15', N'Japonais / Japonaise', NULL),
+('3a1b4c5d-0052-4f6e-8c3d-525252525252', '2026-04-15', N'Jordanien / Jordanienne', NULL),
+('3a1b4c5d-0053-4f6e-8c3d-535353535353', '2026-04-15', N'Kenyan / Kényane', NULL),
+('3a1b4c5d-0054-4f6e-8c3d-545454545454', '2026-04-15', N'Koweïtien / Koweïtienne', NULL),
+('3a1b4c5d-0055-4f6e-8c3d-555555555556', '2026-04-15', N'Libanais / Libanaise', NULL),
+('3a1b4c5d-0056-4f6e-8c3d-565656565656', '2026-04-15', N'Libyen / Libyenne', NULL),
+('3a1b4c5d-0057-4f6e-8c3d-575757575757', '2026-04-15', N'Malien / Malienne', NULL),
+('3a1b4c5d-0058-4f6e-8c3d-585858585858', '2026-04-15', N'Marocain / Marocaine', NULL),
+('3a1b4c5d-0059-4f6e-8c3d-595959595959', '2026-04-15', N'Mauritanien / Mauritanienne', NULL),
+('3a1b4c5d-0060-4f6e-8c3d-606060606060', '2026-04-15', N'Malagasy / Malgache', NULL),
+('3a1b4c5d-0061-4f6e-8c3d-616161616161', '2026-04-15', N'Mexicain / Mexicaine', NULL),
+('3a1b4c5d-0062-4f6e-8c3d-626262626262', '2026-04-15', N'Mozambicain / Mozambicaine', NULL),
+('3a1b4c5d-0063-4f6e-8c3d-636363636363', '2026-04-15', N'Namibien / Namibienne', NULL),
+('3a1b4c5d-0064-4f6e-8c3d-646464646464', '2026-04-15', N'Néerlandais / Néerlandaise', NULL),
+('3a1b4c5d-0065-4f6e-8c3d-656565656565', '2026-04-15', N'Néo-Zélandais / Néo-Zélandaise', NULL),
+('3a1b4c5d-0066-4f6e-8c3d-666666666667', '2026-04-15', N'Nigérian / Nigériane', NULL),
+('3a1b4c5d-0067-4f6e-8c3d-676767676767', '2026-04-15', N'Nigérien / Nigérienne', NULL),
+('3a1b4c5d-0068-4f6e-8c3d-686868686868', '2026-04-15', N'Norvégien / Norvégienne', NULL),
+('3a1b4c5d-0069-4f6e-8c3d-696969696969', '2026-04-15', N'Ougandais / Ougandaise', NULL),
+('3a1b4c5d-0070-4f6e-8c3d-707070707070', '2026-04-15', N'Pakistanais / Pakistanaise', NULL),
+('3a1b4c5d-0071-4f6e-8c3d-717171717171', '2026-04-15', N'Péruvien / Péruvienne', NULL),
+('3a1b4c5d-0072-4f6e-8c3d-727272727272', '2026-04-15', N'Philippin / Philippine', NULL),
+('3a1b4c5d-0073-4f6e-8c3d-737373737373', '2026-04-15', N'Polonais / Polonaise', NULL),
+('3a1b4c5d-0074-4f6e-8c3d-747474747474', '2026-04-15', N'Portugais / Portugaise', NULL),
+('3a1b4c5d-0075-4f6e-8c3d-757575757575', '2026-04-15', N'Qatarien / Qatarienne', NULL),
+('3a1b4c5d-0076-4f6e-8c3d-767676767676', '2026-04-15', N'Roumain / Roumaine', NULL),
+('3a1b4c5d-0077-4f6e-8c3d-777777777778', '2026-04-15', N'Russe / Russe', NULL),
+('3a1b4c5d-0078-4f6e-8c3d-787878787878', '2026-04-15', N'Rwandais / Rwandaise', NULL),
+('3a1b4c5d-0079-4f6e-8c3d-797979797979', '2026-04-15', N'Saoudien / Saoudienne', NULL),
+('3a1b4c5d-0080-4f6e-8c3d-808080808080', '2026-04-15', N'Sénégalais / Sénégalaise', NULL),
+('3a1b4c5d-0081-4f6e-8c3d-818181818181', '2026-04-15', N'Serbe / Serbe', NULL),
+('3a1b4c5d-0082-4f6e-8c3d-828282828282', '2026-04-15', N'Somalien / Somalienne', NULL),
+('3a1b4c5d-0083-4f6e-8c3d-838383838383', '2026-04-15', N'Soudanais / Soudanaise', NULL),
+('3a1b4c5d-0084-4f6e-8c3d-848484848484', '2026-04-15', N'Sud-Africain / Sud-Africaine', NULL);
+INSERT INTO [Nationalities] ([NationalityId], [CreatedAt], [NationalityName], [UpdatedAt])
+VALUES ('3a1b4c5d-0085-4f6e-8c3d-858585858585', '2026-04-15', N'Suédois / Suédoise', NULL),
+('3a1b4c5d-0086-4f6e-8c3d-868686868686', '2026-04-15', N'Suisse / Suisse', NULL),
+('3a1b4c5d-0087-4f6e-8c3d-878787878787', '2026-04-15', N'Syrien / Syrienne', NULL),
+('3a1b4c5d-0088-4f6e-8c3d-888888888889', '2026-04-15', N'Tchadien / Tchadienne', NULL),
+('3a1b4c5d-0089-4f6e-8c3d-898989898989', '2026-04-15', N'Tanzanien / Tanzanienne', NULL),
+('3a1b4c5d-0090-4f6e-8c3d-909090909090', '2026-04-15', N'Thaïlandais / Thaïlandaise', NULL),
+('3a1b4c5d-0091-4f6e-8c3d-919191919191', '2026-04-15', N'Togolais / Togolaise', NULL),
+('3a1b4c5d-0092-4f6e-8c3d-929292929292', '2026-04-15', N'Tunisien / Tunisienne', NULL),
+('3a1b4c5d-0093-4f6e-8c3d-939393939393', '2026-04-15', N'Turc / Turque', NULL),
+('3a1b4c5d-0094-4f6e-8c3d-949494949494', '2026-04-15', N'Ukrainien / Ukrainienne', NULL),
+('3a1b4c5d-0095-4f6e-8c3d-959595959595', '2026-04-15', N'Vénézuélien / Vénézuélienne', NULL),
+('3a1b4c5d-0096-4f6e-8c3d-969696969696', '2026-04-15', N'Vietnamien / Vietnamienne', NULL),
+('3a1b4c5d-0097-4f6e-8c3d-979797979797', '2026-04-15', N'Zambien / Zambienne', NULL),
+('3a1b4c5d-0098-4f6e-8c3d-989898989898', '2026-04-15', N'Zimbabwéen / Zimbabwéenne', NULL);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'NationalityId', N'CreatedAt', N'NationalityName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[Nationalities]'))
+    SET IDENTITY_INSERT [Nationalities] OFF;
+2026-04-15 09:54:55.797 +01:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'OwnershipTypeId', N'CreatedAt', N'OwnershipTypeName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[OwnershipTypes]'))
+    SET IDENTITY_INSERT [OwnershipTypes] ON;
+INSERT INTO [OwnershipTypes] ([OwnershipTypeId], [CreatedAt], [OwnershipTypeName], [UpdatedAt])
+VALUES ('6fc93195-aa23-4e12-9dde-6a532008332d', '2026-04-15', N'Collective', NULL),
+('7f8c1de3-396d-4774-a408-342ac008bb04', '2026-04-15', N'Individuelle', NULL);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'OwnershipTypeId', N'CreatedAt', N'OwnershipTypeName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[OwnershipTypes]'))
+    SET IDENTITY_INSERT [OwnershipTypes] OFF;
+2026-04-15 09:54:55.806 +01:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'ProjectStatusId', N'CreatedAt', N'ProjectStatusName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[ProjectStatuses]'))
+    SET IDENTITY_INSERT [ProjectStatuses] ON;
+INSERT INTO [ProjectStatuses] ([ProjectStatusId], [CreatedAt], [ProjectStatusName], [UpdatedAt])
+VALUES ('6fc93195-aa23-4e12-9dde-6a532008332d', '2026-04-15', N'Approuvé', NULL),
+('7f8c1de3-396d-4774-a408-342ac008bb04', '2026-04-15', N'En revision', NULL),
+('7f8f81d7-6530-48be-a6ab-6151d23f54e0', '2026-04-15', N'Rejeté', NULL),
+('86bf26ac-428a-4c37-8266-1b65c59ab151', '2026-04-15', N'Soumis', NULL);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'ProjectStatusId', N'CreatedAt', N'ProjectStatusName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[ProjectStatuses]'))
+    SET IDENTITY_INSERT [ProjectStatuses] OFF;
+2026-04-15 09:54:55.817 +01:00 [INF] Executed DbCommand (10ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'ProvinceId', N'CreatedAt', N'ProvinceName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[Provinces]'))
+    SET IDENTITY_INSERT [Provinces] ON;
+INSERT INTO [Provinces] ([ProvinceId], [CreatedAt], [ProvinceName], [UpdatedAt])
+VALUES ('a1b2c3d4-0001-4f5e-8a1b-111111111111', '2026-04-15', N'Bas-Uele', NULL),
+('a1b2c3d4-0002-4f5e-8a1b-222222222222', '2026-04-15', N'Équateur', NULL),
+('a1b2c3d4-0003-4f5e-8a1b-333333333333', '2026-04-15', N'Haut-Katanga', NULL),
+('a1b2c3d4-0004-4f5e-8a1b-444444444444', '2026-04-15', N'Haut-Lomami', NULL),
+('a1b2c3d4-0005-4f5e-8a1b-555555555555', '2026-04-15', N'Haut-Uele', NULL),
+('a1b2c3d4-0006-4f5e-8a1b-666666666666', '2026-04-15', N'Ituri', NULL),
+('a1b2c3d4-0007-4f5e-8a1b-777777777777', '2026-04-15', N'Kasaï', NULL),
+('a1b2c3d4-0008-4f5e-8a1b-888888888888', '2026-04-15', N'Kasaï-Central', NULL),
+('a1b2c3d4-0009-4f5e-8a1b-999999999999', '2026-04-15', N'Kasaï-Oriental', NULL),
+('a1b2c3d4-0010-4f5e-8a1b-101010101010', '2026-04-15', N'Kinshasa', NULL),
+('a1b2c3d4-0011-4f5e-8a1b-111111111110', '2026-04-15', N'Kongo-Central', NULL),
+('a1b2c3d4-0012-4f5e-8a1b-121212121212', '2026-04-15', N'Kwango', NULL),
+('a1b2c3d4-0013-4f5e-8a1b-131313131313', '2026-04-15', N'Kwilu', NULL),
+('a1b2c3d4-0014-4f5e-8a1b-141414141414', '2026-04-15', N'Lomami', NULL),
+('a1b2c3d4-0015-4f5e-8a1b-151515151515', '2026-04-15', N'Lualaba', NULL),
+('a1b2c3d4-0016-4f5e-8a1b-161616161616', '2026-04-15', N'Mai-Ndombe', NULL),
+('a1b2c3d4-0017-4f5e-8a1b-171717171717', '2026-04-15', N'Maniema', NULL),
+('a1b2c3d4-0018-4f5e-8a1b-181818181818', '2026-04-15', N'Mongala', NULL),
+('a1b2c3d4-0019-4f5e-8a1b-191919191919', '2026-04-15', N'Nord-Kivu', NULL),
+('a1b2c3d4-0020-4f5e-8a1b-202020202020', '2026-04-15', N'Nord-Ubangi', NULL),
+('a1b2c3d4-0021-4f5e-8a1b-212121212121', '2026-04-15', N'Sankuru', NULL),
+('a1b2c3d4-0022-4f5e-8a1b-222222222222', '2026-04-15', N'Sud-Kivu', NULL),
+('a1b2c3d4-0023-4f5e-8a1b-232323232323', '2026-04-15', N'Sud-Ubangi', NULL),
+('a1b2c3d4-0024-4f5e-8a1b-242424242424', '2026-04-15', N'Tanganyika', NULL),
+('a1b2c3d4-0025-4f5e-8a1b-252525252525', '2026-04-15', N'Tshopo', NULL),
+('a1b2c3d4-0026-4f5e-8a1b-262626262626', '2026-04-15', N'Tshuapa', NULL);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'ProvinceId', N'CreatedAt', N'ProvinceName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[Provinces]'))
+    SET IDENTITY_INSERT [Provinces] OFF;
+2026-04-15 09:54:55.826 +01:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'TrainingModeId', N'CreatedAt', N'TrainingModeName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[TrainingModes]'))
+    SET IDENTITY_INSERT [TrainingModes] ON;
+INSERT INTO [TrainingModes] ([TrainingModeId], [CreatedAt], [TrainingModeName], [UpdatedAt])
+VALUES ('6fc93195-aa23-4e12-9dde-6a532008332d', '2026-04-15', N'In-person', NULL),
+('7f8c1de3-396d-4774-a408-342ac008bb04', '2026-04-15', N'Online', NULL),
+('7f8f81d7-6530-48be-a6ab-6151d23f54e0', '2026-04-15', N'Hybrid', NULL);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'TrainingModeId', N'CreatedAt', N'TrainingModeName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[TrainingModes]'))
+    SET IDENTITY_INSERT [TrainingModes] OFF;
+2026-04-15 09:54:55.836 +01:00 [INF] Executed DbCommand (10ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'TrainingStatusId', N'CreatedAt', N'TrainingStatusName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[TrainingStatuses]'))
+    SET IDENTITY_INSERT [TrainingStatuses] ON;
+INSERT INTO [TrainingStatuses] ([TrainingStatusId], [CreatedAt], [TrainingStatusName], [UpdatedAt])
+VALUES ('6fc93195-aa23-4e12-9dde-6a532008332d', '2026-04-15', N'Completed', NULL),
+('7f8c1de3-396d-4774-a408-342ac008bb04', '2026-04-15', N'In Progress', NULL),
+('7f8f81d7-6530-48be-a6ab-6151d23f54e0', '2026-04-15', N'Initiated', NULL);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'TrainingStatusId', N'CreatedAt', N'TrainingStatusName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[TrainingStatuses]'))
+    SET IDENTITY_INSERT [TrainingStatuses] OFF;
+2026-04-15 09:54:55.845 +01:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'WorkshopModeId', N'CreatedAt', N'UpdatedAt', N'WorkshopModeName') AND [object_id] = OBJECT_ID(N'[WorkshopModes]'))
+    SET IDENTITY_INSERT [WorkshopModes] ON;
+INSERT INTO [WorkshopModes] ([WorkshopModeId], [CreatedAt], [UpdatedAt], [WorkshopModeName])
+VALUES ('6fc93195-aa23-4e12-9dde-6a532008332d', '2026-04-15', NULL, N'In-person'),
+('7f8c1de3-396d-4774-a408-342ac008bb04', '2026-04-15', NULL, N'Online'),
+('7f8f81d7-6530-48be-a6ab-6151d23f54e0', '2026-04-15', NULL, N'Hybrid');
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'WorkshopModeId', N'CreatedAt', N'UpdatedAt', N'WorkshopModeName') AND [object_id] = OBJECT_ID(N'[WorkshopModes]'))
+    SET IDENTITY_INSERT [WorkshopModes] OFF;
+2026-04-15 09:54:55.856 +01:00 [INF] Executed DbCommand (10ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'WorkshopStatusId', N'CreatedAt', N'UpdatedAt', N'WorkshopStatusName') AND [object_id] = OBJECT_ID(N'[WorkshopStatuses]'))
+    SET IDENTITY_INSERT [WorkshopStatuses] ON;
+INSERT INTO [WorkshopStatuses] ([WorkshopStatusId], [CreatedAt], [UpdatedAt], [WorkshopStatusName])
+VALUES ('6fc93195-aa23-4e12-9dde-6a532008332d', '2026-04-15', NULL, N'Completed'),
+('7f8c1de3-396d-4774-a408-342ac008bb04', '2026-04-15', NULL, N'In Progress'),
+('7f8f81d7-6530-48be-a6ab-6151d23f54e0', '2026-04-15', NULL, N'Initiated');
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'WorkshopStatusId', N'CreatedAt', N'UpdatedAt', N'WorkshopStatusName') AND [object_id] = OBJECT_ID(N'[WorkshopStatuses]'))
+    SET IDENTITY_INSERT [WorkshopStatuses] OFF;
+2026-04-15 09:54:55.858 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_Banks_BankName] ON [Banks] ([BankName]);
+2026-04-15 09:54:55.858 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_Cities_CityName_ProvinceId] ON [Cities] ([CityName], [ProvinceId]);
+2026-04-15 09:54:55.859 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Cities_ProvinceId] ON [Cities] ([ProvinceId]);
+2026-04-15 09:54:55.860 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Companies_BankId] ON [Companies] ([BankId]);
+2026-04-15 09:54:55.861 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Companies_CityOfEstablishmentId] ON [Companies] ([CityOfEstablishmentId]);
+2026-04-15 09:54:55.862 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Companies_CompanyTypeId] ON [Companies] ([CompanyTypeId]);
+2026-04-15 09:54:55.862 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_Companies_EntrepreneurId] ON [Companies] ([EntrepreneurId]);
+2026-04-15 09:54:55.863 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Companies_OwnershipTypeId] ON [Companies] ([OwnershipTypeId]);
+2026-04-15 09:54:55.864 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Companies_SectorId] ON [Companies] ([SectorId]);
+2026-04-15 09:54:55.884 +01:00 [INF] Executed DbCommand (20ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_CompanyTypes_CompanyTypeName] ON [CompanyTypes] ([CompanyTypeName]);
+2026-04-15 09:54:55.887 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_Educations_EducationName] ON [Educations] ([EducationName]);
+2026-04-15 09:54:55.889 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_EmploymentStatuses_EmploymentStatusName] ON [EmploymentStatuses] ([EmploymentStatusName]);
+2026-04-15 09:54:55.890 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Entrepreneurs_EducationId] ON [Entrepreneurs] ([EducationId]);
+2026-04-15 09:54:55.891 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Entrepreneurs_EmploymentStatusId] ON [Entrepreneurs] ([EmploymentStatusId]);
+2026-04-15 09:54:55.892 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Entrepreneurs_EntrepreneurStatusId] ON [Entrepreneurs] ([EntrepreneurStatusId]);
+2026-04-15 09:54:55.892 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Entrepreneurs_MaritalStatusId] ON [Entrepreneurs] ([MaritalStatusId]);
+2026-04-15 09:54:55.893 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Entrepreneurs_NationalityId] ON [Entrepreneurs] ([NationalityId]);
+2026-04-15 09:54:55.894 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Entrepreneurs_ProvinceId] ON [Entrepreneurs] ([ProvinceId]);
+2026-04-15 09:54:55.896 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_Entrepreneurs_SpouseId] ON [Entrepreneurs] ([SpouseId]) WHERE [SpouseId] IS NOT NULL;
+2026-04-15 09:54:55.899 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_EntrepreneurStatuses_EntrepreneurStatusName] ON [EntrepreneurStatuses] ([EntrepreneurStatusName]);
+2026-04-15 09:54:55.900 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_EntrepreneurTrainingSessions_EntrepreneurId_TrainingSessionId] ON [EntrepreneurTrainingSessions] ([EntrepreneurId], [TrainingSessionId]);
+2026-04-15 09:54:55.900 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_EntrepreneurTrainingSessions_TrainingModeId] ON [EntrepreneurTrainingSessions] ([TrainingModeId]);
+2026-04-15 09:54:55.901 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_EntrepreneurTrainingSessions_TrainingSessionId] ON [EntrepreneurTrainingSessions] ([TrainingSessionId]);
+2026-04-15 09:54:55.902 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_EntrepreneurWorkshopSessions_EntrepreneurId_WorkshopSessionId] ON [EntrepreneurWorkshopSessions] ([EntrepreneurId], [WorkshopSessionId]);
+2026-04-15 09:54:55.902 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_EntrepreneurWorkshopSessions_WorkshopId] ON [EntrepreneurWorkshopSessions] ([WorkshopId]);
+2026-04-15 09:54:55.903 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_EntrepreneurWorkshopSessions_WorkshopModeId] ON [EntrepreneurWorkshopSessions] ([WorkshopModeId]);
+2026-04-15 09:54:55.904 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_EntrepreneurWorkshopSessions_WorkshopSessionId] ON [EntrepreneurWorkshopSessions] ([WorkshopSessionId]);
+2026-04-15 09:54:55.905 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_FundingProposals_EntrepreneurId] ON [FundingProposals] ([EntrepreneurId]);
+2026-04-15 09:54:55.905 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_FundingProposals_ProjectStatusId] ON [FundingProposals] ([ProjectStatusId]);
+2026-04-15 09:54:55.908 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_MaritalStatuses_MaritalStatusName] ON [MaritalStatuses] ([MaritalStatusName]);
+2026-04-15 09:54:55.911 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_Nationalities_NationalityName] ON [Nationalities] ([NationalityName]);
+2026-04-15 09:54:55.913 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_OwnershipTypes_OwnershipTypeName] ON [OwnershipTypes] ([OwnershipTypeName]);
+2026-04-15 09:54:55.915 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_ProjectStatuses_ProjectStatusName] ON [ProjectStatuses] ([ProjectStatusName]);
+2026-04-15 09:54:55.918 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_Provinces_ProvinceName] ON [Provinces] ([ProvinceName]);
+2026-04-15 09:54:55.920 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_TrainingModes_TrainingModeName] ON [TrainingModes] ([TrainingModeName]);
+2026-04-15 09:54:55.921 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_TrainingModules_TrainingStatusId] ON [TrainingModules] ([TrainingStatusId]);
+2026-04-15 09:54:55.921 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_TrainingModules_TrainingTitle] ON [TrainingModules] ([TrainingTitle]);
+2026-04-15 09:54:55.922 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_TrainingSessionAttendance_EntrepreneurId_TrainingSessionId] ON [TrainingSessionAttendance] ([EntrepreneurId], [TrainingSessionId]);
+2026-04-15 09:54:55.923 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_TrainingSessions_TrainingModuleId] ON [TrainingSessions] ([TrainingModuleId]);
+2026-04-15 09:54:55.925 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_TrainingStatuses_TrainingStatusName] ON [TrainingStatuses] ([TrainingStatusName]);
+2026-04-15 09:54:55.927 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_WorkshopModes_WorkshopModeName] ON [WorkshopModes] ([WorkshopModeName]);
+2026-04-15 09:54:55.928 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Workshops_WorkshopStatusId] ON [Workshops] ([WorkshopStatusId]);
+2026-04-15 09:54:55.929 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_Workshops_WorkshopTitle] ON [Workshops] ([WorkshopTitle]);
+2026-04-15 09:54:55.930 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_WorkshopSessionAttendances_EntrepreneurId_WorkshopSessionId] ON [WorkshopSessionAttendances] ([EntrepreneurId], [WorkshopSessionId]);
+2026-04-15 09:54:55.930 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_WorkshopSessions_WorkshopId] ON [WorkshopSessions] ([WorkshopId]);
+2026-04-15 09:54:55.932 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_WorkshopStatuses_WorkshopStatusName] ON [WorkshopStatuses] ([WorkshopStatusName]);
+2026-04-15 09:54:55.934 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20260415085432_InitialCreate', N'9.0.0');
+2026-04-15 09:54:55.940 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_releaseapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session';
+SELECT @result
+2026-04-15 09:58:37.107 +01:00 [INF] User profile is available. Using '/Users/equitybank/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+2026-04-15 09:58:37.152 +01:00 [INF] Now listening on: http://localhost:8586
+2026-04-15 09:58:37.153 +01:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-04-15 09:58:37.153 +01:00 [INF] Hosting environment: Development
+2026-04-15 09:58:37.153 +01:00 [INF] Content root path: /Users/equitybank/Documents/Projet/New Project/YoungFormService
+2026-04-15 10:03:21.093 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/index.html - null null
+2026-04-15 10:03:21.141 +01:00 [INF] HTTP GET /swagger/index.html responded 200 in 37.2322 ms
+2026-04-15 10:03:21.145 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/index.html - 200 null text/html;charset=utf-8 52.3729ms
+2026-04-15 10:03:21.152 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/index.js - null null
+2026-04-15 10:03:21.153 +01:00 [INF] HTTP GET /swagger/index.js responded 200 in 1.1021 ms
+2026-04-15 10:03:21.153 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/index.js - 200 null application/javascript;charset=utf-8 1.487ms
+2026-04-15 10:03:21.175 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/v1/swagger.json - null null
+2026-04-15 10:03:21.225 +01:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 50.6054 ms
+2026-04-15 10:03:21.225 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 50.9132ms
+2026-04-15 10:05:31.044 +01:00 [INF] Application is shutting down...
+2026-04-15 10:05:38.419 +01:00 [INF] User profile is available. Using '/Users/equitybank/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+2026-04-15 10:05:38.459 +01:00 [INF] Now listening on: http://localhost:8586
+2026-04-15 10:05:38.460 +01:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-04-15 10:05:38.460 +01:00 [INF] Hosting environment: Development
+2026-04-15 10:05:38.460 +01:00 [INF] Content root path: /Users/equitybank/Documents/Projet/New Project/YoungFormService
+2026-04-15 10:05:39.139 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/index.html - null null
+2026-04-15 10:05:39.189 +01:00 [INF] HTTP GET /swagger/index.html responded 200 in 38.6682 ms
+2026-04-15 10:05:39.195 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/index.js - null null
+2026-04-15 10:05:39.195 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/index.html - 200 null text/html;charset=utf-8 57.0838ms
+2026-04-15 10:05:39.196 +01:00 [INF] HTTP GET /swagger/index.js responded 200 in 1.5567 ms
+2026-04-15 10:05:39.198 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/index.js - 200 null application/javascript;charset=utf-8 3.7068ms
+2026-04-15 10:05:39.220 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/v1/swagger.json - null null
+2026-04-15 10:05:39.268 +01:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 48.5312 ms
+2026-04-15 10:05:39.269 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 48.8435ms
+2026-04-15 11:20:15.581 +01:00 [INF] Application is shutting down...
+2026-04-15 11:59:50.150 +01:00 [INF] User profile is available. Using '/Users/equitybank/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+2026-04-15 11:59:50.194 +01:00 [INF] Now listening on: http://localhost:8586
+2026-04-15 11:59:50.195 +01:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-04-15 11:59:50.195 +01:00 [INF] Hosting environment: Development
+2026-04-15 11:59:50.195 +01:00 [INF] Content root path: /Users/equitybank/Documents/Projet/New Project/YoungFormService
+2026-04-15 11:59:56.931 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/index.html - null null
+2026-04-15 11:59:56.984 +01:00 [INF] HTTP GET /swagger/index.html responded 200 in 39.9352 ms
+2026-04-15 11:59:56.988 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/index.html - 200 null text/html;charset=utf-8 58.4058ms
+2026-04-15 11:59:57.003 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/index.js - null null
+2026-04-15 11:59:57.005 +01:00 [INF] HTTP GET /swagger/index.js responded 200 in 1.0318 ms
+2026-04-15 11:59:57.005 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/index.js - 200 null application/javascript;charset=utf-8 1.6797ms
+2026-04-15 11:59:57.039 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/v1/swagger.json - null null
+2026-04-15 11:59:57.092 +01:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 53.1118 ms
+2026-04-15 11:59:57.092 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 53.5518ms

@@ -14,7 +14,8 @@ namespace EquityYouthApp.Models
         public ICollection<City> Cities { get; set; } = new List<City>();
         public ICollection<Entrepreneur> Entrepreneurs { get; set; } = new List<Entrepreneur>();
 
-        public DateOnly ? CreatedAt { get; set; } = null;
+        [Required]
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime ? UpdatedAt { get; set; } = null;
     }
 }

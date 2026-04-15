@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EquityYouthApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bcfcd7e4f5a9101efc5ad7b0ab740d4fabeb3d4c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7e90b0529e1278f94dbc6b9f54bcff97cf505e10")]
 [assembly: System.Reflection.AssemblyProductAttribute("EquityYouthApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EquityYouthApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
