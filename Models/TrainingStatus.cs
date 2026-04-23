@@ -10,7 +10,7 @@ namespace EquityYouthApp.Models
         public Guid TrainingStatusId { get; set; } = Guid.NewGuid();
 
         [Required, MaxLength(30)]
-        public string TrainingStatusName { get; set; } = string.Empty;
+        public string TrainingStatusName { get; set; } = null!;
         public ICollection<TrainingModule> TrainingModules { get; set; } = new List<TrainingModule>();
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;

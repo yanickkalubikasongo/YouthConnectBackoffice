@@ -23,6 +23,9 @@ namespace EquityYouthApp.Models
         public DateOnly StartDate { get; set; }
 
         [Required]
+        public int NumberOfDays { get; set; }
+
+        [Required]
         public DateOnly EndDate { get; set; }
 
         [Required]
@@ -36,6 +39,7 @@ namespace EquityYouthApp.Models
 
         // Relation avec les participants (entrepreneurs ou autre)
         public ICollection<EntrepreneurWorkshopSession> EntrepreneurWorkshopSessions { get; set; } = new List<EntrepreneurWorkshopSession>();
+        public ICollection<TrainerWorkshopSession> TrainerWorkshopSessions { get; set; } = new List<TrainerWorkshopSession>();
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime? UpdatedAt { get; set; } = null;
     }

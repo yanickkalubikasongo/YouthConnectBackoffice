@@ -8,8 +8,7 @@ namespace EquityYouthApp.Models
         public Guid SpouseId { get; set; } = Guid.NewGuid();
 
         [MaxLength(30)]
-        [Required]
-        public string SpouseFullName { get; set; } = string.Empty;
+        public string ? SpouseFullName { get; set; }
         [Required]
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime ? UpdatedAt { get; set; } = null;

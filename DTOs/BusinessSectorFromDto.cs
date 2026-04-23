@@ -6,6 +6,6 @@ namespace EquityYouthApp.DTOs
     {
         [Required(ErrorMessage = "Sector name is required")]
         [StringLength(15, ErrorMessage = "Sector name cannot exceed 15 characters")]
-        public string sectorName { get; set; } = string.Empty;
+        public string sectorName { get; set; } = null!;
     }
 }

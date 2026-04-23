@@ -16,19 +16,38 @@ public class TrainingModuleController : ControllerBase
     }
 
     // ==============================
-    // Ajouter un module de formation
+    // CREATE
     // ==============================
     [HttpPost]
     public IActionResult Create([FromBody] TrainingModuleDto dto)
     {
         if (!ModelState.IsValid)
-            return BadRequest(ModelState);
+        {
+            var errors = ModelState
+                .Where(x => x.Value?.Errors.Count > 0)
+                .ToDictionary(
+                    kvp => kvp.Key,
+                    kvp => kvp.Value!.Errors.Select(e => e.ErrorMessage).ToArray()
+                );
+
+            return BadRequest(new
+            {
+                success = false,
+                message = "Validation error",
+                errors
+            });
+        }
 
         var StatusId = Guid.Parse("7f8f81d7-6530-48be-a6ab-6151d23f54e0");
 
-        // Vérifier si le module existe déjà (par titre)
         if (_context.TrainingModules.Any(t => t.TrainingTitle == dto.title))
-            return Conflict(new { message = "Training module already exists." });
+        {
+            return Conflict(new
+            {
+                success = false,
+                message = "Training module already exists"
+            });
+        }
 
         var module = new TrainingModule
         {
@@ -43,12 +62,20 @@ public class TrainingModuleController : ControllerBase
         _context.TrainingModules.Add(module);
         _context.SaveChanges();
 
-        return Ok(new { message = "Training module created successfully", moduleId = module.TrainingModuleId });
+        return Ok(new
+        {
+            success = true,
+            message = "Training module created successfully",
+            data = new
+            {
+                moduleId = module.TrainingModuleId
+            }
+        });
     }
 
-    // ===========================
-    // Récupérer tous les modules
-    // ===========================
+    // ==============================
+    // GET ALL
+    // ==============================
     [HttpGet]
     public IActionResult GetAll()
     {
@@ -73,12 +100,17 @@ public class TrainingModuleController : ControllerBase
             })
             .ToList();
 
-        return Ok(modules);
+        return Ok(new
+        {
+            success = true,
+            message = "Training modules retrieved successfully",
+            data = modules
+        });
     }
 
-    // ===========================
-    // Récupérer un module par ID
-    // ===========================
+    // ==============================
+    // GET BY ID
+    // ==============================
     [HttpGet("{id}")]
     public IActionResult GetById(Guid id)
     {
@@ -105,11 +137,26 @@ public class TrainingModuleController : ControllerBase
             .FirstOrDefault();
 
         if (module == null)
-            return NotFound(new { message = "Training module not found." });
+        {
+            return NotFound(new
+            {
+                success = false,
+                message = "Training module not found",
+                data = (object?)null
+            });
+        }
 
-        return Ok(module);
+        return Ok(new
+        {
+            success = true,
+            message = "Training module retrieved successfully",
+            data = module
+        });
     }
-    
+
+    // ==============================
+    // GET WITH ENTREPRENEURS
+    // ==============================
     [HttpGet("{id}/entrepreneurs")]
     public async Task<IActionResult> GetTrainingModuleWithEntrepreneurs(Guid id)
     {
@@ -162,33 +209,112 @@ public class TrainingModuleController : ControllerBase
             .FirstOrDefaultAsync();
 
         if (module == null)
-            return NotFound("Training module not found.");
+        {
+            return NotFound(new
+            {
+                success = false,
+                message = "Training module not found",
+                data = (object?)null
+            });
+        }
 
-        return Ok(module);
+        return Ok(new
+        {
+            success = true,
+            message = "Training module with entrepreneurs retrieved successfully",
+            data = module
+        });
     }
 
+    // ==============================
+    // PATCH STATUS
+    // ==============================
+    
     [HttpPatch("{id}")]
     public async Task<IActionResult> UpdateTrainingStatus(Guid id, [FromBody] UpdateTrainingDto dto)
     {
         if (!ModelState.IsValid)
-            return BadRequest(ModelState);
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "Validation error",
+                errors = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage)
+            });
+        }
 
-        // Vérifier si le module existe
         var trainingModule = await _context.TrainingModules
             .FirstOrDefaultAsync(t => t.TrainingModuleId == id);
 
         if (trainingModule == null)
-            return NotFound($"Training module with ID {id} not found.");
+        {
+            return NotFound(new
+            {
+                success = false,
+                message = $"Training module with ID {id} not found"
+            });
+        }
 
-        // Vérifier si le statut existe
-        var statusExists = await _context.TrainingStatuses
-            .AnyAsync(s => s.TrainingStatusId == dto.TrainingStatusId);
+        // Validate if Duration and MaximumParticipantTrainingModule are greater than 0
+        if (dto.Duration <= 0)
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "Duration must be greater than 0"
+            });
+        }
 
-        if (!statusExists)
-            return BadRequest($"Training status with ID {dto.TrainingStatusId} does not exist.");
+        if (dto.MaximumParticipantTrainingModule <= 0)
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "Maximum participant count must be greater than 0"
+            });
+        }
 
-        // Mise à jour
-        
+        // Define the valid status IDs for training modules (same as workshop)
+        var validStatusIds = new List<Guid>
+        {
+            Guid.Parse("7f8c1de3-396d-4774-a408-342ac008bb04"), // In Progress
+            Guid.Parse("6fc93195-aa23-4e12-9dde-6a532008332d")  // Completed
+        };
+
+        // Prevent updating from "In Progress" or "Completed" to the initial status
+        var initialStatusId = Guid.Parse("7f8f81d7-6530-48be-a6ab-6151d23f54e0");
+        if ((trainingModule.TrainingStatusId == validStatusIds[0] || trainingModule.TrainingStatusId == validStatusIds[1]) 
+            && dto.TrainingStatusId == initialStatusId)
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "You cannot change the status of a training module that is 'In Progress' or 'Completed' back to the initial status."
+            });
+        }
+
+        // Check if the status is already the same as the new status
+        if (trainingModule.TrainingStatusId == dto.TrainingStatusId)
+        {
+            return Ok(new
+            {
+                success = true,
+                message = "No update was made. The status is already the same."
+            });
+        }
+
+        // Validate if the new status is valid
+        if (!validStatusIds.Contains(dto.TrainingStatusId))
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = $"Training status with ID {dto.TrainingStatusId} is not valid. Valid statuses are: 'In Progress' or 'Completed'."
+            });
+        }
+
         trainingModule.TrainingStatusId = dto.TrainingStatusId;
         trainingModule.Duration = dto.Duration;
         trainingModule.MaximumParticipantTrainingModule = dto.MaximumParticipantTrainingModule;
@@ -198,9 +324,13 @@ public class TrainingModuleController : ControllerBase
 
         return Ok(new
         {
+            success = true,
             message = "Training status updated successfully",
-            trainingModuleId = trainingModule.TrainingModuleId,
-            newStatusId = trainingModule.TrainingStatusId
+            data = new
+            {
+                trainingModuleId = trainingModule.TrainingModuleId,
+                newStatusId = trainingModule.TrainingStatusId
+            }
         });
     }
 }

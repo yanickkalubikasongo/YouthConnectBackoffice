@@ -6,15 +6,15 @@ namespace EquityYouthApp.DTOs
     {
         [Required]
         [MaxLength(10)]
-        public string WorkshopModeName { get; set; } = string.Empty;
+        public string WorkshopModeName { get; set; } = null!;
     }
 
     public class WorkshopModeDto
     {
         public Guid WorkshopModeId { get; set; }
-        public string WorkshopModeName { get; set; } = string.Empty;
+        public string WorkshopModeName { get; set; } = null!;
 
-        public DateOnly? CreatedAt { get; set; }
+        public DateTime? CreatedAt { get; set; }
         public DateTime? UpdatedAt { get; set; }
     }
 }

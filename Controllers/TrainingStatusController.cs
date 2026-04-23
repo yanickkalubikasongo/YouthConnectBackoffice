@@ -26,7 +26,7 @@ namespace EquityYouthApp.Controllers
                 {
                     TrainingStatusId = s.TrainingStatusId,
                     TrainingStatusName = s.TrainingStatusName,
-                    CreatedAt = s.CreatedAt,
+                    //CreatedAt = s.CreatedAt,
                     UpdatedAt = s.UpdatedAt
                 })
                 .ToListAsync();
@@ -47,7 +47,7 @@ namespace EquityYouthApp.Controllers
             {
                 TrainingStatusId = status.TrainingStatusId,
                 TrainingStatusName = status.TrainingStatusName,
-                CreatedAt = status.CreatedAt,
+               // CreatedAt = status.CreatedAt,
                 UpdatedAt = status.UpdatedAt
             };
 
@@ -68,7 +68,7 @@ namespace EquityYouthApp.Controllers
             var status = new TrainingStatus
             {
                 TrainingStatusName = dto.TrainingStatusName,
-                CreatedAt = DateOnly.FromDateTime(DateTime.UtcNow),
+               // CreatedAt = DateOnly.FromDateTime(DateTime.UtcNow),
                 UpdatedAt = DateTime.UtcNow
             };
 
@@ -82,7 +82,7 @@ namespace EquityYouthApp.Controllers
                 {
                     TrainingStatusId = status.TrainingStatusId,
                     TrainingStatusName = status.TrainingStatusName,
-                    CreatedAt = status.CreatedAt,
+                  //  CreatedAt = status.CreatedAt,
                     UpdatedAt = status.UpdatedAt
                 }
             );

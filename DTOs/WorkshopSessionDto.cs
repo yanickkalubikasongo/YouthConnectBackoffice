@@ -6,6 +6,9 @@ namespace EquityYouthApp.DTOs
     {
         [Required(ErrorMessage = "Workshop module is required.")]
         public Guid WorkshopId { get; set; }
+        
+        [Required(ErrorMessage = "Number Of Days is required.")]
+        public int NumberOfDays { get; set; }
 
         [Required(ErrorMessage = "Start date is required.")]
         public DateOnly StartDate { get; set; }
@@ -21,6 +24,10 @@ namespace EquityYouthApp.DTOs
 
         [MaxLength(150, ErrorMessage = "Location cannot exceed 150 characters.")]
         public string? Location { get; set; }
+
+        // Retirer la propriété TrainerId
+        // [Required(ErrorMessage = "Trainer is required.")]
+        // public Guid TrainerId { get; set; }
 
         // Validation personnalisée
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)

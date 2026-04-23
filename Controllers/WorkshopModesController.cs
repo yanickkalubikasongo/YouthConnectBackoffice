@@ -17,9 +17,11 @@ namespace EquityYouthApp.Controllers
             _context = context;
         }
 
-        // GET: api/workshopmodes
+        // =========================
+        // GET ALL
+        // =========================
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<WorkshopModeDto>>> GetAll()
+        public async Task<IActionResult> GetAll()
         {
             var items = await _context.WorkshopModes
                 .Select(w => new WorkshopModeDto
@@ -31,12 +33,19 @@ namespace EquityYouthApp.Controllers
                 })
                 .ToListAsync();
 
-            return Ok(items);
+            return Ok(new
+            {
+                success = true,
+                message = "Workshop modes retrieved successfully",
+                data = items
+            });
         }
 
-        // GET: api/workshopmodes/{id}
+        // =========================
+        // GET BY ID
+        // =========================
         [HttpGet("{id}")]
-        public async Task<ActionResult<WorkshopModeDto>> GetById(Guid id)
+        public async Task<IActionResult> GetById(Guid id)
         {
             var item = await _context.WorkshopModes
                 .Where(w => w.WorkshopModeId == id)
@@ -50,29 +59,58 @@ namespace EquityYouthApp.Controllers
                 .FirstOrDefaultAsync();
 
             if (item == null)
-                return NotFound();
+            {
+                return NotFound(new
+                {
+                    success = false,
+                    message = "Workshop mode not found",
+                    data = (object?)null
+                });
+            }
 
-            return Ok(item);
+            return Ok(new
+            {
+                success = true,
+                message = "Workshop mode retrieved successfully",
+                data = item
+            });
         }
 
-        // POST: api/workshopmodes
+        // =========================
+        // CREATE
+        // =========================
         [HttpPost]
-        public async Task<ActionResult<WorkshopModeDto>> Create(CreateWorkshopModeDto dto)
+        public async Task<IActionResult> Create([FromBody] CreateWorkshopModeDto dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "Validation error",
+                    errors = ModelState.Values
+                        .SelectMany(v => v.Errors)
+                        .Select(e => e.ErrorMessage)
+                });
+            }
 
             var exists = await _context.WorkshopModes
                 .AnyAsync(x => x.WorkshopModeName == dto.WorkshopModeName);
 
             if (exists)
-                return BadRequest("WorkshopModeName already exists.");
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "WorkshopModeName already exists"
+                });
+            }
 
             var entity = new WorkshopMode
             {
                 WorkshopModeId = Guid.NewGuid(),
                 WorkshopModeName = dto.WorkshopModeName,
-                CreatedAt = DateOnly.FromDateTime(DateTime.UtcNow),
+                CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
             };
 
@@ -87,7 +125,12 @@ namespace EquityYouthApp.Controllers
                 UpdatedAt = entity.UpdatedAt
             };
 
-            return CreatedAtAction(nameof(GetById), new { id = entity.WorkshopModeId }, result);
+            return CreatedAtAction(nameof(GetById), new { id = entity.WorkshopModeId }, new
+            {
+                success = true,
+                message = "Workshop mode created successfully",
+                data = result
+            });
         }
     }
 }

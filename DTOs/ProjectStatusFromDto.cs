@@ -6,6 +6,6 @@ namespace EquityYouthApp.DTOs
     {
         [Required(ErrorMessage = "Project status name is required")]
         [StringLength(30, ErrorMessage = "Project status name cannot exceed 30 characters")]
-        public string projectStatusName { get; set; } = string.Empty;
+        public string projectStatusName { get; set; } = null!;
     }
 }

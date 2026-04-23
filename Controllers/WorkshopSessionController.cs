@@ -44,7 +44,6 @@ public class WorkshopSessionsController : ControllerBase
                         ews.Entrepreneur.EntrepreneurId,
                         ews.Entrepreneur.FirstName,
                         ews.Entrepreneur.LastName,
-                        ews.Entrepreneur.MiddleName,
                         ews.Entrepreneur.PhoneNumber,
                         ews.Entrepreneur.EmailEntrepreneur
                     }).ToList()
@@ -90,7 +89,6 @@ public class WorkshopSessionsController : ControllerBase
                 ews.Entrepreneur.EntrepreneurId,
                 ews.Entrepreneur.FirstName,
                 ews.Entrepreneur.LastName,
-                ews.Entrepreneur.MiddleName,
                 ews.Entrepreneur.PhoneNumber,
                 ews.Entrepreneur.EmailEntrepreneur
             }).ToList()
@@ -103,16 +101,84 @@ public class WorkshopSessionsController : ControllerBase
     public async Task<ActionResult<WorkshopSessionDto>> Create([FromBody] WorkshopSessionDto dto)
     {
         if (!ModelState.IsValid)
-            return BadRequest(ModelState);
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "Validation failed",
+                errors = ModelState
+            });
+        }
 
-        // Vérifier que le Workshop existe
-        var workshopExists = await _context.Workshops
-            .AnyAsync(w => w.WorkshopId == dto.WorkshopId);
+        // Vérifier que l'atelier existe
+        var workshop = await _context.Workshops
+            .FirstOrDefaultAsync(w => w.WorkshopId == dto.WorkshopId);
 
-        if (!workshopExists)
-            return BadRequest($"Workshop with ID {dto.WorkshopId} does not exist.");
+        if (workshop == null)
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "Workshop not found",
+                workshopId = dto.WorkshopId
+            });
+        }
 
-        // Créer la session
+        // Validation des dates
+        var totalDays = dto.EndDate.ToDateTime(TimeOnly.MinValue)
+            .Subtract(dto.StartDate.ToDateTime(TimeOnly.MinValue))
+            .Days + 1;
+
+        if (totalDays <= 0)
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "Invalid date range: EndDate must be greater than or equal to StartDate"
+            });
+        }
+
+        // Vérifier que NumberOfDays ne dépasse pas l'intervalle entre StartDate et EndDate
+        if (dto.NumberOfDays > totalDays)
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "Number of days cannot exceed the interval between StartDate and EndDate",
+                numberOfDays = dto.NumberOfDays,
+                startDate = dto.StartDate,
+                endDate = dto.EndDate
+            });
+        }
+
+        // Vérifier si le statut de l'atelier est "Completed"
+        var completedStatusId = Guid.Parse("6fc93195-aa23-4e12-9dde-6a532008332d");
+        if (workshop.WorkshopStatusId == completedStatusId)
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "Cannot create a session for a completed workshop",
+                workshopId = dto.WorkshopId
+            });
+        }
+
+        // Vérifier les doublons de session
+        var sessionExists = await _context.WorkshopSessions
+            .AnyAsync(ws => ws.WorkshopId == dto.WorkshopId &&
+                            ws.StartDate == dto.StartDate &&
+                            ws.EndDate == dto.EndDate);
+
+        if (sessionExists)
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "A session with the same date range already exists for this workshop."
+            });
+        }
+
+        // Créer la session de l'atelier
         var session = new WorkshopSession
         {
             WorkshopId = dto.WorkshopId,
@@ -120,17 +186,24 @@ public class WorkshopSessionsController : ControllerBase
             EndDate = dto.EndDate,
             StartTime = dto.StartTime,
             EndTime = dto.EndTime,
+            NumberOfDays = dto.NumberOfDays,
             Location = dto.Location,
             CreatedAt = DateTime.UtcNow
         };
 
         _context.WorkshopSessions.Add(session);
+
+        // Plus besoin d'ajouter un formateur à la session de l'atelier
+        // J'ai retiré la partie qui ajoutait le formateur à la session
+
         await _context.SaveChangesAsync();
 
-        return CreatedAtAction(
-            nameof(GetById),
-            new { id = session.WorkshopSessionId },
-            dto
-        );
+        return CreatedAtAction(nameof(GetById), new { id = session.WorkshopSessionId }, new
+        {
+            success = true,
+            message = "Workshop session created successfully",
+            data = dto,
+            id = session.WorkshopSessionId
+        });
     }
 }

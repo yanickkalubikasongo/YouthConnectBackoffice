@@ -2,12 +2,12 @@ using System.ComponentModel.DataAnnotations;
 
 namespace EquityYouthApp.DTOs
 {
-   public class EntrepreneurUpdateFromDto
-{
-    [Required(ErrorMessage = "Entrepreneur Id is required")]
-    public Guid entrepreneurId { get; set; }
+    public class EntrepreneurUpdateFromDto
+    {
+        [Required]
+        public List<Guid> EntrepreneurIds { get; set; } = new();
 
-    [Required(ErrorMessage = "Status Id is required")]
-    public Guid entrepreneurStatusId { get; set; }
-}
+        [Required]
+        public Guid NewStatusId { get; set; }
+    }
 }

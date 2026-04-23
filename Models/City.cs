@@ -12,7 +12,7 @@ namespace EquityYouthApp.Models
         public Guid CityId { get; set; } = Guid.NewGuid();
 
         [Required, MaxLength(50)]
-        public string CityName { get; set; } = string.Empty;
+        public string CityName { get; set; } = null!;
 
         [Required]
         public Guid ProvinceId { get; set; }

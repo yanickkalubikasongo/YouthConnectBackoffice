@@ -10,7 +10,7 @@ namespace EquityYouthApp.Models
         public Guid ProjectStatusId { get; set; } = Guid.NewGuid();
 
         [Required, MaxLength(30)]
-        public string ProjectStatusName { get; set; } = string.Empty;
+        public string ProjectStatusName { get; set; } = null!;
 
         public ICollection<FundingProposalProjectStatus> FundingProposalProjectStatuses { get; set; } = new List<FundingProposalProjectStatus>();
 

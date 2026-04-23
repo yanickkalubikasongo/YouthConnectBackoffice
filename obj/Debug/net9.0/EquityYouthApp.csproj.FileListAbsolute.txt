@@ -239,14 +239,8 @@
 /Users/equitybank/Documents/Projet/New Project/YoungFormService/obj/Debug/net9.0/EquityYouthApp.csproj.CoreCompileInputs.cache
 /Users/equitybank/Documents/Projet/New Project/YoungFormService/obj/Debug/net9.0/EquityYouthApp.MvcApplicationPartsAssemblyInfo.cs
 /Users/equitybank/Documents/Projet/New Project/YoungFormService/obj/Debug/net9.0/EquityYouthApp.MvcApplicationPartsAssemblyInfo.cache
-/Users/equitybank/Documents/Projet/New Project/YoungFormService/bin/Debug/net9.0/publishyu/web.config
 /Users/equitybank/Documents/Projet/New Project/YoungFormService/bin/Debug/net9.0/appsettings.Development.json
 /Users/equitybank/Documents/Projet/New Project/YoungFormService/bin/Debug/net9.0/appsettings.json
-/Users/equitybank/Documents/Projet/New Project/YoungFormService/bin/Debug/net9.0/publishyu/appsettings.Development.json
-/Users/equitybank/Documents/Projet/New Project/YoungFormService/bin/Debug/net9.0/publishyu/appsettings.json
-/Users/equitybank/Documents/Projet/New Project/YoungFormService/bin/Debug/net9.0/publishyu/EquityYouthApp.deps.json
-/Users/equitybank/Documents/Projet/New Project/YoungFormService/bin/Debug/net9.0/publishyu/EquityYouthApp.runtimeconfig.json
-/Users/equitybank/Documents/Projet/New Project/YoungFormService/bin/Debug/net9.0/publishyu/EquityYouthApp.staticwebassets.endpoints.json
 /Users/equitybank/Documents/Projet/New Project/YoungFormService/bin/Debug/net9.0/EquityYouthApp.staticwebassets.endpoints.json
 /Users/equitybank/Documents/Projet/New Project/YoungFormService/bin/Debug/net9.0/EquityYouthApp
 /Users/equitybank/Documents/Projet/New Project/YoungFormService/bin/Debug/net9.0/EquityYouthApp.deps.json

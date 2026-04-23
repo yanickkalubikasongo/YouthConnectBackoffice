@@ -10,30 +10,21 @@ namespace EquityYouthApp.Models
         public Guid EntrepreneurId { get; set; } = Guid.NewGuid();
 
         [Required, MaxLength(15)]
-        public string FirstName { get; set; } = string.Empty;
+        public string FirstName { get; set; } = null!;
 
         [Required, MaxLength(15)]
-        public string LastName { get; set; } = string.Empty;
-
-        [MaxLength(15)]
-        public string MiddleName { get; set; } = string.Empty;
+        public string LastName { get; set; } = null!;
 
         [Required]
-        public string PhoneNumber { get; set; } = string.Empty;
-
-        [MaxLength(15)]
-        public string? FaxNumber { get; set; } = null;
-
-        public int DependentsCount { get; set; }
+        public string PhoneNumber { get; set; } = null!;
 
         [EmailAddress, MaxLength(250)]
-        public string EmailEntrepreneur { get; set; } = string.Empty;
+        public string EmailEntrepreneur { get; set; } = null!;
 
         [MaxLength(100)]
-        public string AddressEntrepreneur { get; set; } = string.Empty;
+        public string AddressEntrepreneur { get; set; } = null!;
 
-        [MaxLength(1)]
-        [Required]
+        [Required, MaxLength(1)]
         public char GenderEntrepreneur { get; set; }
 
         [Required]
@@ -41,14 +32,11 @@ namespace EquityYouthApp.Models
 
         [ForeignKey(nameof(ProvinceId))]
         [JsonIgnore]
-        public Province Province { get; set; } = null!;
-
-        [MaxLength(500)]
-        [Required]
-        public string EntrepreneurItinerary { get; set; } = string.Empty;
+        public Province ? Province { get; set; }
 
         [Required]
         public Guid NationalityId { get; set; }
+
         [ForeignKey(nameof(NationalityId))]
         [JsonIgnore]
         public Nationality Nationality { get; set; } = null!;
@@ -60,14 +48,11 @@ namespace EquityYouthApp.Models
         [JsonIgnore]
         public Education Education { get; set; } = null!;
 
-        // 1..1 inverse Company
         public Company? Company { get; set; }
-        
-        public Guid LocationId { get; set; }
-        
-        public Location Location { get; set; } = null!;
 
-        // Dans Entrepreneur
+        // 1–1 navigation ONLY
+        public EntrepreneurLocation? EntrepreneurLocation { get; set; }
+
         [Required]
         public Guid MaritalStatusId { get; set; }
 
@@ -83,14 +68,16 @@ namespace EquityYouthApp.Models
         public EmploymentStatus EmploymentStatus { get; set; } = null!;
 
         public Guid? SpouseId { get; set; }
-        public Spouse ? Spouse { get; set; } 
+        public Spouse? Spouse { get; set; }
+
         public ICollection<EntrepreneurTrainingSession> EntrepreneurTrainingSessions { get; set; } = new List<EntrepreneurTrainingSession>();
         public ICollection<EntrepreneurWorkshopSession> EntrepreneurWorkshopSessions { get; set; } = new List<EntrepreneurWorkshopSession>();
         public ICollection<EntrepreneurEntrepreneurStatus> EntrepreneurStatuses { get; set; } = new List<EntrepreneurEntrepreneurStatus>();
-        public FundingProposal FundingProposal { get; set; } = null!;
+        public FundingProposal? FundingProposal { get; set; }
 
         [Required]
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-        public DateTime ? UpdatedAt { get; set; } = null;
+
+        public DateTime? UpdatedAt { get; set; }
     }
 }

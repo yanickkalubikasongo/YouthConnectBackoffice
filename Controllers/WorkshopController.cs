@@ -16,7 +16,7 @@ public class WorkshopController : ControllerBase
     }
 
     // ===========================
-    // Ajouter un workshop
+    // CREATE
     // ===========================
     [HttpPost]
     public IActionResult Create([FromBody] WorkshopFromDto dto)
@@ -24,7 +24,16 @@ public class WorkshopController : ControllerBase
         var StatusId = Guid.Parse("7f8f81d7-6530-48be-a6ab-6151d23f54e0");
 
         if (!ModelState.IsValid)
-            return BadRequest(ModelState);
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "Validation error",
+                errors = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage)
+            });
+        }
 
         var workshop = new Workshop
         {
@@ -39,13 +48,20 @@ public class WorkshopController : ControllerBase
         _context.Workshops.Add(workshop);
         _context.SaveChanges();
 
-        return Ok(new { message = "Workshop created successfully", workshopId = workshop.WorkshopId });
+        return Ok(new
+        {
+            success = true,
+            message = "Workshop created successfully",
+            data = new
+            {
+                workshopId = workshop.WorkshopId
+            }
+        });
     }
 
-    // ============================
-    // Récupérer tous les workshops
-    // ============================
-    
+    // ===========================
+    // GET ALL
+    // ===========================
     [HttpGet]
     public IActionResult GetAll()
     {
@@ -68,13 +84,17 @@ public class WorkshopController : ControllerBase
             })
             .ToList();
 
-        return Ok(workshops);
+        return Ok(new
+        {
+            success = true,
+            message = "Workshops retrieved successfully",
+            data = workshops
+        });
     }
 
-    // ============================
-    // Récupérer un workshop par ID
-    // ============================
-    
+    // ===========================
+    // GET BY ID
+    // ===========================
     [HttpGet("{id}")]
     public IActionResult GetById(Guid id)
     {
@@ -100,11 +120,26 @@ public class WorkshopController : ControllerBase
             .FirstOrDefault();
 
         if (workshop == null)
-            return NotFound(new { message = "Workshop not found." });
+        {
+            return NotFound(new
+            {
+                success = false,
+                message = "Workshop not found",
+                data = (object?)null
+            });
+        }
 
-        return Ok(workshop);
+        return Ok(new
+        {
+            success = true,
+            message = "Workshop retrieved successfully",
+            data = workshop
+        });
     }
 
+    // ===========================
+    // GET WITH ENTREPRENEURS
+    // ===========================
     [HttpGet("{id}/entrepreneur")]
     public async Task<IActionResult> GetWorkshopWithEntrepreneurs(Guid id)
     {
@@ -133,7 +168,6 @@ public class WorkshopController : ControllerBase
                         ew.Entrepreneur.EntrepreneurId,
                         ew.Entrepreneur.FirstName,
                         ew.Entrepreneur.LastName,
-                        ew.Entrepreneur.MiddleName,
                         ew.Entrepreneur.PhoneNumber,
                         ew.Entrepreneur.EmailEntrepreneur
                     })
@@ -143,32 +177,112 @@ public class WorkshopController : ControllerBase
             .FirstOrDefaultAsync();
 
         if (workshop == null)
-            return NotFound("Workshop not found.");
+        {
+            return NotFound(new
+            {
+                success = false,
+                message = "Workshop not found",
+                data = (object?)null
+            });
+        }
 
-        return Ok(workshop);
+        return Ok(new
+        {
+            success = true,
+            message = "Workshop with entrepreneurs retrieved successfully",
+            data = workshop
+        });
     }
 
+    // ===========================
+    // UPDATE
+    // ===========================
+    
     [HttpPatch("{id}")]
     public async Task<IActionResult> UpdateWorkshopStatus(Guid id, [FromBody] UpdateWorkshop dto)
     {
         if (!ModelState.IsValid)
-            return BadRequest(ModelState);
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "Validation error",
+                errors = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage)
+            });
+        }
 
-        // Vérifier si le workshop existe
         var workshop = await _context.Workshops
             .FirstOrDefaultAsync(w => w.WorkshopId == id);
 
         if (workshop == null)
-            return NotFound($"Workshop with ID {id} not found.");
+        {
+            return NotFound(new
+            {
+                success = false,
+                message = $"Workshop with ID {id} not found"
+            });
+        }
 
-        // Vérifier si le statut existe
-        var statusExists = await _context.WorkshopStatuses
-            .AnyAsync(s => s.WorkshopStatusId == dto.workshopStatusId);
+        // Validate if Duration and MaximumParticipantWorkshop are greater than 0
+        if (dto.duration <= 0)
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "Duration must be greater than 0"
+            });
+        }
 
-        if (!statusExists)
-            return BadRequest($"Workshop status with ID {dto.workshopStatusId} does not exist.");
+        if (dto.maximumParticipantWorkshop <= 0)
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "Maximum participant count must be greater than 0"
+            });
+        }
 
-        // Mise à jour
+        // Define the valid status IDs
+        var validStatusIds = new List<Guid>
+        {
+            Guid.Parse("7f8c1de3-396d-4774-a408-342ac008bb04"), // In Progress
+            Guid.Parse("6fc93195-aa23-4e12-9dde-6a532008332d")  // Completed
+        };
+
+        // Prevent updating from "In Progress" or "Completed" to the initial status
+        var initialStatusId = Guid.Parse("7f8f81d7-6530-48be-a6ab-6151d23f54e0");
+        if ((workshop.WorkshopStatusId == validStatusIds[0] || workshop.WorkshopStatusId == validStatusIds[1]) 
+            && dto.workshopStatusId == initialStatusId)
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "You cannot change the status of a workshop that is 'In Progress' or 'Completed' back to the initial status."
+            });
+        }
+
+        // Check if the status is already the same as the new status
+        if (workshop.WorkshopStatusId == dto.workshopStatusId)
+        {
+            return Ok(new
+            {
+                success = true,
+                message = "No update was made. The status is already the same."
+            });
+        }
+
+        // Validate if the new status is valid
+        if (!validStatusIds.Contains(dto.workshopStatusId))
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = $"Workshop status with ID {dto.workshopStatusId} is not valid. Valid statuses are: 'In Progress' or 'Completed'."
+            });
+        }
+
         workshop.WorkshopStatusId = dto.workshopStatusId;
         workshop.Duration = dto.duration;
         workshop.MaximumParticipantWorkshop = dto.maximumParticipantWorkshop;
@@ -178,9 +292,13 @@ public class WorkshopController : ControllerBase
 
         return Ok(new
         {
+            success = true,
             message = "Workshop updated successfully",
-            workshopId = workshop.WorkshopId,
-            newStatusId = workshop.WorkshopStatusId
+            data = new
+            {
+                workshopId = workshop.WorkshopId,
+                newStatusId = workshop.WorkshopStatusId
+            }
         });
     }
 }

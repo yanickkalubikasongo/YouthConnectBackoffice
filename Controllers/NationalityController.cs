@@ -21,7 +21,20 @@ public class NationalityController : ControllerBase
     public IActionResult Create([FromBody] NationalityFromDto dto)
     {
         if (!ModelState.IsValid)
-            return BadRequest(ModelState);
+        {
+            var errors = ModelState
+                .Where(x => x.Value?.Errors.Count > 0)
+                .ToDictionary(
+                    kvp => kvp.Key,
+                    kvp => kvp.Value!.Errors.Select(e => e.ErrorMessage).ToArray()
+                );
+
+            return BadRequest(new
+            {
+                message = "Validation error",
+                errors
+            });
+        }
 
         // Vérifier si la nationalité existe déjà
         if (_context.Nationalities.Any(n => n.NationalityName == dto.nationalityName))

@@ -1,4 +1,4 @@
-/*using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using EquityYouthApp.DTOs;
 using EquityYouthApp.Models;
 using EquityYouthApp.Data;
@@ -10,9 +10,9 @@ using EquityYouthApp.Services;
 public class EntrepreneurController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly NotificationService _notificationService;
+    private readonly EmailService _notificationService;
 
-    public EntrepreneurController(AppDbContext context, NotificationService notificationService)
+    public EntrepreneurController(AppDbContext context, EmailService notificationService)
     {
         _context = context;
         _notificationService = notificationService;
@@ -21,13 +21,46 @@ public class EntrepreneurController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Register([FromBody] RegistrationFormDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
+        var forbiddenNationality = Guid.Parse("3a1b4c5d-0025-4f6e-8c3d-252525252525");
 
-        var StatusId = Guid.Parse("2b3c4d5e-0007-4f5e-8b2c-777777777777");
+        var errors = new Dictionary<string, string[]>();
+
+        if (!ModelState.IsValid)
+        {
+            var errors_ = ModelState
+                .Where(x => x.Value?.Errors.Count > 0)
+                .ToDictionary(
+                    kvp => kvp.Key,
+                    kvp => kvp.Value!.Errors.Select(e => e.ErrorMessage).ToArray()
+                );
+
+            return BadRequest(new
+            {
+                message = "Erreur de validation",
+                errors_
+            });
+        }
 
         if (await _context.Companies.AnyAsync(c => c.CompanyName == dto.companyName))
-            return Conflict(new { message = "Company already exists." });
+        {
+            return Ok(new
+            {
+                success = false,
+                message = "L'entreprise existe déjà."
+            });
+        }
+
+        var sectorExists = await _context.BusinessSectors
+            .AnyAsync(b => b.SectorId == dto.sector);
+
+        if (!sectorExists)
+        {
+            return Ok(new
+            {
+                success = false,
+                message = "Identifiant de secteur invalide. Le secteur n'existe pas dans la base de données."
+            });
+        }
 
         var firstStatusEntrepreneur = await _context.EntrepreneurStatuses
             .OrderBy(s => s.EntrepreneurStatusName)
@@ -41,35 +74,68 @@ public class EntrepreneurController : ControllerBase
             .OrderBy(s => s.CompanyTypeName)
             .FirstOrDefaultAsync();
 
-        if (firstStatusEntrepreneur == null)
-            return BadRequest("Aucun statut d'entrepreneur n'est défini en base.");
+        if (firstStatusEntrepreneur == null || firstStatusProject == null || firstStatusCompany == null)
+        {
+            return Ok(new
+            {
+                success = false,
+                message = "Données de statut manquantes."
+            });
+        }
 
-        if (firstStatusProject == null)
-            return BadRequest("Aucun statut du projet n'est défini en base.");
+        var cityExists = await _context.Cities
+            .AnyAsync(c => c.CityId == dto.cityOfEstablishment);
 
-        if (firstStatusCompany == null)
-            return BadRequest("Aucun statut du projet n'est défini en base.");
+        if (!cityExists)
+        {
+            return Ok(new
+            {
+                success = false,
+                message = "La ville sélectionnée n'existe pas."
+            });
+        }
+
+        // Vérification du nom du conjoint si l'état civil est 'marié'
+        Spouse? spouse = null;
+        var marriedStatusId = Guid.Parse("7f8f81d7-6530-48be-a6ab-6151d23f54e0"); // Identifiant du statut "Marié"
+
+        if (dto.maritalStatus == marriedStatusId)
+        {
+            if (string.IsNullOrWhiteSpace(dto.spouseFullName)) // Vérification si le nom du conjoint est renseigné
+            {
+                return Ok(new
+                {
+                    success = false,
+                    message = "Le nom du conjoint est obligatoire lorsque l'état civil est 'Marié'."
+                });
+            }
+
+            spouse = new Spouse
+            {
+                SpouseFullName = dto.spouseFullName
+            };
+        }
 
         var entrepreneur = new Entrepreneur
         {
             FirstName = dto.firstName,
             LastName = dto.lastName,
-            MiddleName = dto.middleName,
-            Nickname = dto.nickname,
             GenderEntrepreneur = dto.gender,
             EducationId = dto.education,
+            Spouse = spouse,
             MaritalStatusId = dto.maritalStatus,
             ProvinceId = dto.provinceId,
-            EntrepreneurStatusId = StatusId,
             NationalityId = dto.nationality,
             AddressEntrepreneur = dto.addressEntrepreneur,
-            DependentsCount = dto.DependentsCount,
             PhoneNumber = dto.phoneNumber,
             EmploymentStatusId = dto.employmentStatus,
-            FaxNumber = dto.faxNumber,
-            EntrepreneurItinerary = dto.itineraryEntrepreneur,
             EmailEntrepreneur = dto.emailEntrepreneur,
-            CreatedAt = DateTime.UtcNow
+            EntrepreneurLocation = new EntrepreneurLocation
+            {
+                EntrepreneurLocationLatitude = dto.entrepreneurLocationLatitude,
+                EntrepreneurLocationLongitude = dto.entrepreneurLocationLongitude,
+                EntrepreneurLocationAddress = dto.addressEntrepreneur
+            }
         };
 
         var company = new Company
@@ -77,116 +143,51 @@ public class EntrepreneurController : ControllerBase
             CompanyName = dto.companyName,
             BusinessActivity = dto.businessActivity,
             SectorId = dto.sector,
-            OtherName = dto.otherName,
-            Acronym = dto.acronym,
-            CompanyAddress = dto.companyAddress,
             AddressReference = dto.addressReference,
-            CompanyItinerary = dto.companyItinerary,
-            AddressUpdatedAt = dto.addressUpdatedAt,
             YearOfCreation = dto.yearOfCreation,
             CompanyTypeId = firstStatusCompany.CompanyTypeId,
             CityOfEstablishmentId = dto.cityOfEstablishment,
             EmployeeCount = dto.employeeCount,
-            OwnershipTypeId = dto.ownershipType,
-            BankId = dto.bank,
-            TaxNumber = dto.taxNumber,
-            RegistrationNumber = dto.registrationNumber,
             Entrepreneur = entrepreneur,
-            CreatedAt = DateTime.UtcNow
+            CompanyLocation = new CompanyLocation
+            {
+                CompanyLocationLatitude = dto.entrepreneurLocationLatitude,
+                CompanyLocationLongitude = dto.entrepreneurLocationLongitude,
+                CompanyLocationAddress = dto.addressEntrepreneur
+            }
         };
 
         _context.Entrepreneurs.Add(entrepreneur);
         _context.Companies.Add(company);
 
-        var fundingProposal = new FundingProposal
+        // Ajouter le conjoint à la base de données uniquement si l'entrepreneur est marié
+        if (spouse != null)
         {
-            FundingProposalName = dto.fundingProposalName,
-            FundingProposalDescription = dto.fundingProposalDescription,
-            EntrepreneurId = entrepreneur.EntrepreneurId,
-            ProjectStatusId = firstStatusProject.ProjectStatusId,
-            RequestedAmount = dto.requestedAmount,
-            ProjectedJobs = dto.projectedJob,
-            EstimatedRevenue = dto.estimatedRevenue,
-            CreatedAt = DateTime.UtcNow
-        };
-
-        _context.FundingProposals.Add(fundingProposal);
+            _context.Spouses.Add(spouse);
+        }
 
         await _context.SaveChangesAsync();
 
-        // APPEL NOTIFICATION SERVICE
-        
-        var (success, message) = await _notificationService.SendAsync(
-        dto.emailEntrepreneur,
-        "Votre inscription a été enregistrée avec succès.",
-        "fr"
-        );
-
-        return Ok(new
-        {
-            message = success
-                ? "Registration successful"
-                : $"Registration successful but notification failed: {message}",
-            emailSent = success,
-            error = success ? null : message
-        });
-    }
-
-    [HttpPatch("status")]
-    public async Task<IActionResult> UpdateEntrepreneurStatus([FromBody] EntrepreneurUpdateFromDto dto)
-    {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
-        var entrepreneur = await _context.Entrepreneurs
-            .FirstOrDefaultAsync(e => e.EntrepreneurId == dto.entrepreneurId);
-
-        if (entrepreneur == null)
-            return NotFound(new { message = "Entrepreneur not found." });
-
-        var statusExists = await _context.EntrepreneurStatuses
-            .AnyAsync(s => s.EntrepreneurStatusId == dto.entrepreneurStatusId);
-
-        if (!statusExists)
-            return BadRequest(new { message = "Invalid status." });
-
-        entrepreneur.EntrepreneurStatusId = dto.entrepreneurStatusId;
-        entrepreneur.UpdatedAt = DateTime.UtcNow;
-
-        await _context.SaveChangesAsync();
-
-        // Recharger avec navigation
-        var result = await _context.Entrepreneurs
-            .Where(e => e.EntrepreneurId == entrepreneur.EntrepreneurId)
-            .Select(e => new
-            {
-                entrepreneurId = e.EntrepreneurId,
-                firstName = e.FirstName,
-                email = e.EmailEntrepreneur,
-                statusId = e.EntrepreneurStatusId,
-                statusName = e.EntrepreneurStatus.EntrepreneurStatusName
-            })
-            .FirstOrDefaultAsync();
-
-        // =========================
-        // ✅ ENVOI EMAIL (SAFE)
-        // =========================
-        if (result != null && !string.IsNullOrWhiteSpace(result.email))
+        // ==================================
+        // Envoi de l'email de confirmation
+        // ==================================
+        if (!string.IsNullOrWhiteSpace(entrepreneur.EmailEntrepreneur))
         {
             try
             {
-                var subject = "Mise à jour de votre statut";
-
+                var subject = "Confirmation d'enregistrement";
                 var body = $@"
-                    <p>Bonjour <b>{result.firstName}</b>,</p>
-                    <p>Votre statut a été mis à jour avec succès.</p>
-                    <p><b>Nouveau statut :</b> {result.statusName}</p>
+                    <p>Bonjour <b>{entrepreneur.FirstName}</b>,</p>
+                    <p>Votre inscription a été effectuée avec succès.</p>
+                    <p><b>Nom de l'entreprise :</b> {company.CompanyName}</p>
+                    <p><b>Adresse :</b> {company.AddressReference}</p>
+                    <p>Merci de faire partie de notre programme.</p>
                     <br/>
-                    <p>Merci.</p>
+                    <p>Nous vous souhaitons bonne chance dans votre aventure entrepreneuriale !</p>
                 ";
 
                 await _notificationService.SendEmailAsync(
-                    result.email,
+                    entrepreneur.EmailEntrepreneur,
                     subject,
                     body,
                     true
@@ -194,20 +195,37 @@ public class EntrepreneurController : ControllerBase
             }
             catch (Exception ex)
             {
-                // On ne casse pas l'API si email échoue
                 Serilog.Log.Logger
                     .ForContext("notification", true)
-                    .Error(ex, "Email statut failed for {Email}", result.email);
+                    .Error(ex, "L'email d'enregistrement a échoué pour {Email}", entrepreneur.EmailEntrepreneur);
             }
         }
 
-        return Ok(result);
+        return Ok(new
+        {
+            success = true,
+            message = "Enregistrement réussi.",
+            data = new
+            {
+                entrepreneurId = entrepreneur.EntrepreneurId,
+                companyId = company.CompanyId
+            }
+        });
     }
 
     [HttpGet("{id}")]
     public IActionResult GetById(Guid id)
     {
+        // Recherche de l'entrepreneur par ID avec toutes les relations incluses
         var entrepreneur = _context.Entrepreneurs
+            .Include(e => e.EntrepreneurLocation) 
+            .Include(e => e.Spouse)
+            .Include(e => e.Province)
+            .Include(e => e.Nationality)
+            .Include(e => e.Education)
+            .Include(e => e.MaritalStatus)
+            .Include(e => e.EmploymentStatus)
+            .Include(e => e.Company)
             .Where(e => e.EntrepreneurId == id)
             .Select(e => new
             {
@@ -215,244 +233,288 @@ public class EntrepreneurController : ControllerBase
                 e.EntrepreneurId,
                 e.FirstName,
                 e.LastName,
-                e.MiddleName,
                 e.GenderEntrepreneur,
                 e.PhoneNumber,
                 e.EmailEntrepreneur,
-                e.DependentsCount,
-                e.FaxNumber,
-                e.EntrepreneurItinerary,
+                e.AddressEntrepreneur,
 
-                // RELATIONS
-                Education = new
-                {
-                    e.Education!.EducationId,
-                    e.Education!.EducationName
-                },
-                MaritalStatus = new
-                {
-                    e.MaritalStatus!.MaritalStatusId,
-                    e.MaritalStatus!.MaritalStatusName
-                },
-                Province = new
-                {
-                    e.Province!.ProvinceId,
-                    e.Province!.ProvinceName
-                },
-                Nationality = new
-                {
-                    e.Nationality!.NationalityId,
-                    e.Nationality!.NationalityName
-                },
-                EmploymentStatus = new
-                {
-                    e.EmploymentStatus!.EmploymentStatusId,
-                    e.EmploymentStatus!.EmploymentStatusName
-                },
-                EntrepreneurStatus = new
-                {
-                    e.EntrepreneurStatus!.EntrepreneurStatusId,
-                    e.EntrepreneurStatus!.EntrepreneurStatusName
-                },
-                // COMPANY
-                Company = new
-                {
-                    e.Company!.CompanyId,
-                    e.Company!.CompanyName,
-                    e.Company!.BusinessActivity,
-                    e.Company!.OtherName,
-                    e.Company!.CompanyAddress,
-                    e.Company!.AddressReference,
-                    e.Company!.CompanyItinerary,
-                    e.Company!.AddressUpdatedAt,
-                    e.Company!.YearOfCreation,
-                    e.Company!.EmployeeCount,
-                    e.Company!.TaxNumber,
-                    e.Company!.RegistrationNumber,
+                // TRAINING
+                trainings = e.EntrepreneurTrainingSessions
+                    .OrderBy(etm => etm.TrainingSession.CreatedAt)
+                    .Select(etm => new
+                    {
+                        etm.TrainingSessionId,
+                        etm.TrainingSession.CreatedAt,
+                        etm.TrainingSession.NumberOfDays,
+                        moduleTitle = etm.TrainingSession.TrainingModule.TrainingTitle,
+                        moduleDuration = etm.TrainingSession.TrainingModule.Duration
+                    }),
 
-                    BusinessSector = new
+                // WORKSHOP
+                workshops = e.EntrepreneurWorkshopSessions
+                    .OrderBy(ew => ew.WorkshopSession.CreatedAt)
+                    .Select(ew => new
                     {
-                        e.Company!.BusinessSector!.SectorId,
-                        e.Company!.BusinessSector!.SectorName
+                        ew.WorkshopSessionId,
+                        ew.WorkshopSession.CreatedAt,
+                        ew.WorkshopSession.NumberOfDays,
+                        moduleTitle = ew.WorkshopSession.Workshop.WorkshopTitle,
+                        moduleDuration = ew.WorkshopSession.Workshop.Duration
+                    }),
+
+                // LOCATION
+                EntrepreneurLocation = e.EntrepreneurLocation == null ? null : new
+                {
+                    e.EntrepreneurLocation.EntrepreneurLocationId,
+                    e.EntrepreneurLocation.EntrepreneurLocationLatitude,
+                    e.EntrepreneurLocation.EntrepreneurLocationLongitude,
+                    e.EntrepreneurLocation.EntrepreneurLocationAddress,
+                    e.EntrepreneurLocation.CreatedAt,
+                    e.EntrepreneurLocation.UpdatedAt
+                },
+
+                // SPOUSE
+                Spouse = e.Spouse == null ? null : new
+                {
+                    e.Spouse.SpouseId,
+                    e.Spouse.SpouseFullName,
+                    e.Spouse.CreatedAt,
+                    e.Spouse.UpdatedAt
+                },
+
+                // PROVINCE
+                Province = e.Province == null ? null : new
+                {
+                    e.Province.ProvinceId,
+                    e.Province.ProvinceName
+                },
+
+                // NATIONALITY
+                Nationality = e.Nationality == null ? null : new
+                {
+                    e.Nationality.NationalityId,
+                    e.Nationality.NationalityName
+                },
+
+                // EDUCATION
+                Education = e.Education == null ? null : new
+                {
+                    e.Education.EducationId,
+                    e.Education.EducationName
+                },
+
+                // MARITAL STATUS
+                MaritalStatus = e.MaritalStatus == null ? null : new
+                {
+                    e.MaritalStatus.MaritalStatusId,
+                    e.MaritalStatus.MaritalStatusName
+                },
+
+                // EMPLOYMENT STATUS
+                EmploymentStatus = e.EmploymentStatus == null ? null : new
+                {
+                    e.EmploymentStatus.EmploymentStatusId,
+                    e.EmploymentStatus.EmploymentStatusName
+                },
+
+                // COMPANY (with null checks)
+                Company = e.Company == null ? null : new
+                {
+                    e.Company.CompanyId,
+                    e.Company.CompanyName,
+                    e.Company.BusinessActivity,
+                    e.Company.AddressReference,
+                    e.Company.AddressUpdatedAt,
+                    e.Company.YearOfCreation,
+                    e.Company.EmployeeCount,
+
+                    businessSector = e.Company.BusinessSector == null ? null : new
+                    {
+                        e.Company.BusinessSector.SectorId,
+                        e.Company.BusinessSector.SectorName
                     },
-                    Bank = new
+
+                    city = e.Company.City == null ? null : new
                     {
-                        e.Company!.Bank!.BankId,
-                        e.Company!.Bank!.BankName
+                        e.Company.City.CityId,
+                        e.Company.City.CityName
                     },
-                    OwnershipType = new
+
+                    companyLocation = e.Company.CompanyLocation == null ? null : new
                     {
-                        e.Company!.OwnershipType!.OwnershipTypeId,
-                        e.Company!.OwnershipType!.OwnershipTypeName
-                    },
-                    City = new
-                    {
-                        e.Company!.City!.CityId,
-                        e.Company!.City!.CityName
+                        e.Company.CompanyLocation.CompanyLocationId,
+                        e.Company.CompanyLocation.CompanyLocationLatitude,
+                        e.Company.CompanyLocation.CompanyLocationLongitude,
+                        e.Company.CompanyLocation.CompanyLocationAddress,
+                        e.Company.CompanyLocation.CreatedAt,
+                        e.Company.CompanyLocation.UpdatedAt
                     }
                 },
-                FundingProposal = new 
+
+                // FUNDING PROPOSAL (nullable check)
+                FundingProposal = e.FundingProposal == null ? null : new
                 {
-                    e.FundingProposal!.EstimatedRevenue,
-                    e.FundingProposal!.FundingProposalDescription,
-                    e.FundingProposal!.FundingProposalId,
-                    e.FundingProposal!.FundingProposalName,
-                    e.FundingProposal!.ProjectedJobs,
-                    e.FundingProposal!.RequestedAmount
+                    e.FundingProposal.EstimatedRevenue,
+                    e.FundingProposal.FundingProposalDescription,
+                    e.FundingProposal.FundingProposalId,
+                    e.FundingProposal.FundingProposalName,
+                    e.FundingProposal.ProjectedJobs,
+                    e.FundingProposal.RequestedAmount
                 }
             })
             .FirstOrDefault();
 
         if (entrepreneur == null)
+        {
             return NotFound(new { message = "Entrepreneur not found." });
+        }
 
         return Ok(entrepreneur);
     }
 
     [HttpGet]
-    public IActionResult GetAll()
+    public IActionResult GetAll(int page = 1, int pageSize = 10)
     {
-        var entrepreneurs = _context.Entrepreneurs
+        if (page < 1) page = 1;
+        if (pageSize < 1) pageSize = 10;
+
+        // Récupération simple des entrepreneurs et de leurs relations, avec inclusion de Spouse et EntrepreneurLocation
+        var query = _context.Entrepreneurs
+            .Include(e => e.EntrepreneurLocation) 
+            .Include(e => e.Spouse)
+            .Include(e => e.Province)
+            .Include(e => e.Nationality)
+            .Include(e => e.Education)
+            .Include(e => e.MaritalStatus)
+            .Include(e => e.EmploymentStatus)
+            .Include(e => e.Company)
             .Select(e => new
             {
                 // ENTREPRENEUR
                 e.EntrepreneurId,
                 e.FirstName,
                 e.LastName,
-                e.MiddleName,
                 e.GenderEntrepreneur,
                 e.PhoneNumber,
                 e.EmailEntrepreneur,
-                e.DependentsCount,
-                e.FaxNumber,
-                e.EntrepreneurItinerary,
+                e.AddressEntrepreneur,
 
-                // RELATIONS
-                Education = new
-                {
-                    e.Education!.EducationId,
-                    e.Education!.EducationName
-                },
-                MaritalStatus = new
-                {
-                    e.MaritalStatus!.MaritalStatusId,
-                    e.MaritalStatus!.MaritalStatusName
-                },
-                Province = new
-                {
-                    e.Province!.ProvinceId,
-                    e.Province!.ProvinceName
-                },
-                Nationality = new
-                {
-                    e.Nationality!.NationalityId,
-                    e.Nationality!.NationalityName
-                },
-                EmploymentStatus = new
-                {
-                    e.EmploymentStatus!.EmploymentStatusId,
-                    e.EmploymentStatus!.EmploymentStatusName
-                },
-                EntrepreneurStatus = new
-                {
-                    e.EntrepreneurStatus!.EntrepreneurStatusId,
-                    e.EntrepreneurStatus!.EntrepreneurStatusName
-                },
-
-                // COMPANY
-                Company = new
-                {
-                    e.Company!.CompanyId,
-                    e.Company!.CompanyName,
-                    e.Company!.BusinessActivity,
-                    e.Company!.OtherName,
-                    e.Company!.CompanyAddress,
-                    e.Company!.AddressReference,
-                    e.Company!.CompanyItinerary,
-                    e.Company!.AddressUpdatedAt,
-                    e.Company!.YearOfCreation,
-                    e.Company!.EmployeeCount,
-                    e.Company!.TaxNumber,
-                    e.Company!.RegistrationNumber,
-
-                    BusinessSector = new
-                    {
-                        e.Company!.BusinessSector!.SectorId,
-                        e.Company!.BusinessSector!.SectorName
-                    },
-                    Bank = new
-                    {
-                        e.Company!.Bank!.BankId,
-                        e.Company!.Bank!.BankName
-                    },
-                    OwnershipType = new
-                    {
-                        e.Company!.OwnershipType!.OwnershipTypeId,
-                        e.Company!.OwnershipType!.OwnershipTypeName
-                    },
-                    City = new
-                    {
-                        e.Company!.City!.CityId,
-                        e.Company!.City!.CityName
-                    }
-                },
-                FundingProposal = new 
-                {
-                    e.FundingProposal!.EstimatedRevenue,
-                    e.FundingProposal!.FundingProposalDescription,
-                    e.FundingProposal!.FundingProposalId,
-                    e.FundingProposal!.FundingProposalName,
-                    e.FundingProposal!.ProjectedJobs,
-                    e.FundingProposal!.RequestedAmount
-                }
-            })
-            .ToList();
-
-        return Ok(entrepreneurs);
-    }
-
-    [HttpGet("{id}/training")]
-    public async Task<IActionResult> GetEntrepreneurWithTrainings(Guid id)
-    {
-        var entrepreneur = await _context.Entrepreneurs
-            .Where(e => e.EntrepreneurId == id)
-            .Select(e => new
-            {
-                e.EntrepreneurId,
-                e.FirstName,
-                e.LastName,
-                e.MiddleName,
-                e.PhoneNumber,
-                e.EmailEntrepreneur,
-
-                EntrepreneurStatus = new
-                {
-                    e.EntrepreneurStatus!.EntrepreneurStatusId,
-                    e.EntrepreneurStatus!.EntrepreneurStatusName
-                },
-                FundingProposal = new 
-                {
-                    e.FundingProposal!.EstimatedRevenue,
-                    e.FundingProposal!.FundingProposalDescription,
-                    e.FundingProposal!.FundingProposalId,
-                    e.FundingProposal!.FundingProposalName,
-                    e.FundingProposal!.ProjectedJobs,
-                    e.FundingProposal!.RequestedAmount
-                },
-                
-                Trainings = e.EntrepreneurTrainingSessions
+                // TRAINING
+                trainings = e.EntrepreneurTrainingSessions
+                    .OrderBy(etm => etm.TrainingSession.CreatedAt)
                     .Select(etm => new
                     {
                         etm.TrainingSessionId,
-                        ModuleTitle = etm.TrainingSession.TrainingModule.TrainingTitle
-                    })
-                    .ToList()
-            })
-            .FirstOrDefaultAsync();
+                        etm.TrainingSession.CreatedAt,
+                        etm.TrainingSession.NumberOfDays,
+                        moduleTitle = etm.TrainingSession.TrainingModule.TrainingTitle,
+                        moduleDuration = etm.TrainingSession.TrainingModule.Duration
+                    }),
 
-        if (entrepreneur == null)
-            return NotFound("Entrepreneur not found.");
+                // WORKSHOP
+                workshops = e.EntrepreneurWorkshopSessions
+                    .OrderBy(ew => ew.WorkshopSession.CreatedAt)
+                    .Select(ew => new
+                    {
+                        ew.WorkshopSessionId,
+                        ew.WorkshopSession.CreatedAt,
+                        ew.WorkshopSession.NumberOfDays,
+                        moduleTitle = ew.WorkshopSession.Workshop.WorkshopTitle,
+                        moduleDuration = ew.WorkshopSession.Workshop.Duration
+                    }),
 
-        return Ok(entrepreneur);
+                // LOCATION
+                EntrepreneurLocation = e.EntrepreneurLocation != null ? new 
+                {
+                    e.EntrepreneurLocation.EntrepreneurLocationId,
+                    e.EntrepreneurLocation.EntrepreneurLocationLatitude,
+                    e.EntrepreneurLocation.EntrepreneurLocationLongitude,
+                    e.EntrepreneurLocation.EntrepreneurLocationAddress,
+                    e.EntrepreneurLocation.CreatedAt,
+                    e.EntrepreneurLocation.UpdatedAt
+                } : null,
+
+                // SPOUSE
+                Spouse = e.Spouse != null ? new 
+                {
+                    e.Spouse.SpouseId,
+                    e.Spouse.SpouseFullName,
+                    e.Spouse.CreatedAt,
+                    e.Spouse.UpdatedAt
+                } : null,
+
+                // PROVINCE
+                
+                Province = e.Province == null ? null : new
+                {
+                    e.Province!.ProvinceId,
+                    e.Province.ProvinceName
+                },
+
+                // NATIONALITY
+                Nationality = new
+                {
+                    e.Nationality.NationalityId,
+                    e.Nationality.NationalityName
+                },
+
+                // NATIONALITY
+                Education = new
+                {
+                    e.Education.EducationId,
+                    e.Education.EducationName
+                },
+
+                // MARITALSTATUS
+                MaritalStatus = new
+                {
+                    e.MaritalStatus.MaritalStatusId,
+                    e.MaritalStatus.MaritalStatusName
+                },
+
+                // MARITALSTATUS
+                EmploymentStatus = new
+                {
+                    e.EmploymentStatus.EmploymentStatusId,
+                    e.EmploymentStatus.EmploymentStatusName
+                },
+
+                // COMPANY
+                Company = e.Company == null ? null : new
+                {
+                    AddressReference = e.Company.AddressReference ?? "N/A",
+                    e.Company.AddressUpdatedAt,
+                    e.Company.BusinessSector,
+                    e.Company.City,
+                    e.Company.CityOfEstablishmentId,
+                    e.Company.CompanyId,
+                    e.Company.CompanyLocation,
+                    e.Company.CompanyName,
+                    e.Company.CompanyType,
+                    e.Company.CompanyTypeId,
+                    e.Company.EmployeeCount
+                }
+            });
+
+        // Total count avant pagination
+        var totalItems = query.Count();
+
+        // Récupérer les entrepreneurs avec pagination, sans effectuer de calculs côté client
+        var entrepreneurs = query
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToList();
+
+        return Ok(new
+        {
+            data = entrepreneurs,
+            pagination = new
+            {
+                page,
+                pageSize,
+                totalItems,
+                totalPages = (int)Math.Ceiling(totalItems / (double)pageSize)
+            }
+        });
     }
-}*/
+}

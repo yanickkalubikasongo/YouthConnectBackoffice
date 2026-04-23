@@ -31,7 +31,8 @@ namespace EquityYouthApp.Controllers
                 })
                 .ToListAsync();
 
-            return Ok(statuses);
+            // Retourner les données sous forme JSON
+            return Ok(new { data = statuses });
         }
         
         [HttpGet("{id}")]
@@ -42,7 +43,7 @@ namespace EquityYouthApp.Controllers
                 .FirstOrDefaultAsync(s => s.WorkshopStatusId == id);
 
             if (status == null)
-                return NotFound($"Workshop status with ID {id} was not found.");
+                return NotFound(new { message = $"Workshop status with ID {id} was not found." });
 
             var dto = new WorkshopStatusReadDto
             {
@@ -52,25 +53,25 @@ namespace EquityYouthApp.Controllers
                 UpdatedAt = status.UpdatedAt
             };
 
-            return Ok(dto);
+            return Ok(new { data = dto });
         }
 
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] WorkshopStatusCreateDto dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+                return BadRequest(new { message = "Invalid model data.", errors = ModelState });
 
             var exists = await _context.WorkshopStatuses
                 .AnyAsync(x => x.WorkshopStatusName == dto.WorkshopStatusName);
 
             if (exists)
-                return Conflict("A workshop status with this name already exists.");
+                return Conflict(new { message = "A workshop status with this name already exists." });
 
             var status = new WorkshopStatus
             {
                 WorkshopStatusName = dto.WorkshopStatusName,
-                CreatedAt = DateOnly.FromDateTime(DateTime.UtcNow),
+                CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
             };
 
@@ -80,40 +81,40 @@ namespace EquityYouthApp.Controllers
             return CreatedAtAction(
                 nameof(GetById),
                 new { id = status.WorkshopStatusId },
-                new WorkshopStatusReadDto
-                {
-                    WorkshopStatusId = status.WorkshopStatusId,
-                    WorkshopStatusName = status.WorkshopStatusName,
-                    CreatedAt = status.CreatedAt,
-                    UpdatedAt = status.UpdatedAt
-                }
-            );
+                new { data = new WorkshopStatusReadDto
+                    {
+                        WorkshopStatusId = status.WorkshopStatusId,
+                        WorkshopStatusName = status.WorkshopStatusName,
+                        CreatedAt = status.CreatedAt,
+                        UpdatedAt = status.UpdatedAt
+                    }
+                });
         }
 
         [HttpPatch("{id}")]
         public async Task<IActionResult> Update(Guid id, [FromBody] WorkshopStatusUpdateDto dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+                return BadRequest(new { message = "Invalid model data.", errors = ModelState });
 
             var status = await _context.WorkshopStatuses
                 .FirstOrDefaultAsync(x => x.WorkshopStatusId == id);
 
             if (status == null)
-                return NotFound($"Workshop status with ID {id} was not found.");
+                return NotFound(new { message = $"Workshop status with ID {id} was not found." });
 
             var duplicate = await _context.WorkshopStatuses
                 .AnyAsync(x => x.WorkshopStatusName == dto.WorkshopStatusName && x.WorkshopStatusId != id);
 
             if (duplicate)
-                return Conflict("Another workshop status with this name already exists.");
+                return Conflict(new { message = "Another workshop status with this name already exists." });
 
             status.WorkshopStatusName = dto.WorkshopStatusName;
             status.UpdatedAt = DateTime.UtcNow;
 
             await _context.SaveChangesAsync();
 
-            return Ok("Workshop status updated successfully.");
+            return Ok(new { message = "Workshop status updated successfully." });
         }
     }
 }

@@ -12,24 +12,16 @@ namespace EquityYouthApp.Models
         public Guid CompanyId { get; set; } = Guid.NewGuid();
 
         [Required, MaxLength(100)]
-        public string CompanyName { get; set; } = string.Empty;
+        public string CompanyName { get; set; } = null!;
 
-        [MaxLength(100)]
-        public string OtherName { get; set; } = string.Empty;
+        [MaxLength(50)]
+        public string AddressReference { get; set; } = null!;
 
-        [MaxLength(10)]
-        public string Acronym { get; set; } = string.Empty;
-
-        [MaxLength(30)]
-        public string TaxNumber { get; set; } = string.Empty;
-        public Guid LocationId { get; set; }
-        public Location Location { get; set; } = null!;
-
-        [Required, MaxLength(30)]
-        public string AddressReference { get; set; } = string.Empty;
+        // 1–1 relation (navigation only)
+        public CompanyLocation CompanyLocation { get; set; } = null!;
 
         [Required]
-        public DateOnly AddressUpdatedAt { get; set; } // date de la derniere adresse
+        public DateOnly AddressUpdatedAt { get; set; }
 
         [Required]
         public short EmployeeCount { get; set; }
@@ -43,13 +35,9 @@ namespace EquityYouthApp.Models
 
         [Required]
         public short YearOfCreation { get; set; }
-        
-        [MaxLength(500)]
-        [Required]
-        public string CompanyItinerary { get; set; } = string.Empty;
 
         [Required, MaxLength(100)]
-        public string BusinessActivity { get; set; } = string.Empty;
+        public string BusinessActivity { get; set; } = null!;
 
         [Required]
         public Guid CompanyTypeId { get; set; }
@@ -59,13 +47,6 @@ namespace EquityYouthApp.Models
         public CompanyType CompanyType { get; set; } = null!;
 
         [Required]
-        public Guid BankId { get; set; }
-
-        [ForeignKey(nameof(BankId))]
-        [JsonIgnore]
-        public Bank Bank { get; set; } = null!;
-
-        [Required]
         public Guid SectorId { get; set; }
 
         [ForeignKey(nameof(SectorId))]
@@ -73,24 +54,13 @@ namespace EquityYouthApp.Models
         public BusinessSector BusinessSector { get; set; } = null!;
 
         [Required]
-        public Guid OwnershipTypeId { get; set; }
-
-        [ForeignKey(nameof(OwnershipTypeId))]
-        [JsonIgnore]
-        public OwnershipType OwnershipType { get; set; } = null!;
-
-        // 1..1 Entrepreneur
-        [Required]
         public Guid EntrepreneurId { get; set; }
 
         [ForeignKey(nameof(EntrepreneurId))]
         [JsonIgnore]
         public Entrepreneur Entrepreneur { get; set; } = null!;
 
-        [MaxLength(30)]
-        public string RegistrationNumber { get; set; } = string.Empty;
-
-        public DateTime ? CreatedAt { get; set; } = null;
-        public DateTime ? UpdatedAt { get; set; } = null;
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime? UpdatedAt { get; set; }
     }
 }

@@ -6,7 +6,7 @@ namespace EquityYouthApp.DTOs
     {
         [Required(ErrorMessage = "City name is required")]
         [StringLength(50, ErrorMessage = "City name cannot exceed 50 characters")]
-        public string cityName { get; set; } = string.Empty;
+        public string cityName { get; set; } = null!;
 
         [Required(ErrorMessage = "Province ID is required")]
         public Guid provinceId { get; set; } // référence à la province

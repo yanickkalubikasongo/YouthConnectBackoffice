@@ -10,7 +10,7 @@ namespace EquityYouthApp.Models
         public Guid WorkshopStatusId { get; set; } = Guid.NewGuid();
 
         [Required, MaxLength(30)]
-        public string WorkshopStatusName { get; set; } = string.Empty;
+        public string WorkshopStatusName { get; set; } = null!;
         public ICollection<Workshop> Workshops { get; set; } = new List<Workshop>();
 
         [Required]

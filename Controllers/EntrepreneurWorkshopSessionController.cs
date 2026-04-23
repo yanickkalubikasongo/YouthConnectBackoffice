@@ -1,4 +1,4 @@
-/*using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using EquityYouthApp.Data;
 using EquityYouthApp.Models;
@@ -21,14 +21,23 @@ public class EntrepreneurWorkshopSessionController : ControllerBase
     public async Task<IActionResult> Create([FromBody] EntrepreneurWorkshopSessionDto dto)
     {
         if (!ModelState.IsValid)
-            return BadRequest(ModelState);
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "Invalid request data.",
+                errors = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage)
+            });
+        }
 
         using var transaction = await _context.Database.BeginTransactionAsync();
 
         try
         {
             // ==============================
-            // 🔎 EXTRACTION IDS DISTINCTS
+            // 🔎 IDS
             // ==============================
             var entrepreneurIds = dto.registrations.Select(r => r.entrepreneurId).Distinct().ToList();
             var workshopIds = dto.registrations.Select(r => r.workshopSessionId).Distinct().ToList();
@@ -43,7 +52,41 @@ public class EntrepreneurWorkshopSessionController : ControllerBase
                 .ToListAsync();
 
             if (existingEntrepreneurs.Count != entrepreneurIds.Count)
-                return NotFound("One or more entrepreneurs do not exist.");
+            {
+                return NotFound(new
+                {
+                    success = false,
+                    message = "One or more entrepreneurs do not exist."
+                });
+            }
+
+            // ==============================
+            // 🔐 CHECK STATUT APPROUVÉ
+            // ==============================
+            var approvedStatusId = Guid.Parse("2b3c4d5e-0001-4f5e-8b2c-111111111111");
+
+            var approvedEntrepreneurs = await _context.EntrepreneurEntrepreneurStatuses
+                .Where(x =>
+                    entrepreneurIds.Contains(x.EntrepreneurId) &&
+                    x.EntrepreneurStatusId == approvedStatusId &&
+                    x.IsActive)
+                .Select(x => x.EntrepreneurId)
+                .Distinct()
+                .ToListAsync();
+
+            var notApproved = entrepreneurIds
+                .Except(approvedEntrepreneurs)
+                .ToList();
+
+            if (notApproved.Any())
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "Some entrepreneurs are not approved for workshop registration.",
+                    notApprovedEntrepreneurs = notApproved
+                });
+            }
 
             // ==============================
             // ✅ VALIDATION WORKSHOPS
@@ -54,7 +97,13 @@ public class EntrepreneurWorkshopSessionController : ControllerBase
                 .ToListAsync();
 
             if (existingWorkshops.Count != workshopIds.Count)
-                return NotFound("One or more workshops do not exist.");
+            {
+                return NotFound(new
+                {
+                    success = false,
+                    message = "One or more workshops do not exist."
+                });
+            }
 
             // ==============================
             // ✅ VALIDATION MODES
@@ -65,19 +114,26 @@ public class EntrepreneurWorkshopSessionController : ControllerBase
                 .ToListAsync();
 
             if (existingModes.Count != modeIds.Count)
-                return NotFound("One or more workshop modes do not exist.");
+            {
+                return NotFound(new
+                {
+                    success = false,
+                    message = "One or more workshop modes do not exist."
+                });
+            }
 
             // ==============================
-            // 🔁 COMBINAISONS EXISTANTES
+            // 🔁 EXISTING COMBINATIONS
             // ==============================
             var existingCombinations = await _context.EntrepreneurWorkshopSessions
-                .Where(ew => entrepreneurIds.Contains(ew.EntrepreneurId) &&
-                            workshopIds.Contains(ew.WorkshopSessionId))
+                .Where(ew =>
+                    entrepreneurIds.Contains(ew.EntrepreneurId) &&
+                    workshopIds.Contains(ew.WorkshopSessionId))
                 .Select(ew => new { ew.EntrepreneurId, ew.WorkshopSessionId })
                 .ToListAsync();
 
             // ==============================
-            // 🆕 NOUVEAUX ENREGISTREMENTS
+            // 🆕 NEW RECORDS
             // ==============================
             var newRecords = dto.registrations
                 .Where(r => !existingCombinations.Any(ec =>
@@ -92,9 +148,6 @@ public class EntrepreneurWorkshopSessionController : ControllerBase
                 })
                 .ToList();
 
-            // ==============================
-            // 💾 SAVE DB
-            // ==============================
             if (newRecords.Any())
             {
                 await _context.EntrepreneurWorkshopSessions.AddRangeAsync(newRecords);
@@ -102,35 +155,8 @@ public class EntrepreneurWorkshopSessionController : ControllerBase
             }
 
             // ==============================
-            // 🔄 UPDATE STATUT ENTREPRENEURS
+            // 📩 EMAIL
             // ==============================
-
-            var statusId = Guid.Parse("2b3c4d5e-0006-4f5e-8b2c-666666666666");
-
-            var entrepreneursToUpdateIds = newRecords
-                .Select(r => r.EntrepreneurId)
-                .Distinct()
-                .ToList();
-
-            var entrepreneursToUpdate = await _context.Entrepreneurs
-                .Where(e => entrepreneursToUpdateIds.Contains(e.EntrepreneurId))
-                .ToListAsync();
-
-            foreach (var entrepreneur in entrepreneursToUpdate)
-            {
-                entrepreneur.EntrepreneurStatusId = statusId;
-                entrepreneur.UpdatedAt = DateTime.UtcNow;
-            }
-
-            if (entrepreneursToUpdate.Any())
-            {
-                await _context.SaveChangesAsync();
-            }
-
-            // ==============================
-            // 📩 EMAIL (OPTIMISÉ)
-            // ==============================
-
             var workshopCache = await _context.WorkshopSessions
                 .Where(w => workshopIds.Contains(w.WorkshopSessionId))
                 .OrderBy(w => w.SessionOrder)
@@ -187,15 +213,15 @@ public class EntrepreneurWorkshopSessionController : ControllerBase
                 }
             }
 
-            // ✅ COMMIT
+            // ==============================
+            // COMMIT
+            // ==============================
             await transaction.CommitAsync();
 
-            // ==============================
-            // 📤 RESPONSE
-            // ==============================
             return Ok(new
             {
-                message = "Processing completed",
+                success = true,
+                message = "Processing completed successfully.",
                 addedCount = newRecords.Count,
                 ignoredCount = dto.registrations.Count - newRecords.Count,
                 addedRegistrations = newRecords.Select(r => new
@@ -212,7 +238,11 @@ public class EntrepreneurWorkshopSessionController : ControllerBase
 
             Serilog.Log.Error(ex, "Workshop transaction failed");
 
-            return StatusCode(500, "An error occurred while processing the request.");
+            return StatusCode(500, new
+            {
+                success = false,
+                message = "An error occurred while processing the request."
+            });
         }
     }
-} */
+}

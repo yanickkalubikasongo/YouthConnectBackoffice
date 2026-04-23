@@ -7,7 +7,7 @@ namespace EquityYouthApp.Models
     public class FundingProposalProjectStatus
     {
         public Guid ProjectStatusId { get; set; }
-        
+
         [ForeignKey(nameof(ProjectStatusId))]
         [JsonIgnore]
         public ProjectStatus ProjectStatus { get; set; } = null!;
@@ -16,7 +16,6 @@ namespace EquityYouthApp.Models
         [ForeignKey(nameof(FundingProposalId))]
         [JsonIgnore]
         public FundingProposal FundingProposal { get; set; } = null!;
-
         public bool IsActive { get; set; } = false;
 
         [Required]

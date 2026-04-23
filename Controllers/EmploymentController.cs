@@ -18,7 +18,20 @@ public class EmploymentStatusController : ControllerBase
     public IActionResult Register([FromBody] EmploymentStatusDto dto)
     {
         if (!ModelState.IsValid)
-            return BadRequest(ModelState);
+        {
+            var errors = ModelState
+                .Where(x => x.Value?.Errors.Count > 0)
+                .ToDictionary(
+                    kvp => kvp.Key,
+                    kvp => kvp.Value!.Errors.Select(e => e.ErrorMessage).ToArray()
+                );
+
+            return BadRequest(new
+            {
+                message = "Validation error",
+                errors
+            });
+        }
 
         if (_context.EmploymentStatuses.Any(e => e.EmploymentStatusName == dto.employmentStatusName))
             return Conflict(new { message = "Employment status already exists." });

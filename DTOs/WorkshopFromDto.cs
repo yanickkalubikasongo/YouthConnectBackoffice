@@ -6,11 +6,11 @@ namespace EquityYouthApp.DTOs
     {
         [Required(ErrorMessage = "Workshop title is required")]
         [StringLength(100, ErrorMessage = "Workshop title cannot exceed 100 characters")]
-        public string workshopTitle { get; set; } = string.Empty;
+        public string workshopTitle { get; set; } = null!;
 
         [Required(ErrorMessage = "Description is required")]
         [StringLength(500, ErrorMessage = "Description cannot exceed 500 characters")]
-        public string description { get; set; } = string.Empty;
+        public string description { get; set; } = null!;
 
         [Required(ErrorMessage = "The duration is required")]
         public short duration { get; set; }

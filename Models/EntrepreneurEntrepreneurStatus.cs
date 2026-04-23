@@ -7,7 +7,6 @@ namespace EquityYouthApp.Models
     public class EntrepreneurEntrepreneurStatus
     {
         public Guid EntrepreneurId { get; set; }
-        
         [ForeignKey(nameof(EntrepreneurId))]
         [JsonIgnore]
         public Entrepreneur Entrepreneur { get; set; } = null!;
@@ -21,5 +20,6 @@ namespace EquityYouthApp.Models
 
         [Required]
         public DateTime AssignedAt { get; set; } = DateTime.UtcNow;
+        public DateTime ? UpdatedAt { get; set; } = null;
     }
 }

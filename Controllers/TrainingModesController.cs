@@ -17,9 +17,9 @@ namespace EquityYouthApp.Controllers
             _context = context;
         }
 
-        // GET: api/trainingmodes
+        // GET ALL
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<TrainingModeDto>>> GetAll()
+        public async Task<IActionResult> GetAll()
         {
             var items = await _context.TrainingModes
                 .Select(t => new TrainingModeDto
@@ -31,12 +31,17 @@ namespace EquityYouthApp.Controllers
                 })
                 .ToListAsync();
 
-            return Ok(items);
+            return Ok(new
+            {
+                success = true,
+                message = "Training modes retrieved successfully",
+                data = items
+            });
         }
 
-        // GET: api/trainingmodes/{id}
+        // GET BY ID
         [HttpGet("{id}")]
-        public async Task<ActionResult<TrainingModeDto>> GetById(Guid id)
+        public async Task<IActionResult> GetById(Guid id)
         {
             var item = await _context.TrainingModes
                 .Where(t => t.TrainingModeId == id)
@@ -50,29 +55,61 @@ namespace EquityYouthApp.Controllers
                 .FirstOrDefaultAsync();
 
             if (item == null)
-                return NotFound();
+            {
+                return NotFound(new
+                {
+                    success = false,
+                    message = "Training mode not found",
+                    data = (object?)null
+                });
+            }
 
-            return Ok(item);
+            return Ok(new
+            {
+                success = true,
+                message = "Training mode retrieved successfully",
+                data = item
+            });
         }
 
-        // POST: api/trainingmodes
+        // CREATE
         [HttpPost]
-        public async Task<ActionResult<TrainingModeDto>> Create(CreateTrainingModeDto dto)
+        public async Task<IActionResult> Create([FromBody] CreateTrainingModeDto dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+            {
+                var errors = ModelState
+                    .Where(x => x.Value?.Errors.Count > 0)
+                    .ToDictionary(
+                        kvp => kvp.Key,
+                        kvp => kvp.Value!.Errors.Select(e => e.ErrorMessage).ToArray()
+                    );
+
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "Validation failed",
+                    errors
+                });
+            }
 
             var exists = await _context.TrainingModes
                 .AnyAsync(x => x.TrainingModeName == dto.TrainingModeName);
 
             if (exists)
-                return BadRequest("TrainingModeName already exists.");
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "TrainingModeName already exists"
+                });
+            }
 
             var entity = new TrainingMode
             {
                 TrainingModeId = Guid.NewGuid(),
                 TrainingModeName = dto.TrainingModeName,
-                CreatedAt = DateOnly.FromDateTime(DateTime.UtcNow),
+                CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
             };
 
@@ -87,7 +124,12 @@ namespace EquityYouthApp.Controllers
                 UpdatedAt = entity.UpdatedAt
             };
 
-            return CreatedAtAction(nameof(GetById), new { id = entity.TrainingModeId }, result);
+            return CreatedAtAction(nameof(GetById), new { id = entity.TrainingModeId }, new
+            {
+                success = true,
+                message = "Training mode created successfully",
+                data = result
+            });
         }
     }
 }

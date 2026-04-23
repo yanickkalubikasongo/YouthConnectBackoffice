@@ -17,43 +17,96 @@ namespace EquityYouthApp.Controllers
             _context = context;
         }
 
+        // =========================
+        // GET ALL
+        // =========================
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<WorkshopSessionAttendance>>> GetAll()
+        public async Task<IActionResult> GetAll()
         {
             var attendances = await _context.WorkshopSessionAttendances.ToListAsync();
-            return Ok(attendances);
+
+            return Ok(new
+            {
+                success = true,
+                message = "Workshop attendances retrieved successfully",
+                data = attendances
+            });
         }
 
+        // =========================
+        // GET BY ID
+        // =========================
         [HttpGet("{id}")]
-        public async Task<ActionResult<WorkshopSessionAttendance>> GetById(Guid id)
+        public async Task<IActionResult> GetById(Guid id)
         {
             var attendance = await _context.WorkshopSessionAttendances.FindAsync(id);
+
             if (attendance == null)
             {
-                return NotFound();
+                return NotFound(new
+                {
+                    success = false,
+                    message = "Workshop attendance not found",
+                    data = (object?)null
+                });
             }
-            return Ok(attendance);
+
+            return Ok(new
+            {
+                success = true,
+                message = "Workshop attendance retrieved successfully",
+                data = attendance
+            });
         }
 
+        // =========================
+        // UPSERT MULTIPLE
+        // =========================
         [HttpPost("record-or-update-multiple")]
-        public async Task<ActionResult> CreateOrUpdateMultiple([FromBody] WorkshopAttendanceBatchDto dto)
+        public async Task<IActionResult> CreateOrUpdateMultiple([FromBody] WorkshopAttendanceBatchDto dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "Validation error",
+                    errors = ModelState.Values
+                        .SelectMany(v => v.Errors)
+                        .Select(e => e.ErrorMessage)
+                });
+            }
 
             if (dto.WorkshopSessionId == Guid.Empty || dto.Attendances == null || !dto.Attendances.Any())
-                return BadRequest("Invalid workshop session or attendances list.");
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "Invalid workshop session or attendances list"
+                });
+            }
 
             if (dto.Date > DateTime.UtcNow)
-                return BadRequest("Attendance date cannot be in the future.");
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "Attendance date cannot be in the future"
+                });
+            }
 
-            // 🔎 Vérifier existence workshop session
             var workshop = await _context.WorkshopSessions
                 .Include(w => w.EntrepreneurWorkshopSessions)
                 .FirstOrDefaultAsync(w => w.WorkshopSessionId == dto.WorkshopSessionId);
 
             if (workshop == null)
-                return NotFound("Workshop session not found.");
+            {
+                return NotFound(new
+                {
+                    success = false,
+                    message = "Workshop session not found"
+                });
+            }
 
             var results = new List<object>();
 
@@ -64,13 +117,12 @@ namespace EquityYouthApp.Controllers
                     results.Add(new
                     {
                         item.EntrepreneurId,
-                        Status = "Error",
-                        Message = "Invalid Entrepreneur ID"
+                        status = "error",
+                        message = "Invalid Entrepreneur ID"
                     });
                     continue;
                 }
 
-                // 🔎 Vérifier inscription
                 var isRegistered = await _context.EntrepreneurWorkshopSessions
                     .AnyAsync(x =>
                         x.EntrepreneurId == item.EntrepreneurId &&
@@ -82,15 +134,14 @@ namespace EquityYouthApp.Controllers
                     results.Add(new
                     {
                         item.EntrepreneurId,
-                        Status = "Error",
-                        Message = "Not registered"
+                        status = "error",
+                        message = "Not registered"
                     });
                     continue;
                 }
 
                 var minutes = item.IsPresent ? item.Minutes : 0;
 
-                // 🔎 Vérifier existence attendance (upsert)
                 var existing = await _context.WorkshopSessionAttendances
                     .FirstOrDefaultAsync(a =>
                         a.EntrepreneurId == item.EntrepreneurId &&
@@ -100,7 +151,6 @@ namespace EquityYouthApp.Controllers
 
                 if (existing != null)
                 {
-                    // ✏️ UPDATE
                     existing.IsPresent = item.IsPresent;
                     existing.Minutes = minutes;
                     existing.Date = dto.Date;
@@ -109,13 +159,12 @@ namespace EquityYouthApp.Controllers
                     results.Add(new
                     {
                         item.EntrepreneurId,
-                        Status = "Updated",
-                        Message = "Updated successfully"
+                        status = "updated",
+                        message = "Updated successfully"
                     });
                 }
                 else
                 {
-                    // ➕ CREATE
                     var attendance = new WorkshopSessionAttendance
                     {
                         AttendanceId = Guid.NewGuid(),
@@ -124,7 +173,7 @@ namespace EquityYouthApp.Controllers
                         IsPresent = item.IsPresent,
                         Minutes = minutes,
                         Date = dto.Date,
-                        CreatedAt = DateOnly.FromDateTime(DateTime.UtcNow)
+                        CreatedAt = DateTime.UtcNow
                     };
 
                     _context.WorkshopSessionAttendances.Add(attendance);
@@ -132,8 +181,8 @@ namespace EquityYouthApp.Controllers
                     results.Add(new
                     {
                         item.EntrepreneurId,
-                        Status = "Created",
-                        Message = "Created successfully"
+                        status = "created",
+                        message = "Created successfully"
                     });
                 }
             }
@@ -144,10 +193,20 @@ namespace EquityYouthApp.Controllers
             }
             catch (DbUpdateException ex)
             {
-                return StatusCode(500, ex.InnerException?.Message ?? ex.Message);
+                return StatusCode(500, new
+                {
+                    success = false,
+                    message = "Database error",
+                    error = ex.InnerException?.Message ?? ex.Message
+                });
             }
 
-            return Ok(results);
+            return Ok(new
+            {
+                success = true,
+                message = "Workshop attendance processed successfully",
+                data = results
+            });
         }
     }
 }

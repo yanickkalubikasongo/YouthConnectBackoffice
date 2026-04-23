@@ -1,4 +1,4 @@
-/*using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using EquityYouthApp.Data;
 using EquityYouthApp.Models;
@@ -21,56 +21,124 @@ public class EntrepreneurTrainingSessionController : ControllerBase
     public async Task<IActionResult> Create([FromBody] EntrepreneurTrainSessionDto dto)
     {
         if (!ModelState.IsValid)
-            return BadRequest(ModelState);
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "Invalid request data.",
+                errors = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage)
+            });
+        }
 
         using var transaction = await _context.Database.BeginTransactionAsync();
 
         try
         {
-            // ✅ Extraire les IDs distincts
+            // =====================
+            // IDS EXTRACTION
+            // =====================
             var entrepreneurIds = dto.registrations.Select(r => r.entrepreneurId).Distinct().ToList();
             var sessionIds = dto.registrations.Select(r => r.trainingSessionId).Distinct().ToList();
             var modeIds = dto.registrations.Select(r => r.trainingModeId).Distinct().ToList();
 
-            // ✅ Vérifier entrepreneurs
+            // =====================
+            // VALIDATION ENTREPRENEURS
+            // =====================
             var existingEntrepreneurs = await _context.Entrepreneurs
                 .Where(e => entrepreneurIds.Contains(e.EntrepreneurId))
                 .Select(e => e.EntrepreneurId)
                 .ToListAsync();
 
             if (existingEntrepreneurs.Count != entrepreneurIds.Count)
-                return NotFound("One or more entrepreneurs do not exist.");
+            {
+                return NotFound(new
+                {
+                    success = false,
+                    message = "One or more entrepreneurs do not exist."
+                });
+            }
 
-            // ✅ Vérifier sessions
+            // =====================
+            // VERIFICATION STATUT APPROUVÉ
+            // =====================
+            var approvedStatusId = Guid.Parse("2b3c4d5e-0001-4f5e-8b2c-111111111111");
+
+            var approvedEntrepreneurs = await _context.EntrepreneurEntrepreneurStatuses
+                .Where(x =>
+                    entrepreneurIds.Contains(x.EntrepreneurId) &&
+                    x.EntrepreneurStatusId == approvedStatusId &&
+                    x.IsActive)
+                .Select(x => x.EntrepreneurId)
+                .Distinct()
+                .ToListAsync();
+
+            var notApproved = entrepreneurIds
+                .Except(approvedEntrepreneurs)
+                .ToList();
+
+            if (notApproved.Any())
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "Some entrepreneurs are not approved for training.",
+                    notApprovedEntrepreneurs = notApproved
+                });
+            }
+
+            // =====================
+            // VALIDATION SESSIONS
+            // =====================
             var existingSessions = await _context.TrainingSessions
                 .Where(s => sessionIds.Contains(s.TrainingSessionId))
                 .Select(s => s.TrainingSessionId)
                 .ToListAsync();
 
             if (existingSessions.Count != sessionIds.Count)
-                return NotFound("One or more training sessions do not exist.");
+            {
+                return NotFound(new
+                {
+                    success = false,
+                    message = "One or more training sessions do not exist."
+                });
+            }
 
-            // ✅ Vérifier modes
-            var existingModes = await _context.TrainingModes
+            // =====================
+            // VALIDATION MODES
+            // =====================
+            var modeIdsExisting = await _context.TrainingModes
                 .Where(tm => modeIds.Contains(tm.TrainingModeId))
                 .Select(tm => tm.TrainingModeId)
                 .ToListAsync();
 
-            if (existingModes.Count != modeIds.Count)
-                return NotFound("One or more training modes do not exist.");
+            if (modeIdsExisting.Count != modeIds.Count)
+            {
+                return NotFound(new
+                {
+                    success = false,
+                    message = "One or more training modes do not exist."
+                });
+            }
 
-            // ✅ Combinaisons existantes
+            // =====================
+            // EXISTING COMBINATIONS
+            // =====================
             var existingCombinations = await _context.EntrepreneurTrainingSessions
-                .Where(etm => entrepreneurIds.Contains(etm.EntrepreneurId) &&
-                            sessionIds.Contains(etm.TrainingSessionId))
+                .Where(etm =>
+                    entrepreneurIds.Contains(etm.EntrepreneurId) &&
+                    sessionIds.Contains(etm.TrainingSessionId))
                 .Select(etm => new { etm.EntrepreneurId, etm.TrainingSessionId })
                 .ToListAsync();
 
-            // ✅ Nouveaux enregistrements
+            // =====================
+            // NEW RECORDS
+            // =====================
             var newRecords = dto.registrations
-                .Where(r => !existingCombinations
-                    .Any(ec => ec.EntrepreneurId == r.entrepreneurId &&
-                            ec.TrainingSessionId == r.trainingSessionId))
+                .Where(r => !existingCombinations.Any(ec =>
+                    ec.EntrepreneurId == r.entrepreneurId &&
+                    ec.TrainingSessionId == r.trainingSessionId))
                 .Select(r => new EntrepreneurTrainingSession
                 {
                     EntrepreneurId = r.entrepreneurId,
@@ -80,43 +148,15 @@ public class EntrepreneurTrainingSessionController : ControllerBase
                 })
                 .ToList();
 
-            // ✅ Save DB
             if (newRecords.Any())
             {
                 await _context.EntrepreneurTrainingSessions.AddRangeAsync(newRecords);
                 await _context.SaveChangesAsync();
             }
 
-            // ==============================
-            // 🔄 UPDATE STATUT ENTREPRENEURS
-            // ==============================
-
-            var statusId = Guid.Parse("2b3c4d5e-0006-4f5e-8b2c-666666666666");
-
-            var entrepreneursToUpdateIds = newRecords
-                .Select(r => r.EntrepreneurId)
-                .Distinct()
-                .ToList();
-
-            var entrepreneursToUpdate = await _context.Entrepreneurs
-                .Where(e => entrepreneursToUpdateIds.Contains(e.EntrepreneurId))
-                .ToListAsync();
-
-            foreach (var entrepreneur in entrepreneursToUpdate)
-            {
-                entrepreneur.EntrepreneurStatusId = statusId;
-                entrepreneur.UpdatedAt = DateTime.UtcNow;
-            }
-
-            if (entrepreneursToUpdate.Any())
-            {
-                await _context.SaveChangesAsync();
-            }
-
-            // ==============================
-            // 📩 NOTIFICATION EMAIL OPTIMISÉE
-            // ==============================
-
+            // =====================
+            // EMAIL NOTIFICATIONS
+            // =====================
             var enriched = newRecords
                 .Join(_context.Entrepreneurs,
                     r => r.EntrepreneurId,
@@ -150,7 +190,7 @@ public class EntrepreneurTrainingSessionController : ControllerBase
                         var subject = "Inscription à une session de formation";
 
                         var body = $@"
-                            <p>Bonjour ,</p>
+                            <p>Bonjour,</p>
                             <p>Votre inscription à une session de formation a été confirmée avec succès.</p>
                             <p><b>Session :</b> {sessionName}</p>
                             <br/>
@@ -173,12 +213,15 @@ public class EntrepreneurTrainingSessionController : ControllerBase
                 }
             }
 
-            // COMMIT TRANSACTION
+            // =====================
+            // COMMIT
+            // =====================
             await transaction.CommitAsync();
 
             return Ok(new
             {
-                message = "Processing completed",
+                success = true,
+                message = "Processing completed successfully.",
                 addedCount = newRecords.Count,
                 ignoredCount = dto.registrations.Count - newRecords.Count,
                 addedRegistrations = newRecords.Select(r => new
@@ -195,7 +238,11 @@ public class EntrepreneurTrainingSessionController : ControllerBase
 
             Serilog.Log.Error(ex, "Transaction failed");
 
-            return StatusCode(500, "An error occurred while processing the request.");
+            return StatusCode(500, new
+            {
+                success = false,
+                message = "An error occurred while processing the request."
+            });
         }
     }
-}*/
+}

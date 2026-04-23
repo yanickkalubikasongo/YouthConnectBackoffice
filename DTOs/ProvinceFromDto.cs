@@ -6,6 +6,6 @@ namespace EquityYouthApp.DTOs
     {
         [Required(ErrorMessage = "Province name is required")]
         [StringLength(30, ErrorMessage = "Province name cannot exceed 30 characters")]
-        public string provinceName { get; set; } = string.Empty;
+        public string provinceName { get; set; } = null!;
     }
 }

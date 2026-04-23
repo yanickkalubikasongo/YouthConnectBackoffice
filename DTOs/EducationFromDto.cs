@@ -6,6 +6,6 @@ namespace EquityYouthApp.DTOs
     {
         [Required(ErrorMessage = "Education name is required")]
         [StringLength(45, ErrorMessage = "Education name cannot exceed 45 characters")]
-        public string educationName { get; set; } = string.Empty;
+        public string educationName { get; set; } = null!;
     }
 }

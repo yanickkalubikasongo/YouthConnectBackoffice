@@ -10,7 +10,7 @@ namespace EquityYouthApp.Models
         public Guid CompanyTypeId { get; set; } = Guid.NewGuid();
 
         [Required, MaxLength(25)]
-        public string CompanyTypeName { get; set; } = string.Empty;
+        public string CompanyTypeName { get; set; } = null!;
         public ICollection<Company> Companies { get; set; } = new List<Company>();
 
         [Required]

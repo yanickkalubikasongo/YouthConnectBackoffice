@@ -18,7 +18,20 @@ public class EducationController : ControllerBase
     public IActionResult Register([FromBody] EducationFormDto dto)
     {
         if (!ModelState.IsValid)
-            return BadRequest(ModelState);
+        {
+            var errors = ModelState
+                .Where(x => x.Value?.Errors.Count > 0)
+                .ToDictionary(
+                    kvp => kvp.Key,
+                    kvp => kvp.Value!.Errors.Select(e => e.ErrorMessage).ToArray()
+                );
+
+            return BadRequest(new
+            {
+                message = "Validation error",
+                errors
+            });
+        }
 
         if (_context.Educations.Any(e => e.EducationName == dto.educationName))
             return Conflict(new { message = "Education already exists." });
@@ -64,5 +77,5 @@ public class EducationController : ControllerBase
             return NotFound(new { message = "Education not found." });
 
         return Ok(education);
-}
+    }
 }

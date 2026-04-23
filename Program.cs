@@ -29,14 +29,11 @@ builder.Host.UseSerilog();
 
 builder.Services.AddControllers(options =>
 {
-    // Binder global (form-data, query)
     options.ModelBinderProviders.Insert(0, new TrimmedStringModelBinderProvider());
 })
 .AddJsonOptions(options =>
 {
-    // JSON trim (Swagger / FromBody)
     options.JsonSerializerOptions.Converters.Add(new TrimmedStringJsonConverter());
-
     options.JsonSerializerOptions.ReferenceHandler =
         System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
     options.JsonSerializerOptions.WriteIndented = true;
@@ -90,13 +87,12 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 );
 
 builder.Services.AddScoped<EmailService>();
-
-builder.Services.Configure<NotificationSettings>(
-    builder.Configuration.GetSection("NotificationService"));
+builder.Services.AddScoped<BusinessSectorService>(); // Ajout du service d'insertion
+builder.Services.Configure<NotificationSettings>(builder.Configuration.GetSection("NotificationService"));
 
 builder.Services.AddHttpClient<NotificationService>();
 builder.Services.AddScoped<NotificationService>();
-
+builder.Services.AddScoped<EntrepreneurService>();
 
 // =======================
 // CORS
@@ -159,6 +155,22 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 // BUILD
 // =======================
 var app = builder.Build();
+
+// =======================
+// EXÉCUTION DU SCRIPT SQL UNE SEULE FOIS
+// =======================
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    
+    // Appliquer les migrations avant d'insérer les données
+    await dbContext.Database.MigrateAsync();
+    
+    var businessSectorService = scope.ServiceProvider.GetRequiredService<BusinessSectorService>();
+    
+    // Appel de la méthode pour exécuter l'insertion des secteurs d'activité
+    await businessSectorService.ExecuteBusinessSectorsInsertionAsync();
+}
 
 // =======================
 // MIDDLEWARE PIPELINE

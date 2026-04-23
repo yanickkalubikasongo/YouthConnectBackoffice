@@ -10,7 +10,7 @@ namespace EquityYouthApp.Models
         public Guid MaritalStatusId { get; set; } = Guid.NewGuid();
 
         [Required, MaxLength(15)]
-        public string MaritalStatusName { get; set; } = string.Empty;
+        public string MaritalStatusName { get; set; } = null!;
         public ICollection<Entrepreneur> Entrepreneurs { get; set; } = new List<Entrepreneur>();
 
         [Required]

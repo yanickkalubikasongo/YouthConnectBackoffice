@@ -12,10 +12,10 @@ namespace EquityYouthApp.Models
         public Guid WorkshopId { get; set; } = Guid.NewGuid();
 
         [Required, MaxLength(100)]
-        public string WorkshopTitle { get; set; } = string.Empty;
+        public string WorkshopTitle { get; set; } = null!;
 
         [Required, MaxLength(500)]
-        public string Description { get; set; } = string.Empty;
+        public string Description { get; set; } = null!;
 
         [Required, MaxLength(15)]
         public string UnitOfTime { get; set; } = "Minutes";

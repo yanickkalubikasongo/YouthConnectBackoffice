@@ -1,5 +1,4 @@
-/*using Microsoft.AspNetCore.Mvc;
-using EquityYouthApp.Models;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using EquityYouthApp.Data;
 
@@ -8,7 +7,6 @@ using EquityYouthApp.Data;
 public class DashboardController : ControllerBase
 {
     private readonly AppDbContext _context;
-
     public DashboardController(AppDbContext context)
     {
         _context = context;
@@ -17,158 +15,143 @@ public class DashboardController : ControllerBase
     [HttpGet("overview")]
     public async Task<IActionResult> Overview()
     {
-        // Comptage total des entrepreneurs
-        int totalEntrepreneurs = await _context.Entrepreneurs.CountAsync();
+        Guid targetStatusApprove = Guid.Parse("2b3c4d5e-0001-4f5e-8b2c-111111111111"), // Entrepreneur approuvé
+             targetStatusCertified = Guid.Parse("2b3c4d5e-0002-4f5e-8b2c-222222222222"), // Entrepreneur certifié
+             targetStatusOpenAccount = Guid.Parse("2b3c4d5e-0003-4f5e-8b2c-333333333333"), // Entrepreneur compte ouvert
+             targetStatusCompletedTraining = Guid.Parse("2b3c4d5e-0005-4f5e-8b2c-555555555555"), // Entrepreneur dont la formation est complète
+             targetStatusRegistered = Guid.Parse("2b3c4d5e-0007-4f5e-8b2c-777777777777"); // Entrepreneur dont la formation est inscrite
 
-        Guid    targetStatusCertified = Guid.Parse("2b3c4d5e-0001-4f5e-8b2c-111111111111"), // Entrepreneur approuvé
-                targetStatusApprove = Guid.Parse("2b3c4d5e-0002-4f5e-8b2c-222222222222"), // Entrepreneur certifié
-                targetStatusOpenAccount = Guid.Parse("2b3c4d5e-0003-4f5e-8b2c-333333333333"), // Entrepreneur compte ouvert
-                targetStatusCompletedTraining = Guid.Parse("2b3c4d5e-0005-4f5e-8b2c-555555555555"), // Entrepreneur dont la formation est complete
-                targetStatusTrainingInProgress = Guid.Parse("2b3c4d5e-0006-4f5e-8b2c-666666666666"), // Entrepreneur dont la formation est en cours
-                targetStatusRegistered = Guid.Parse("2b3c4d5e-0007-4f5e-8b2c-777777777777"); // Entrepreneur dont la formation est inscript
+        //  Récupérer les statuts des entrepreneurs
+        var entrepreneurStatuses = await _context.Entrepreneurs
+            .Include(e => e.EntrepreneurStatuses) // Inclure les statuts associés
+            .ThenInclude(es => es.EntrepreneurStatus) // Inclure les détails des statuts
+            .ToListAsync();
 
-        int certifiedCount = await  _context.Entrepreneurs
-                    .CountAsync(e => e.EntrepreneurStatusId == targetStatusCertified);
+        // Comptage des entrepreneurs par statut
+        int certifiedCount = entrepreneurStatuses.Count(e => e.EntrepreneurStatuses.Any(es => es.EntrepreneurStatusId == targetStatusCertified && es.IsActive)),
+            approveCount = entrepreneurStatuses.Count(e => e.EntrepreneurStatuses.Any(es => es.EntrepreneurStatusId == targetStatusApprove && es.IsActive)),
+            openAccountCount = entrepreneurStatuses.Count(e => e.EntrepreneurStatuses.Any(es => es.EntrepreneurStatusId == targetStatusOpenAccount && es.IsActive)),
+            completedTrainingAndWorkshop = entrepreneurStatuses.Count(e => e.EntrepreneurStatuses.Any(es => es.EntrepreneurStatusId == targetStatusCompletedTraining && es.IsActive)),
+            registeredCount = entrepreneurStatuses.Count(e => e.EntrepreneurStatuses.Any(es => es.EntrepreneurStatusId == targetStatusRegistered && es.IsActive));
 
-        int approveCount = await  _context.Entrepreneurs
-                    .CountAsync(e => e.EntrepreneurStatusId == targetStatusApprove);
+        Guid approvedFundingProposalsid = Guid.Parse("6fc93195-aa23-4e12-9dde-6a532008332d"),
+             submittedFundingProposalsid = Guid.Parse("86bf26ac-428a-4c37-8266-1b65c59ab151"),
+             underReviewFundingProposalsid = Guid.Parse("7f8c1de3-396d-4774-a408-342ac008bb04"),
+             rejectedFundingProposalsid = Guid.Parse("7f8f81d7-6530-48be-a6ab-6151d23f54e0");
 
-        int openAccountCount = await  _context.Entrepreneurs
-                    .CountAsync(e => e.EntrepreneurStatusId == targetStatusOpenAccount);
+         var countApprovedFundingProposals = await _context.FundingProposals
+                .Where(fp => fp.FundingProposalProjectStatuses
+                    .Any(fps => fps.ProjectStatusId == approvedFundingProposalsid && fps.IsActive))
+                    .CountAsync();
 
-        int completedTrainingCount = await  _context.Entrepreneurs
-                    .CountAsync(e => e.EntrepreneurStatusId == targetStatusCompletedTraining);
+        var countSubmittedFundingProposals = await _context.FundingProposals
+                .Where(fp => fp.FundingProposalProjectStatuses
+                    .Any(fps => fps.ProjectStatusId == submittedFundingProposalsid && fps.IsActive))
+                    .CountAsync();
 
-        int trainingInProgressCount = await  _context.Entrepreneurs
-                    .CountAsync(e => e.EntrepreneurStatusId == targetStatusTrainingInProgress);
+        var underReviewFundingProposals = await _context.FundingProposals
+                .Where(fp => fp.FundingProposalProjectStatuses
+                    .Any(fps => fps.ProjectStatusId == underReviewFundingProposalsid && fps.IsActive))
+                    .CountAsync();
 
-        int registeredCount = await  _context.Entrepreneurs
-                    .CountAsync(e => e.EntrepreneurStatusId == targetStatusRegistered);
+        var rejectedFundingProposals = await _context.FundingProposals
+                .Where(fp => fp.FundingProposalProjectStatuses
+                    .Any(fps => fps.ProjectStatusId == rejectedFundingProposalsid && fps.IsActive))
+                    .CountAsync();
 
-        // Total Ateliers 
-
-        int workshopsCount = await _context.Workshops.CountAsync();
-
-        var statusId = Guid.Parse("e202ab0f-9a38-45f0-a4fc-5e3cf0c2e7d3");
-
-        var countFundingProposals = _context.FundingProposals
-            .Count(fp => fp.ProjectStatusId == statusId);
+        var trainedParticipants = await _context.Entrepreneurs
+            .CountAsync(e =>
+                e.EntrepreneurTrainingSessions.Any() || 
+                e.EntrepreneurWorkshopSessions.Any());
         
-        var TrainedParticipants = await _context.Entrepreneurs
-            .CountAsync(e => 
-                e.EntrepreneurTrainingSessions.Any() 
-                || 
-                e.EntrepreneurWorkshops.Any()
-            );
+        int totalFundingProposals = await _context.FundingProposals.CountAsync();
 
         return Ok(new 
         {
-            TotalEntrepreneurs = totalEntrepreneurs, // Entrepreneurs inscripts
-            TotalCertified = certifiedCount, // Entrepreneurs certifiés
-
-            TotalApproveCount = approveCount, // Total entrepreneurs approuvés
-            TotalOpenAccountCount = openAccountCount, // Total entrepreneurs dont les comptes sont ouverts
-            TotalCompletedTrainingCount = completedTrainingCount, // Total entrepreneurs dont les formations sont achevées
-            TotalTrainingInProgressCount = trainingInProgressCount, // Total entrepreneurs dont les formations sont en cours
-            TotalRegisteredCount = registeredCount, // Total entrepreneurs inscripts
-
-            TotalWorkshops = workshopsCount, // Total ateliers
-            TotalFundingProposalsApproved = countFundingProposals//, // Total projets approuvés
- //           TotalTrainedParticipants = TrainedParticipants // le nombre des participants dans la formation (participation d'au-moins un atelier ou formation)
+            registeredCount, // Entrepreneurs inscrits
+            certifiedCount, // Entrepreneurs certifiés
+            approveCount, // Entrepreneurs approuvés
+            openAccountCount, // Entrepreneurs avec compte ouvert
+            completedTrainingAndWorkshop, // Entrepreneurs avec formation complète
+            countApprovedFundingProposals, // Projets de financement approuvés
+            countSubmittedFundingProposals, // Projets de financement soumit
+            trainedParticipants, // Participants formés (on compte même les participants ayant assistés à au-moin une formation)
+            totalFundingProposals, // Total dossier de financement
+            underReviewFundingProposals, // Projet de financement en revision
+            rejectedFundingProposals // Projet de financement rejeter
         });
-    }*/
-/*
+    }
+
     [HttpGet("training-management")]
     public async Task<IActionResult> TrainingManagement()
     {
         var trainingModulesCount = await _context.TrainingModules.CountAsync();
 
-        Guid statusId1 = Guid.Parse("6fc93195-aa23-4e12-9dde-6a532008332d"),
-             statusId2 = Guid.Parse("7f8c1de3-396d-4774-a408-342ac008bb04");
+        Guid initiated = Guid.Parse("7f8f81d7-6530-48be-a6ab-6151d23f54e0"),
+             inProgress = Guid.Parse("7f8c1de3-396d-4774-a408-342ac008bb04"),
+             completed = Guid.Parse("6fc93195-aa23-4e12-9dde-6a532008332d");
 
-         var totalCompletedTrainings = await _context.TrainingModules
-            .Where(e => e.TrainingModuleId == statusId1)
+        var totalInitiatedTrainings = await _context.TrainingModules
+            .Where(m => m.TrainingStatusId == initiated)
             .CountAsync();
 
         var totalOngoingTrainings = await _context.TrainingModules
-            .Where(m => m.TrainingStatusId == statusId2)
+            .Where(m => m.TrainingStatusId == inProgress)
             .CountAsync();
 
-        int totalFundingProposals = await _context.FundingProposals.CountAsync();
+         var totalCompletedTrainings = await _context.TrainingModules
+            .Where(e => e.TrainingStatusId == completed)
+            .CountAsync();
 
         var totalMinutes = await _context.TrainingModules
             .SumAsync(t => t.Duration);
 
         return Ok(new 
         { 
-            TotalTrainingModules = trainingModulesCount, // Total modules de formations
-            TotalCompletedTrainings = totalCompletedTrainings, // total formations terminées
-            TotalInTraining = totalOngoingTrainings, // Total formation en cours
-            TotalFundingProposals = totalFundingProposals, // Total dossier 
-            TotalMinutes = totalMinutes // Totale des minutes de formation
+            trainingModulesCount, // Total modules de formations
+            totalInitiatedTrainings, // Total formation en cours
+            totalOngoingTrainings, // Total formation en cours
+            totalCompletedTrainings, // total formations terminées
+            totalMinutes // Totale des minutes de formation
 
         });
-    }*/
-/*
-    [HttpGet("funding-proposal")]
-    public async Task<IActionResult> FundingProposal()
+    }
+
+    [HttpGet("workshop-management")]
+    public async Task<IActionResult> WorkshopManagement()
     {
-        int totalFundingProposals = await _context.FundingProposals.CountAsync();
+        var workshopCount = await _context.Workshops.CountAsync();
 
-        Guid statusId1 = Guid.Parse("7f8c1de3-396d-4774-a408-342ac008bb04"), // Dossiers approuvés
-             statusId2 = Guid.Parse("6fc93195-aa23-4e12-9dde-6a532008332d"); // Dossiers en revision
+        Guid initiated = Guid.Parse("7f8f81d7-6530-48be-a6ab-6151d23f54e0"),
+             inProgress = Guid.Parse("7f8c1de3-396d-4774-a408-342ac008bb04"),
+             completed = Guid.Parse("6fc93195-aa23-4e12-9dde-6a532008332d");
 
-        var totalApproved = await _context.FundingProposals
-            .Where(e => e.ProjectStatusId == statusId1)
-            .CountAsync();
-
-        var totalUnderReview = await _context.FundingProposals
-            .Where(e => e.ProjectStatusId == statusId2)
-            .CountAsync();
-
-        decimal totalRequestedAmount = await _context.FundingProposals
-            .Where(fp => fp.ProjectStatusId == statusId1)
-            .SumAsync(fp => fp.RequestedAmount);
-
-        return Ok(new 
-        { 
-            TotalFundingProposals = totalFundingProposals, // Total dossier 
-            TotalApproved = totalApproved, // Total approuvé
-            TotalUnderReview = totalUnderReview, // Total en revision
-            TotalRequestedAmount = totalRequestedAmount // Somme des montants approuvé
-        });
-    }*/
-/*
-    [HttpGet("career-workshop")]
-    public async Task<IActionResult> Careerworkshops()
-    {
-        int totalWorkshops = await _context.Workshops.CountAsync(),
-            
-            totalDistinctEntrepreneurs = await _context.EntrepreneurWorkshopSessions
-            .Select(ew => ew.EntrepreneurId)   // On prend juste les IDs
-            .Distinct()                        // On garde seulement les distincts
-            .CountAsync();                     // On compte
-
-        Guid statusId1 = Guid.Parse("6fc93195-aa23-4e12-9dde-6a532008332d"), // Atelier terminé
-             statusId2 = Guid.Parse("7f8c1de3-396d-4774-a408-342ac008bb04"); // Atelier en cours
-
-        var totalCompletedWorkshops = await _context.Workshops
-            .Where(e => e.WorkshopStatusId == statusId1)
+        var totalInitiatedWorkshops = await _context.Workshops
+            .Where(m => m.WorkshopStatusId == initiated)
             .CountAsync();
 
         var totalOngoingWorkshops = await _context.Workshops
-            .Where(e => e.WorkshopStatusId == statusId2)
+            .Where(m => m.WorkshopStatusId == inProgress)
             .CountAsync();
+
+         var totalCompletedWorkshops = await _context.Workshops
+            .Where(e => e.WorkshopStatusId == completed)
+            .CountAsync();
+
+        var totalMinutes = await _context.Workshops
+            .SumAsync(t => t.Duration);
 
         return Ok(new 
         { 
-            TotalWorkshops = totalWorkshops, // Total Aletiers
-            TotalDistinctEntrepreneurs = totalDistinctEntrepreneurs, // Total des entrepreneurs
-            TotalCompletedWorkshops = totalCompletedWorkshops, // Total terminé
-            TotalOngoingWorkshops = totalOngoingWorkshops // Total en cours
+            workshopCount, // Total modules de formations
+            totalInitiatedWorkshops, // Total formation en cours
+            totalOngoingWorkshops, // Total formation en cours
+            totalCompletedWorkshops, // total formations terminées
+            totalMinutes // Totale des minutes de formation
+
         });
-    }*/
-/*
+    }
+
     [HttpGet("gender")]
     public async Task<IActionResult> totalByGender()
     {
@@ -182,7 +165,7 @@ public class DashboardController : ControllerBase
             .ToList();
 
         var topProvinces = await _context.Entrepreneurs
-            .GroupBy(e => new { e.ProvinceId, e.Province.ProvinceName })
+            .GroupBy(e => new { e.ProvinceId, e.Province!.ProvinceName })
             .Select(g => new
             {
                 ProvinceId = g.Key.ProvinceId,
@@ -195,10 +178,10 @@ public class DashboardController : ControllerBase
 
         return Ok(new 
         { 
-            TotalByGender = totalByGender, // Total des aspirants entrepreneurs par genre
-            TopProvinces = topProvinces // Top 8 des provinces
+            totalByGender, // Total des aspirants entrepreneurs par genre
+            topProvinces // Top 8 des provinces
         });
-    }*/
+    }
 /*
     [HttpGet("youth-development")]
     public async Task<IActionResult> YouthDevelopment()
@@ -233,4 +216,4 @@ public class DashboardController : ControllerBase
             TrainingModules = modulesWithCounts
         });
     }*/
-//}
+}

@@ -9,13 +9,12 @@ namespace EquityYouthApp.Models
         [Key]
         public Guid EntrepreneurStatusId { get; set; } = Guid.NewGuid();
 
-        [Required, MaxLength(30)]
-        public string EntrepreneurStatusName { get; set; } = string.Empty;
+        [Required, MaxLength(100)]
+        public string EntrepreneurStatusName { get; set; } = null!;
         public ICollection<EntrepreneurEntrepreneurStatus> Entrepreneurs { get; set; } = new List<EntrepreneurEntrepreneurStatus>();
         
         [Required]
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime ? UpdatedAt { get; set; } = null;
     }
-
 }

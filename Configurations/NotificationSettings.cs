@@ -2,18 +2,18 @@ namespace EquityYouthApp.Configurations
 {
     public class NotificationSettings
     {
-        public string BaseUrl { get; set; } = string.Empty;
-        public string NotificationsTemplatePath { get; set; } = string.Empty;
-        public string CryptoPublicKeyPath { get; set; } = string.Empty;
-        public string AppAuthHeaderName { get; set; } = string.Empty;
-        public string AppAuthHeaderValue { get; set; } = string.Empty;
-        public string AppNameHeaderName { get; set; } = string.Empty;
-        public string AppNameHeaderValue { get; set; } = string.Empty;
+        public string BaseUrl { get; set; } = null!;
+        public string NotificationsTemplatePath { get; set; } = null!;
+        public string CryptoPublicKeyPath { get; set; } = null!;
+        public string AppAuthHeaderName { get; set; } = null!;
+        public string AppAuthHeaderValue { get; set; } = null!;
+        public string AppNameHeaderName { get; set; } = null!;
+        public string AppNameHeaderValue { get; set; } = null!;
         public int TimeoutSeconds { get; set; }
-        public string Sender { get; set; } = string.Empty;
-        public string NotificationType { get; set; } = string.Empty;
-        public string Priority { get; set; } = string.Empty;
-        public string OtpTemplateCode { get; set; } = string.Empty;
-        public string DefaultLanguage { get; set; } = string.Empty;
+        public string Sender { get; set; } = null!;
+        public string NotificationType { get; set; } = null!;
+        public string Priority { get; set; } = null!;
+        public string OtpTemplateCode { get; set; } = null!;
+        public string DefaultLanguage { get; set; } = null!;
     }
 }

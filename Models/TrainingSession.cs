@@ -26,6 +26,9 @@ namespace EquityYouthApp.Models
         public DateOnly EndDate { get; set; }
 
         [Required]
+        public int NumberOfDays { get; set; }
+
+        [Required]
         public TimeSpan StartTime { get; set; }
 
         [Required]
@@ -35,8 +38,8 @@ namespace EquityYouthApp.Models
         public string? Location { get; set; }
 
         public ICollection<EntrepreneurTrainingSession> EntrepreneurTrainingSessions { get; set; } = new List<EntrepreneurTrainingSession>();
-
-       public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public ICollection<TrainerTrainingSession> TrainerTrainingSessions { get; set; } = new List<TrainerTrainingSession>();
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime? UpdatedAt { get; set; } = null;
     }
 }

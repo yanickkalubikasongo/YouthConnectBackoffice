@@ -21,7 +21,20 @@ public class CityController : ControllerBase
     public IActionResult Create([FromBody] CityFromDto dto)
     {
         if (!ModelState.IsValid)
-            return BadRequest(ModelState);
+        {
+            var errors = ModelState
+                .Where(x => x.Value?.Errors.Count > 0)
+                .ToDictionary(
+                    kvp => kvp.Key,
+                    kvp => kvp.Value!.Errors.Select(e => e.ErrorMessage).ToArray()
+                );
+
+            return BadRequest(new
+            {
+                message = "Validation error",
+                errors
+            });
+        }
 
         // Vérifier si la province existe
         var province = _context.Provinces.Find(dto.provinceId);

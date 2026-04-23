@@ -19,7 +19,7 @@ namespace EquityYouthApp.Services
 
             bindingContext.ModelState.SetModelValue(bindingContext.ModelName, valueProviderResult);
 
-            string value = valueProviderResult.FirstValue ?? string.Empty;
+            string value = valueProviderResult.FirstValue ?? null!;
 
             // Trim
             value = value.Trim();

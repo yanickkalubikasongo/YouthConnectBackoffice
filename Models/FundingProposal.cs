@@ -12,10 +12,10 @@ namespace EquityYouthApp.Models
         public Guid FundingProposalId { get; set; } = Guid.NewGuid();
 
         [Required, MaxLength(100)]
-        public string FundingProposalName { get; set; } = string.Empty;
+        public string FundingProposalName { get; set; } = null!;
 
         [Required, MaxLength(250)]
-        public string FundingProposalDescription { get; set; } = string.Empty;
+        public string FundingProposalDescription { get; set; } = null!;
 
         [Required]
         [Column(TypeName = "decimal(18,2)")]
@@ -33,9 +33,7 @@ namespace EquityYouthApp.Models
         [ForeignKey(nameof(EntrepreneurId))]
         [JsonIgnore]
         public Entrepreneur Entrepreneur { get; set; } = null!;
-
         public ICollection<FundingProposalProjectStatus> FundingProposalProjectStatuses { get; set; } = new List<FundingProposalProjectStatus>();
-
         public DateTime ? CreatedAt { get; set; } = null;
         public DateTime ? UpdatedAt { get; set; } = null;
     }

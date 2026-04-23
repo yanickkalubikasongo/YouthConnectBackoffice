@@ -10,7 +10,7 @@ namespace EquityYouthApp.Models
         public Guid NationalityId { get; set; } = Guid.NewGuid();
 
         [Required, MaxLength(60)]
-        public string NationalityName { get; set; } = string.Empty;
+        public string NationalityName { get; set; } = null!;
         public ICollection<Entrepreneur> Entrepreneurs { get; set; } = new List<Entrepreneur>();
         
         [Required]

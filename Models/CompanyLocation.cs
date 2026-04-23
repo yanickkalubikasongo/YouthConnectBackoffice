@@ -6,14 +6,17 @@ namespace EquityYouthApp.Models
     {
         [Key]
         public Guid CompanyLocationId { get; set; }
+
         public decimal CompanyLocationLatitude { get; set; }
         public decimal CompanyLocationLongitude { get; set; }
 
         [MaxLength(250)]
-        public string CompanyLocationAddress { get; set; } = string.Empty;
+        public string CompanyLocationAddress { get; set; } = null!;
+        
+        public Guid CompanyId { get; set; }
+        public Company Company { get; set; } = null!;
 
-        [Required]
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-        public DateTime ? UpdatedAt { get; set; } = null;
+        public DateTime? UpdatedAt { get; set; }
     }
-}   
+}

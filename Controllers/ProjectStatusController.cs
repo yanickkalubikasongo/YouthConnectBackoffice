@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using EquityYouthApp.DTOs;
 using EquityYouthApp.Models;
 using EquityYouthApp.Data;
+using Microsoft.EntityFrameworkCore;
 
 [ApiController]
 [Route("api/project-statuses")]
@@ -21,7 +22,20 @@ public class ProjectStatusController : ControllerBase
     public IActionResult Create([FromBody] ProjectStatusDto dto)
     {
         if (!ModelState.IsValid)
-            return BadRequest(ModelState);
+        {
+            var errors = ModelState
+                .Where(x => x.Value?.Errors.Count > 0)
+                .ToDictionary(
+                    kvp => kvp.Key,
+                    kvp => kvp.Value!.Errors.Select(e => e.ErrorMessage).ToArray()
+                );
+
+            return BadRequest(new
+            {
+                message = "Validation error",
+                errors
+            });
+        }
 
         // Vérifier si le statut existe déjà
         if (_context.ProjectStatuses.Any(p => p.ProjectStatusName == dto.projectStatusName))
@@ -38,9 +52,9 @@ public class ProjectStatusController : ControllerBase
         return Ok(new { message = "Project status created successfully", projectStatusId = projectStatus.ProjectStatusId });
     }
 
-    // ===========================
+    // ====================================
     // Récupérer tous les statuts de projet
-    // ===========================
+    // ====================================
     [HttpGet]
     public IActionResult GetAll()
     {
@@ -49,7 +63,17 @@ public class ProjectStatusController : ControllerBase
             {
                 p.ProjectStatusId,
                 p.ProjectStatusName,
-                FundingProposalCount = p.FundingProposals.Count
+
+                TotalFundingProposals = p.FundingProposalProjectStatuses
+                    .Select(x => x.FundingProposalId)
+                    .Distinct()
+                    .Count(),
+
+                ActiveFundingProposals = p.FundingProposalProjectStatuses
+                    .Where(x => x.IsActive)
+                    .Select(x => x.FundingProposalId)
+                    .Distinct()
+                    .Count()
             })
             .ToList();
 
@@ -63,17 +87,29 @@ public class ProjectStatusController : ControllerBase
     public IActionResult GetById(Guid id)
     {
         var status = _context.ProjectStatuses
+            .AsNoTracking()
             .Where(p => p.ProjectStatusId == id)
             .Select(p => new
             {
                 p.ProjectStatusId,
                 p.ProjectStatusName,
-                FundingProposals = p.FundingProposals.Select(f => new
-                {
-                    f.FundingProposalId,
-                    f.FundingProposalName,
-                    f.EntrepreneurId
-                })
+
+                FundingProposals = p.FundingProposalProjectStatuses
+                    .Select(fp => new
+                    {
+                        fp.FundingProposal.FundingProposalId,
+                        fp.FundingProposal.FundingProposalName,
+                        fp.FundingProposal.FundingProposalDescription,
+                        fp.FundingProposal.RequestedAmount,
+                        fp.FundingProposal.ProjectedJobs,
+                        fp.FundingProposal.EstimatedRevenue,
+                        fp.FundingProposal.EntrepreneurId,
+                        fp.FundingProposal.CreatedAt,
+                        fp.FundingProposal.UpdatedAt,
+
+                        fp.IsActive,
+                        fp.AssignedAt
+                    })
             })
             .FirstOrDefault();
 

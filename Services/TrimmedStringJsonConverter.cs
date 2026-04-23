@@ -7,7 +7,7 @@ namespace EquityYouthApp.Services
     {
         public override string Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
         {
-            var value = reader.GetString()?.Trim() ?? string.Empty;
+            var value = reader.GetString()?.Trim() ?? null!;
 
             // même logique que ton binder
             if (!string.IsNullOrEmpty(value) && char.IsDigit(value[0]))

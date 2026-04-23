@@ -6,7 +6,7 @@ namespace EquityYouthApp.DTOs
     {
         [Required(ErrorMessage = "The title is required")]
         [StringLength(100, ErrorMessage = "The title cannot exceed 100 characters")]
-        public string title { get; set; } = string.Empty;
+        public string title { get; set; } = null!;
 
         [Required(ErrorMessage = "The duration is required")]
         public int duration { get; set; }
@@ -17,7 +17,7 @@ namespace EquityYouthApp.DTOs
 
         [Required(ErrorMessage = "Bank name is required")]
         [StringLength(250, ErrorMessage = "Bank name cannot exceed 250 characters")]
-        public string description { get; set; } = string.Empty;
+        public string description { get; set; } = null!;
 
     }
 }

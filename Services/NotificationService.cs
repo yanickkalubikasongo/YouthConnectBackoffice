@@ -111,25 +111,25 @@ namespace EquityYouthApp.Services
         private sealed class NotificationTemplateRequest
         {
             [JsonPropertyName("templateCode")]
-            public string TemplateCode { get; set; } = string.Empty;
+            public string TemplateCode { get; set; } = null!;
  
             [JsonPropertyName("notificationType")]
-            public string NotificationType { get; set; } = string.Empty;
+            public string NotificationType { get; set; } = null!;
  
             [JsonPropertyName("priority")]
-            public string Priority { get; set; } = string.Empty;
+            public string Priority { get; set; } = null!;
  
             [JsonPropertyName("recipient")]
-            public string Recipient { get; set; } = string.Empty;
+            public string Recipient { get; set; } = null!;
  
             [JsonPropertyName("sender")]
-            public string Sender { get; set; } = string.Empty;
+            public string Sender { get; set; } = null!;
  
             [JsonPropertyName("language")]
-            public string Language { get; set; } = string.Empty;
+            public string Language { get; set; } = null!;
  
             [JsonPropertyName("publicKeyId")]
-            public string PublicKeyId { get; set; } = string.Empty;
+            public string PublicKeyId { get; set; } = null!;
  
             [JsonPropertyName("tokens")]
             public Dictionary<string, string> Tokens { get; set; } = new();

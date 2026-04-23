@@ -21,7 +21,20 @@ public class CompanyTypeController : ControllerBase
     public IActionResult Create([FromBody] CompanyTypeFromDto dto)
     {
         if (!ModelState.IsValid)
-            return BadRequest(ModelState);
+        {
+            var errors = ModelState
+                .Where(x => x.Value?.Errors.Count > 0)
+                .ToDictionary(
+                    kvp => kvp.Key,
+                    kvp => kvp.Value!.Errors.Select(e => e.ErrorMessage).ToArray()
+                );
+
+            return BadRequest(new
+            {
+                message = "Validation error",
+                errors
+            });
+        }
 
         // Vérifier si le type existe déjà
         if (_context.CompanyTypes.Any(t => t.CompanyTypeName == dto.companyTypeName))

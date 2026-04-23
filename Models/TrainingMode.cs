@@ -10,7 +10,7 @@ namespace EquityYouthApp.Models
         public Guid TrainingModeId { get; set; } = Guid.NewGuid();
 
         [Required, MaxLength(10)]
-        public string TrainingModeName { get; set; } = string.Empty;
+        public string TrainingModeName { get; set; } = null!;
         public ICollection<EntrepreneurTrainingSession> EntrepreneurTrainingSessions { get; set; } = new List<EntrepreneurTrainingSession>();
 
         [Required]

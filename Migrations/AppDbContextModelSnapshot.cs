@@ -22,44 +22,18 @@ namespace EquityYouthApp.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("EquityYouthApp.Models.Bank", b =>
-                {
-                    b.Property<Guid>("BankId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("BankName")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.HasKey("BankId");
-
-                    b.HasIndex("BankName")
-                        .IsUnique();
-
-                    b.ToTable("Banks");
-                });
-
             modelBuilder.Entity("EquityYouthApp.Models.BusinessSector", b =>
                 {
                     b.Property<Guid>("SectorId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateOnly?>("CreatedAt")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("SectorName")
                         .IsRequired()
-                        .HasMaxLength(15)
-                        .HasColumnType("nvarchar(15)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -67,26 +41,6 @@ namespace EquityYouthApp.Migrations
                     b.HasKey("SectorId");
 
                     b.ToTable("BusinessSectors");
-
-                    b.HasData(
-                        new
-                        {
-                            SectorId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
-                            SectorName = "Commerce"
-                        },
-                        new
-                        {
-                            SectorId = new Guid("7f8c1de3-396d-4774-a408-342ac008bb04"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
-                            SectorName = "Services"
-                        },
-                        new
-                        {
-                            SectorId = new Guid("7f8f81d7-6530-48be-a6ab-6151d23f54e0"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
-                            SectorName = "Production"
-                        });
                 });
 
             modelBuilder.Entity("EquityYouthApp.Models.City", b =>
@@ -125,21 +79,13 @@ namespace EquityYouthApp.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("Acronym")
-                        .IsRequired()
-                        .HasMaxLength(10)
-                        .HasColumnType("nvarchar(10)");
-
                     b.Property<string>("AddressReference")
                         .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("nvarchar(30)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<DateOnly>("AddressUpdatedAt")
                         .HasColumnType("date");
-
-                    b.Property<Guid>("BankId")
-                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("BusinessActivity")
                         .IsRequired()
@@ -149,16 +95,6 @@ namespace EquityYouthApp.Migrations
                     b.Property<Guid>("CityOfEstablishmentId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("CompanyAddress")
-                        .IsRequired()
-                        .HasMaxLength(250)
-                        .HasColumnType("nvarchar(250)");
-
-                    b.Property<string>("CompanyItinerary")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
-
                     b.Property<string>("CompanyName")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -167,7 +103,7 @@ namespace EquityYouthApp.Migrations
                     b.Property<Guid>("CompanyTypeId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTime?>("CreatedAt")
+                    b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<short>("EmployeeCount")
@@ -176,26 +112,8 @@ namespace EquityYouthApp.Migrations
                     b.Property<Guid>("EntrepreneurId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("OtherName")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<Guid>("OwnershipTypeId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("RegistrationNumber")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("nvarchar(30)");
-
                     b.Property<Guid>("SectorId")
                         .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("TaxNumber")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("nvarchar(30)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -205,8 +123,6 @@ namespace EquityYouthApp.Migrations
 
                     b.HasKey("CompanyId");
 
-                    b.HasIndex("BankId");
-
                     b.HasIndex("CityOfEstablishmentId");
 
                     b.HasIndex("CompanyTypeId");
@@ -214,11 +130,43 @@ namespace EquityYouthApp.Migrations
                     b.HasIndex("EntrepreneurId")
                         .IsUnique();
 
-                    b.HasIndex("OwnershipTypeId");
-
                     b.HasIndex("SectorId");
 
                     b.ToTable("Companies");
+                });
+
+            modelBuilder.Entity("EquityYouthApp.Models.CompanyLocation", b =>
+                {
+                    b.Property<Guid>("CompanyLocationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("CompanyId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CompanyLocationAddress")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<decimal>("CompanyLocationLatitude")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("CompanyLocationLongitude")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("CompanyLocationId");
+
+                    b.HasIndex("CompanyId")
+                        .IsUnique();
+
+                    b.ToTable("CompanyLocation");
                 });
 
             modelBuilder.Entity("EquityYouthApp.Models.CompanyType", b =>
@@ -232,8 +180,8 @@ namespace EquityYouthApp.Migrations
                         .HasMaxLength(25)
                         .HasColumnType("nvarchar(25)");
 
-                    b.Property<DateOnly?>("CreatedAt")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -250,49 +198,49 @@ namespace EquityYouthApp.Migrations
                         {
                             CompanyTypeId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
                             CompanyTypeName = "Boutique",
-                            CreatedAt = new DateOnly(2026, 4, 15)
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             CompanyTypeId = new Guid("7f8c1de3-396d-4774-a408-342ac008bb04"),
                             CompanyTypeName = "Commerce en ligne",
-                            CreatedAt = new DateOnly(2026, 4, 15)
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             CompanyTypeId = new Guid("7f8f81d7-6530-48be-a6ab-6151d23f54e0"),
                             CompanyTypeName = "Food truck",
-                            CreatedAt = new DateOnly(2026, 4, 15)
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             CompanyTypeId = new Guid("86bf26ac-428a-4c37-8266-1b65c59ab151"),
                             CompanyTypeName = "Étalage",
-                            CreatedAt = new DateOnly(2026, 4, 15)
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             CompanyTypeId = new Guid("b9d6f9c6-5957-41c6-81ad-98dfe1f75c55"),
                             CompanyTypeName = "Garage",
-                            CreatedAt = new DateOnly(2026, 4, 15)
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             CompanyTypeId = new Guid("ea504c3e-231d-4711-af21-d5a687bcb2a6"),
                             CompanyTypeName = "Imprimerie",
-                            CreatedAt = new DateOnly(2026, 4, 15)
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             CompanyTypeId = new Guid("ea504c3e-231d-4711-af21-d5a687bcb2a8"),
                             CompanyTypeName = "Pharmacie",
-                            CreatedAt = new DateOnly(2026, 4, 15)
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             CompanyTypeId = new Guid("ea504c3e-231d-4711-af21-d5a687bcb2a7"),
                             CompanyTypeName = "Autre",
-                            CreatedAt = new DateOnly(2026, 4, 15)
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc)
                         });
                 });
 
@@ -302,16 +250,16 @@ namespace EquityYouthApp.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateOnly?>("CreatedAt")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("EducationName")
                         .IsRequired()
                         .HasMaxLength(45)
                         .HasColumnType("nvarchar(45)");
 
-                    b.Property<DateOnly?>("UpdatedAt")
-                        .HasColumnType("date");
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
 
                     b.HasKey("EducationId");
 
@@ -324,37 +272,37 @@ namespace EquityYouthApp.Migrations
                         new
                         {
                             EducationId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             EducationName = "Graduat"
                         },
                         new
                         {
                             EducationId = new Guid("7f8c1de3-396d-4774-a408-342ac008bb04"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             EducationName = "Licence"
                         },
                         new
                         {
                             EducationId = new Guid("7f8f81d7-6530-48be-a6ab-6151d23f54e0"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             EducationName = "Primaires"
                         },
                         new
                         {
                             EducationId = new Guid("86bf26ac-428a-4c37-8266-1b65c59ab151"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             EducationName = "Autres"
                         },
                         new
                         {
                             EducationId = new Guid("b9d6f9c6-5957-41c6-81ad-98dfe1f75c55"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             EducationName = "Diplôme d’État"
                         },
                         new
                         {
                             EducationId = new Guid("ea504c3e-231d-4711-af21-d5a687bcb2a6"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             EducationName = "Sans"
                         });
                 });
@@ -365,8 +313,8 @@ namespace EquityYouthApp.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateOnly?>("CreatedAt")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("EmploymentStatusName")
                         .IsRequired()
@@ -387,25 +335,25 @@ namespace EquityYouthApp.Migrations
                         new
                         {
                             EmploymentStatusId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             EmploymentStatusName = "Auto-entrepreneur"
                         },
                         new
                         {
                             EmploymentStatusId = new Guid("7f8c1de3-396d-4774-a408-342ac008bb04"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             EmploymentStatusName = "Chômeur"
                         },
                         new
                         {
                             EmploymentStatusId = new Guid("7f8f81d7-6530-48be-a6ab-6151d23f54e0"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             EmploymentStatusName = "Employé"
                         },
                         new
                         {
                             EmploymentStatusId = new Guid("86bf26ac-428a-4c37-8266-1b65c59ab151"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             EmploymentStatusName = "Etudiant"
                         });
                 });
@@ -421,11 +369,8 @@ namespace EquityYouthApp.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<DateTime?>("CreatedAt")
+                    b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
-
-                    b.Property<int>("DependentsCount")
-                        .HasColumnType("int");
 
                     b.Property<Guid>("EducationId")
                         .HasColumnType("uniqueidentifier");
@@ -437,18 +382,6 @@ namespace EquityYouthApp.Migrations
 
                     b.Property<Guid>("EmploymentStatusId")
                         .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("EntrepreneurItinerary")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
-
-                    b.Property<Guid>("EntrepreneurStatusId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("FaxNumber")
-                        .HasMaxLength(15)
-                        .HasColumnType("nvarchar(15)");
 
                     b.Property<string>("FirstName")
                         .IsRequired()
@@ -468,18 +401,8 @@ namespace EquityYouthApp.Migrations
                     b.Property<Guid>("MaritalStatusId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("MiddleName")
-                        .IsRequired()
-                        .HasMaxLength(15)
-                        .HasColumnType("nvarchar(15)");
-
                     b.Property<Guid>("NationalityId")
                         .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Nickname")
-                        .IsRequired()
-                        .HasMaxLength(15)
-                        .HasColumnType("nvarchar(15)");
 
                     b.Property<string>("PhoneNumber")
                         .IsRequired()
@@ -500,8 +423,6 @@ namespace EquityYouthApp.Migrations
 
                     b.HasIndex("EmploymentStatusId");
 
-                    b.HasIndex("EntrepreneurStatusId");
-
                     b.HasIndex("MaritalStatusId");
 
                     b.HasIndex("NationalityId");
@@ -515,19 +436,80 @@ namespace EquityYouthApp.Migrations
                     b.ToTable("Entrepreneurs");
                 });
 
+            modelBuilder.Entity("EquityYouthApp.Models.EntrepreneurEntrepreneurStatus", b =>
+                {
+                    b.Property<Guid>("EntrepreneurId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("EntrepreneurStatusId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("AssignedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("EntrepreneurId", "EntrepreneurStatusId");
+
+                    b.HasIndex("EntrepreneurStatusId");
+
+                    b.HasIndex("EntrepreneurId", "EntrepreneurStatusId")
+                        .IsUnique();
+
+                    b.ToTable("EntrepreneurEntrepreneurStatuses");
+                });
+
+            modelBuilder.Entity("EquityYouthApp.Models.EntrepreneurLocation", b =>
+                {
+                    b.Property<Guid>("EntrepreneurLocationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("EntrepreneurId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("EntrepreneurLocationAddress")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<decimal>("EntrepreneurLocationLatitude")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("EntrepreneurLocationLongitude")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("EntrepreneurLocationId");
+
+                    b.HasIndex("EntrepreneurId")
+                        .IsUnique();
+
+                    b.ToTable("EntrepreneurLocations");
+                });
+
             modelBuilder.Entity("EquityYouthApp.Models.EntrepreneurStatus", b =>
                 {
                     b.Property<Guid>("EntrepreneurStatusId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateOnly?>("CreatedAt")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("EntrepreneurStatusName")
                         .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("nvarchar(30)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -542,45 +524,33 @@ namespace EquityYouthApp.Migrations
                     b.HasData(
                         new
                         {
-                            EntrepreneurStatusId = new Guid("2b3c4d5e-0001-4f5e-8b2c-111111111111"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
-                            EntrepreneurStatusName = "Approuvé"
+                            EntrepreneurStatusId = new Guid("2b3c4d5e-0003-4f5e-8b2c-333333333333"),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            EntrepreneurStatusName = "Bank account opened"
                         },
                         new
                         {
                             EntrepreneurStatusId = new Guid("2b3c4d5e-0002-4f5e-8b2c-222222222222"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
-                            EntrepreneurStatusName = "Certifié"
-                        },
-                        new
-                        {
-                            EntrepreneurStatusId = new Guid("2b3c4d5e-0003-4f5e-8b2c-333333333333"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
-                            EntrepreneurStatusName = "Compte ouvert"
-                        },
-                        new
-                        {
-                            EntrepreneurStatusId = new Guid("2b3c4d5e-0004-4f5e-8b2c-444444444444"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
-                            EntrepreneurStatusName = "Dossier soumis"
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            EntrepreneurStatusName = "Certified"
                         },
                         new
                         {
                             EntrepreneurStatusId = new Guid("2b3c4d5e-0005-4f5e-8b2c-555555555555"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
-                            EntrepreneurStatusName = "Formation compléte"
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            EntrepreneurStatusName = "Trained"
                         },
                         new
                         {
-                            EntrepreneurStatusId = new Guid("2b3c4d5e-0006-4f5e-8b2c-666666666666"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
-                            EntrepreneurStatusName = "Formation en cours"
+                            EntrepreneurStatusId = new Guid("2b3c4d5e-0001-4f5e-8b2c-111111111111"),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            EntrepreneurStatusName = "Approved"
                         },
                         new
                         {
                             EntrepreneurStatusId = new Guid("2b3c4d5e-0007-4f5e-8b2c-777777777777"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
-                            EntrepreneurStatusName = "Inscrit"
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            EntrepreneurStatusName = "Enrolled"
                         });
                 });
 
@@ -672,9 +642,6 @@ namespace EquityYouthApp.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<Guid>("ProjectStatusId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<short>("ProjectedJobs")
                         .HasColumnType("smallint");
 
@@ -689,9 +656,29 @@ namespace EquityYouthApp.Migrations
                     b.HasIndex("EntrepreneurId")
                         .IsUnique();
 
-                    b.HasIndex("ProjectStatusId");
-
                     b.ToTable("FundingProposals");
+                });
+
+            modelBuilder.Entity("EquityYouthApp.Models.FundingProposalProjectStatus", b =>
+                {
+                    b.Property<Guid>("FundingProposalId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ProjectStatusId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("AssignedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.HasKey("FundingProposalId", "ProjectStatusId");
+
+                    b.HasIndex("ProjectStatusId", "FundingProposalId")
+                        .IsUnique();
+
+                    b.ToTable("FundingProposalProjectStatuses");
                 });
 
             modelBuilder.Entity("EquityYouthApp.Models.MaritalStatus", b =>
@@ -700,8 +687,8 @@ namespace EquityYouthApp.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateOnly?>("CreatedAt")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("MaritalStatusName")
                         .IsRequired()
@@ -722,31 +709,31 @@ namespace EquityYouthApp.Migrations
                         new
                         {
                             MaritalStatusId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             MaritalStatusName = "Célibataire"
                         },
                         new
                         {
                             MaritalStatusId = new Guid("7f8c1de3-396d-4774-a408-342ac008bb04"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             MaritalStatusName = "Divorcé·e"
                         },
                         new
                         {
                             MaritalStatusId = new Guid("7f8f81d7-6530-48be-a6ab-6151d23f54e0"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             MaritalStatusName = "Marié·e"
                         },
                         new
                         {
                             MaritalStatusId = new Guid("86bf26ac-428a-4c37-8266-1b65c59ab151"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             MaritalStatusName = "Séparé·e"
                         },
                         new
                         {
                             MaritalStatusId = new Guid("b9d6f9c6-5957-41c6-81ad-98dfe1f75c55"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             MaritalStatusName = "Veuf·ve"
                         });
                 });
@@ -757,8 +744,8 @@ namespace EquityYouthApp.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateOnly?>("CreatedAt")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("NationalityName")
                         .IsRequired()
@@ -779,629 +766,590 @@ namespace EquityYouthApp.Migrations
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0001-4f6e-8c3d-111111111111"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Algérien / Algérienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0002-4f6e-8c3d-222222222222"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Allemand / Allemande"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0003-4f6e-8c3d-333333333333"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Américain / Américaine (États-Unis)"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0004-4f6e-8c3d-444444444444"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Anglais / Anglaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0005-4f6e-8c3d-555555555555"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Angolais / Angolaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0006-4f6e-8c3d-666666666666"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Argentin / Argentine"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0007-4f6e-8c3d-777777777777"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Australien / Australienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0008-4f6e-8c3d-888888888888"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Autrichien / Autrichienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0009-4f6e-8c3d-999999999999"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Bangladais / Bangladaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0010-4f6e-8c3d-101010101010"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Belge / Belge"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0011-4f6e-8c3d-111111111112"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Béninois / Béninoise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0012-4f6e-8c3d-121212121212"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Botswanais / Botswanaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0013-4f6e-8c3d-131313131313"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Brésilien / Brésilienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0014-4f6e-8c3d-141414141414"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Burundais / Burundaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0015-4f6e-8c3d-151515151515"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Burkinabé / Burkinabée"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0016-4f6e-8c3d-161616161616"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Cambodgien / Cambodgienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0017-4f6e-8c3d-171717171717"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Camerounais / Camerounaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0018-4f6e-8c3d-181818181818"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Canadien / Canadienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0019-4f6e-8c3d-191919191919"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Centrafricain / Centrafricaine"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0020-4f6e-8c3d-202020202020"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Chilien / Chilienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0021-4f6e-8c3d-212121212121"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Chinois / Chinoise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0022-4f6e-8c3d-222222222223"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Colombien / Colombienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0023-4f6e-8c3d-232323232323"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Comorien / Comorienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0024-4f6e-8c3d-242424242424"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Congolais / Congolaise (Congo-Brazzaville)"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0025-4f6e-8c3d-252525252525"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Congolais / Congolaise (RDC)"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0026-4f6e-8c3d-262626262626"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Coréen / Coréenne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0027-4f6e-8c3d-272727272727"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Cubain / Cubaine"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0028-4f6e-8c3d-282828282828"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Danois / Danoise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0029-4f6e-8c3d-292929292929"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Djiboutien / Djiboutienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0030-4f6e-8c3d-303030303030"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Égyptien / Égyptienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0031-4f6e-8c3d-313131313131"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Émirati / Émiratie"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0032-4f6e-8c3d-323232323232"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Équatorien / Équatorienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0033-4f6e-8c3d-333333333334"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Espagnol / Espagnole"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0034-4f6e-8c3d-343434343434"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Éthiopien / Éthiopienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0035-4f6e-8c3d-353535353535"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Finlandais / Finlandaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0036-4f6e-8c3d-363636363636"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Fidjien / Fidjienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0037-4f6e-8c3d-373737373737"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Français / Française"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0038-4f6e-8c3d-383838383838"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Gabonais / Gabonaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0039-4f6e-8c3d-393939393939"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Ghanéen / Ghanéenne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0040-4f6e-8c3d-404040404040"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Grec / Grecque"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0041-4f6e-8c3d-414141414141"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Guinéen / Guinéenne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0042-4f6e-8c3d-424242424242"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Haïtien / Haïtienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0043-4f6e-8c3d-434343434343"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Hongrois / Hongroise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0044-4f6e-8c3d-444444444445"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Indien / Indienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0045-4f6e-8c3d-454545454545"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Indonésien / Indonésienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0046-4f6e-8c3d-464646464646"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Irakien / Irakienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0047-4f6e-8c3d-474747474747"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Iranien / Iranienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0048-4f6e-8c3d-484848484848"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Irlandais / Irlandaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0049-4f6e-8c3d-494949494949"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Italien / Italienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0050-4f6e-8c3d-505050505050"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Ivoirien / Ivoirienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0051-4f6e-8c3d-515151515151"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Japonais / Japonaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0052-4f6e-8c3d-525252525252"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Jordanien / Jordanienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0053-4f6e-8c3d-535353535353"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Kenyan / Kényane"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0054-4f6e-8c3d-545454545454"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Koweïtien / Koweïtienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0055-4f6e-8c3d-555555555556"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Libanais / Libanaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0056-4f6e-8c3d-565656565656"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Libyen / Libyenne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0057-4f6e-8c3d-575757575757"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Malien / Malienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0058-4f6e-8c3d-585858585858"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Marocain / Marocaine"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0059-4f6e-8c3d-595959595959"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Mauritanien / Mauritanienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0060-4f6e-8c3d-606060606060"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Malagasy / Malgache"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0061-4f6e-8c3d-616161616161"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Mexicain / Mexicaine"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0062-4f6e-8c3d-626262626262"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Mozambicain / Mozambicaine"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0063-4f6e-8c3d-636363636363"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Namibien / Namibienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0064-4f6e-8c3d-646464646464"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Néerlandais / Néerlandaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0065-4f6e-8c3d-656565656565"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Néo-Zélandais / Néo-Zélandaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0066-4f6e-8c3d-666666666667"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Nigérian / Nigériane"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0067-4f6e-8c3d-676767676767"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Nigérien / Nigérienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0068-4f6e-8c3d-686868686868"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Norvégien / Norvégienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0069-4f6e-8c3d-696969696969"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Ougandais / Ougandaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0070-4f6e-8c3d-707070707070"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Pakistanais / Pakistanaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0071-4f6e-8c3d-717171717171"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Péruvien / Péruvienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0072-4f6e-8c3d-727272727272"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Philippin / Philippine"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0073-4f6e-8c3d-737373737373"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Polonais / Polonaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0074-4f6e-8c3d-747474747474"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Portugais / Portugaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0075-4f6e-8c3d-757575757575"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Qatarien / Qatarienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0076-4f6e-8c3d-767676767676"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Roumain / Roumaine"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0077-4f6e-8c3d-777777777778"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Russe / Russe"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0078-4f6e-8c3d-787878787878"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Rwandais / Rwandaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0079-4f6e-8c3d-797979797979"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Saoudien / Saoudienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0080-4f6e-8c3d-808080808080"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Sénégalais / Sénégalaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0081-4f6e-8c3d-818181818181"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Serbe / Serbe"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0082-4f6e-8c3d-828282828282"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Somalien / Somalienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0083-4f6e-8c3d-838383838383"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Soudanais / Soudanaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0084-4f6e-8c3d-848484848484"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Sud-Africain / Sud-Africaine"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0085-4f6e-8c3d-858585858585"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Suédois / Suédoise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0086-4f6e-8c3d-868686868686"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Suisse / Suisse"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0087-4f6e-8c3d-878787878787"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Syrien / Syrienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0088-4f6e-8c3d-888888888889"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Tchadien / Tchadienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0089-4f6e-8c3d-898989898989"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Tanzanien / Tanzanienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0090-4f6e-8c3d-909090909090"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Thaïlandais / Thaïlandaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0091-4f6e-8c3d-919191919191"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Togolais / Togolaise"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0092-4f6e-8c3d-929292929292"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Tunisien / Tunisienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0093-4f6e-8c3d-939393939393"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Turc / Turque"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0094-4f6e-8c3d-949494949494"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Ukrainien / Ukrainienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0095-4f6e-8c3d-959595959595"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Vénézuélien / Vénézuélienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0096-4f6e-8c3d-969696969696"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Vietnamien / Vietnamienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0097-4f6e-8c3d-979797979797"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Zambien / Zambienne"
                         },
                         new
                         {
                             NationalityId = new Guid("3a1b4c5d-0098-4f6e-8c3d-989898989898"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             NationalityName = "Zimbabwéen / Zimbabwéenne"
-                        });
-                });
-
-            modelBuilder.Entity("EquityYouthApp.Models.OwnershipType", b =>
-                {
-                    b.Property<Guid>("OwnershipTypeId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateOnly?>("CreatedAt")
-                        .HasColumnType("date");
-
-                    b.Property<string>("OwnershipTypeName")
-                        .IsRequired()
-                        .HasMaxLength(25)
-                        .HasColumnType("nvarchar(25)");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.HasKey("OwnershipTypeId");
-
-                    b.HasIndex("OwnershipTypeName")
-                        .IsUnique();
-
-                    b.ToTable("OwnershipTypes");
-
-                    b.HasData(
-                        new
-                        {
-                            OwnershipTypeId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
-                            OwnershipTypeName = "Collective"
-                        },
-                        new
-                        {
-                            OwnershipTypeId = new Guid("7f8c1de3-396d-4774-a408-342ac008bb04"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
-                            OwnershipTypeName = "Individuelle"
                         });
                 });
 
@@ -1411,8 +1359,8 @@ namespace EquityYouthApp.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateOnly?>("CreatedAt")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("ProjectStatusName")
                         .IsRequired()
@@ -1433,26 +1381,26 @@ namespace EquityYouthApp.Migrations
                         new
                         {
                             ProjectStatusId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
-                            ProjectStatusName = "Approuvé"
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProjectStatusName = "Approved"
                         },
                         new
                         {
                             ProjectStatusId = new Guid("7f8c1de3-396d-4774-a408-342ac008bb04"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
-                            ProjectStatusName = "En revision"
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProjectStatusName = "Under review"
                         },
                         new
                         {
                             ProjectStatusId = new Guid("7f8f81d7-6530-48be-a6ab-6151d23f54e0"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
-                            ProjectStatusName = "Rejeté"
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProjectStatusName = "Rejected"
                         },
                         new
                         {
                             ProjectStatusId = new Guid("86bf26ac-428a-4c37-8266-1b65c59ab151"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
-                            ProjectStatusName = "Soumis"
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProjectStatusName = "Submitted"
                         });
                 });
 
@@ -1462,8 +1410,8 @@ namespace EquityYouthApp.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateOnly?>("CreatedAt")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("ProvinceName")
                         .IsRequired()
@@ -1484,159 +1432,250 @@ namespace EquityYouthApp.Migrations
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0001-4f5e-8a1b-111111111111"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Bas-Uele"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0002-4f5e-8a1b-222222222222"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Équateur"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0003-4f5e-8a1b-333333333333"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Haut-Katanga"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0004-4f5e-8a1b-444444444444"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Haut-Lomami"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0005-4f5e-8a1b-555555555555"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Haut-Uele"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0006-4f5e-8a1b-666666666666"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Ituri"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0007-4f5e-8a1b-777777777777"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Kasaï"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0008-4f5e-8a1b-888888888888"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Kasaï-Central"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0009-4f5e-8a1b-999999999999"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Kasaï-Oriental"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0010-4f5e-8a1b-101010101010"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Kinshasa"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0011-4f5e-8a1b-111111111110"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Kongo-Central"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0012-4f5e-8a1b-121212121212"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Kwango"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0013-4f5e-8a1b-131313131313"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Kwilu"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0014-4f5e-8a1b-141414141414"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Lomami"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0015-4f5e-8a1b-151515151515"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Lualaba"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0016-4f5e-8a1b-161616161616"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Mai-Ndombe"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0017-4f5e-8a1b-171717171717"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Maniema"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0018-4f5e-8a1b-181818181818"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Mongala"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0019-4f5e-8a1b-191919191919"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Nord-Kivu"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0020-4f5e-8a1b-202020202020"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Nord-Ubangi"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0021-4f5e-8a1b-212121212121"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Sankuru"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0022-4f5e-8a1b-222222222222"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Sud-Kivu"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0023-4f5e-8a1b-232323232323"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Sud-Ubangi"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0024-4f5e-8a1b-242424242424"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Tanganyika"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0025-4f5e-8a1b-252525252525"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Tshopo"
                         },
                         new
                         {
                             ProvinceId = new Guid("a1b2c3d4-0026-4f5e-8a1b-262626262626"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             ProvinceName = "Tshuapa"
                         });
+                });
+
+            modelBuilder.Entity("EquityYouthApp.Models.Spouse", b =>
+                {
+                    b.Property<Guid>("SpouseId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("SpouseFullName")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("SpouseId");
+
+                    b.ToTable("Spouses");
+                });
+
+            modelBuilder.Entity("EquityYouthApp.Models.Trainer", b =>
+                {
+                    b.Property<Guid>("TrainerId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("TrainerId");
+
+                    b.ToTable("Trainers");
+                });
+
+            modelBuilder.Entity("EquityYouthApp.Models.TrainerTrainingSession", b =>
+                {
+                    b.Property<Guid>("TrainerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TrainingSessionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("TrainerId", "TrainingSessionId");
+
+                    b.HasIndex("TrainingSessionId");
+
+                    b.HasIndex("TrainerId", "TrainingSessionId")
+                        .IsUnique();
+
+                    b.ToTable("TrainerTrainingSessions");
+                });
+
+            modelBuilder.Entity("EquityYouthApp.Models.TrainerWorkshopSession", b =>
+                {
+                    b.Property<Guid>("TrainerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("WorkshopSessionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("TrainerId", "WorkshopSessionId");
+
+                    b.HasIndex("WorkshopSessionId");
+
+                    b.HasIndex("TrainerId", "WorkshopSessionId")
+                        .IsUnique();
+
+                    b.ToTable("TrainerWorkshopSessions");
                 });
 
             modelBuilder.Entity("EquityYouthApp.Models.TrainingMode", b =>
@@ -1645,8 +1684,8 @@ namespace EquityYouthApp.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateOnly?>("CreatedAt")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("TrainingModeName")
                         .IsRequired()
@@ -1667,19 +1706,19 @@ namespace EquityYouthApp.Migrations
                         new
                         {
                             TrainingModeId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             TrainingModeName = "In-person"
                         },
                         new
                         {
                             TrainingModeId = new Guid("7f8c1de3-396d-4774-a408-342ac008bb04"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             TrainingModeName = "Online"
                         },
                         new
                         {
                             TrainingModeId = new Guid("7f8f81d7-6530-48be-a6ab-6151d23f54e0"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             TrainingModeName = "Hybrid"
                         });
                 });
@@ -1690,7 +1729,7 @@ namespace EquityYouthApp.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTime?>("CreatedAt")
+                    b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Description")
@@ -1736,7 +1775,7 @@ namespace EquityYouthApp.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTime?>("CreatedAt")
+                    b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<DateOnly>("EndDate")
@@ -1748,6 +1787,9 @@ namespace EquityYouthApp.Migrations
                     b.Property<string>("Location")
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");
+
+                    b.Property<int>("NumberOfDays")
+                        .HasColumnType("int");
 
                     b.Property<int>("SessionOrder")
                         .ValueGeneratedOnAdd()
@@ -1780,8 +1822,8 @@ namespace EquityYouthApp.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateOnly?>("CreatedAt")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime2");
@@ -1805,7 +1847,7 @@ namespace EquityYouthApp.Migrations
 
                     b.HasIndex("EntrepreneurId", "TrainingSessionId");
 
-                    b.ToTable("TrainingSessionAttendance");
+                    b.ToTable("TrainingSessionAttendances");
                 });
 
             modelBuilder.Entity("EquityYouthApp.Models.TrainingStatus", b =>
@@ -1814,8 +1856,8 @@ namespace EquityYouthApp.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateOnly?>("CreatedAt")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("TrainingStatusName")
                         .IsRequired()
@@ -1836,19 +1878,19 @@ namespace EquityYouthApp.Migrations
                         new
                         {
                             TrainingStatusId = new Guid("7f8f81d7-6530-48be-a6ab-6151d23f54e0"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             TrainingStatusName = "Initiated"
                         },
                         new
                         {
                             TrainingStatusId = new Guid("7f8c1de3-396d-4774-a408-342ac008bb04"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             TrainingStatusName = "In Progress"
                         },
                         new
                         {
                             TrainingStatusId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             TrainingStatusName = "Completed"
                         });
                 });
@@ -1859,7 +1901,7 @@ namespace EquityYouthApp.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTime?>("CreatedAt")
+                    b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Description")
@@ -1905,8 +1947,8 @@ namespace EquityYouthApp.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateOnly?>("CreatedAt")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -1927,19 +1969,19 @@ namespace EquityYouthApp.Migrations
                         new
                         {
                             WorkshopModeId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             WorkshopModeName = "In-person"
                         },
                         new
                         {
                             WorkshopModeId = new Guid("7f8c1de3-396d-4774-a408-342ac008bb04"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             WorkshopModeName = "Online"
                         },
                         new
                         {
                             WorkshopModeId = new Guid("7f8f81d7-6530-48be-a6ab-6151d23f54e0"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             WorkshopModeName = "Hybrid"
                         });
                 });
@@ -1950,7 +1992,7 @@ namespace EquityYouthApp.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTime?>("CreatedAt")
+                    b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<DateOnly>("EndDate")
@@ -1962,6 +2004,9 @@ namespace EquityYouthApp.Migrations
                     b.Property<string>("Location")
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");
+
+                    b.Property<int>("NumberOfDays")
+                        .HasColumnType("int");
 
                     b.Property<int>("SessionOrder")
                         .ValueGeneratedOnAdd()
@@ -1994,8 +2039,8 @@ namespace EquityYouthApp.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateOnly?>("CreatedAt")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime2");
@@ -2028,8 +2073,8 @@ namespace EquityYouthApp.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateOnly?>("CreatedAt")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -2050,19 +2095,19 @@ namespace EquityYouthApp.Migrations
                         new
                         {
                             WorkshopStatusId = new Guid("7f8f81d7-6530-48be-a6ab-6151d23f54e0"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             WorkshopStatusName = "Initiated"
                         },
                         new
                         {
                             WorkshopStatusId = new Guid("7f8c1de3-396d-4774-a408-342ac008bb04"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             WorkshopStatusName = "In Progress"
                         },
                         new
                         {
                             WorkshopStatusId = new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"),
-                            CreatedAt = new DateOnly(2026, 4, 15),
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
                             WorkshopStatusName = "Completed"
                         });
                 });
@@ -2080,12 +2125,6 @@ namespace EquityYouthApp.Migrations
 
             modelBuilder.Entity("EquityYouthApp.Models.Company", b =>
                 {
-                    b.HasOne("EquityYouthApp.Models.Bank", "Bank")
-                        .WithMany("Companies")
-                        .HasForeignKey("BankId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
                     b.HasOne("EquityYouthApp.Models.City", "City")
                         .WithMany()
                         .HasForeignKey("CityOfEstablishmentId")
@@ -2104,19 +2143,11 @@ namespace EquityYouthApp.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("EquityYouthApp.Models.OwnershipType", "OwnershipType")
-                        .WithMany("Companies")
-                        .HasForeignKey("OwnershipTypeId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
                     b.HasOne("EquityYouthApp.Models.BusinessSector", "BusinessSector")
                         .WithMany("Companies")
                         .HasForeignKey("SectorId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.Navigation("Bank");
 
                     b.Navigation("BusinessSector");
 
@@ -2125,8 +2156,17 @@ namespace EquityYouthApp.Migrations
                     b.Navigation("CompanyType");
 
                     b.Navigation("Entrepreneur");
+                });
 
-                    b.Navigation("OwnershipType");
+            modelBuilder.Entity("EquityYouthApp.Models.CompanyLocation", b =>
+                {
+                    b.HasOne("EquityYouthApp.Models.Company", "Company")
+                        .WithOne("CompanyLocation")
+                        .HasForeignKey("EquityYouthApp.Models.CompanyLocation", "CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Company");
                 });
 
             modelBuilder.Entity("EquityYouthApp.Models.Entrepreneur", b =>
@@ -2141,12 +2181,6 @@ namespace EquityYouthApp.Migrations
                         .WithMany("Entrepreneurs")
                         .HasForeignKey("EmploymentStatusId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("EquityYouthApp.Models.EntrepreneurStatus", "EntrepreneurStatus")
-                        .WithMany("Entrepreneurs")
-                        .HasForeignKey("EntrepreneurStatusId")
-                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("EquityYouthApp.Models.MaritalStatus", "MaritalStatus")
@@ -2167,16 +2201,13 @@ namespace EquityYouthApp.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("EquityYouthApp.Models.Entrepreneur", "Spouse")
+                    b.HasOne("EquityYouthApp.Models.Spouse", "Spouse")
                         .WithOne()
-                        .HasForeignKey("EquityYouthApp.Models.Entrepreneur", "SpouseId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .HasForeignKey("EquityYouthApp.Models.Entrepreneur", "SpouseId");
 
                     b.Navigation("Education");
 
                     b.Navigation("EmploymentStatus");
-
-                    b.Navigation("EntrepreneurStatus");
 
                     b.Navigation("MaritalStatus");
 
@@ -2185,6 +2216,36 @@ namespace EquityYouthApp.Migrations
                     b.Navigation("Province");
 
                     b.Navigation("Spouse");
+                });
+
+            modelBuilder.Entity("EquityYouthApp.Models.EntrepreneurEntrepreneurStatus", b =>
+                {
+                    b.HasOne("EquityYouthApp.Models.Entrepreneur", "Entrepreneur")
+                        .WithMany("EntrepreneurStatuses")
+                        .HasForeignKey("EntrepreneurId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EquityYouthApp.Models.EntrepreneurStatus", "EntrepreneurStatus")
+                        .WithMany("Entrepreneurs")
+                        .HasForeignKey("EntrepreneurStatusId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Entrepreneur");
+
+                    b.Navigation("EntrepreneurStatus");
+                });
+
+            modelBuilder.Entity("EquityYouthApp.Models.EntrepreneurLocation", b =>
+                {
+                    b.HasOne("EquityYouthApp.Models.Entrepreneur", "Entrepreneur")
+                        .WithOne("EntrepreneurLocation")
+                        .HasForeignKey("EquityYouthApp.Models.EntrepreneurLocation", "EntrepreneurId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Entrepreneur");
                 });
 
             modelBuilder.Entity("EquityYouthApp.Models.EntrepreneurTrainingSession", b =>
@@ -2253,15 +2314,64 @@ namespace EquityYouthApp.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("EquityYouthApp.Models.ProjectStatus", "ProjectStatus")
-                        .WithMany("FundingProposals")
-                        .HasForeignKey("ProjectStatusId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                    b.Navigation("Entrepreneur");
+                });
+
+            modelBuilder.Entity("EquityYouthApp.Models.FundingProposalProjectStatus", b =>
+                {
+                    b.HasOne("EquityYouthApp.Models.FundingProposal", "FundingProposal")
+                        .WithMany("FundingProposalProjectStatuses")
+                        .HasForeignKey("FundingProposalId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Entrepreneur");
+                    b.HasOne("EquityYouthApp.Models.ProjectStatus", "ProjectStatus")
+                        .WithMany("FundingProposalProjectStatuses")
+                        .HasForeignKey("ProjectStatusId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("FundingProposal");
 
                     b.Navigation("ProjectStatus");
+                });
+
+            modelBuilder.Entity("EquityYouthApp.Models.TrainerTrainingSession", b =>
+                {
+                    b.HasOne("EquityYouthApp.Models.Trainer", "Trainer")
+                        .WithMany("TrainerTrainingSessions")
+                        .HasForeignKey("TrainerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EquityYouthApp.Models.TrainingSession", "TrainingSession")
+                        .WithMany("TrainerTrainingSessions")
+                        .HasForeignKey("TrainingSessionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Trainer");
+
+                    b.Navigation("TrainingSession");
+                });
+
+            modelBuilder.Entity("EquityYouthApp.Models.TrainerWorkshopSession", b =>
+                {
+                    b.HasOne("EquityYouthApp.Models.Trainer", "Trainer")
+                        .WithMany("TrainerWorkshopSessions")
+                        .HasForeignKey("TrainerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EquityYouthApp.Models.WorkshopSession", "WorkshopSession")
+                        .WithMany("TrainerWorkshopSessions")
+                        .HasForeignKey("WorkshopSessionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Trainer");
+
+                    b.Navigation("WorkshopSession");
                 });
 
             modelBuilder.Entity("EquityYouthApp.Models.TrainingModule", b =>
@@ -2330,14 +2440,15 @@ namespace EquityYouthApp.Migrations
                     b.Navigation("EntrepreneurWorkshopSession");
                 });
 
-            modelBuilder.Entity("EquityYouthApp.Models.Bank", b =>
+            modelBuilder.Entity("EquityYouthApp.Models.BusinessSector", b =>
                 {
                     b.Navigation("Companies");
                 });
 
-            modelBuilder.Entity("EquityYouthApp.Models.BusinessSector", b =>
+            modelBuilder.Entity("EquityYouthApp.Models.Company", b =>
                 {
-                    b.Navigation("Companies");
+                    b.Navigation("CompanyLocation")
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("EquityYouthApp.Models.CompanyType", b =>
@@ -2359,12 +2470,15 @@ namespace EquityYouthApp.Migrations
                 {
                     b.Navigation("Company");
 
+                    b.Navigation("EntrepreneurLocation");
+
+                    b.Navigation("EntrepreneurStatuses");
+
                     b.Navigation("EntrepreneurTrainingSessions");
 
                     b.Navigation("EntrepreneurWorkshopSessions");
 
-                    b.Navigation("FundingProposal")
-                        .IsRequired();
+                    b.Navigation("FundingProposal");
                 });
 
             modelBuilder.Entity("EquityYouthApp.Models.EntrepreneurStatus", b =>
@@ -2382,6 +2496,11 @@ namespace EquityYouthApp.Migrations
                     b.Navigation("WorkshopSessionAttendance");
                 });
 
+            modelBuilder.Entity("EquityYouthApp.Models.FundingProposal", b =>
+                {
+                    b.Navigation("FundingProposalProjectStatuses");
+                });
+
             modelBuilder.Entity("EquityYouthApp.Models.MaritalStatus", b =>
                 {
                     b.Navigation("Entrepreneurs");
@@ -2392,14 +2511,9 @@ namespace EquityYouthApp.Migrations
                     b.Navigation("Entrepreneurs");
                 });
 
-            modelBuilder.Entity("EquityYouthApp.Models.OwnershipType", b =>
-                {
-                    b.Navigation("Companies");
-                });
-
             modelBuilder.Entity("EquityYouthApp.Models.ProjectStatus", b =>
                 {
-                    b.Navigation("FundingProposals");
+                    b.Navigation("FundingProposalProjectStatuses");
                 });
 
             modelBuilder.Entity("EquityYouthApp.Models.Province", b =>
@@ -2407,6 +2521,13 @@ namespace EquityYouthApp.Migrations
                     b.Navigation("Cities");
 
                     b.Navigation("Entrepreneurs");
+                });
+
+            modelBuilder.Entity("EquityYouthApp.Models.Trainer", b =>
+                {
+                    b.Navigation("TrainerTrainingSessions");
+
+                    b.Navigation("TrainerWorkshopSessions");
                 });
 
             modelBuilder.Entity("EquityYouthApp.Models.TrainingMode", b =>
@@ -2422,6 +2543,8 @@ namespace EquityYouthApp.Migrations
             modelBuilder.Entity("EquityYouthApp.Models.TrainingSession", b =>
                 {
                     b.Navigation("EntrepreneurTrainingSessions");
+
+                    b.Navigation("TrainerTrainingSessions");
                 });
 
             modelBuilder.Entity("EquityYouthApp.Models.TrainingStatus", b =>
@@ -2442,6 +2565,8 @@ namespace EquityYouthApp.Migrations
             modelBuilder.Entity("EquityYouthApp.Models.WorkshopSession", b =>
                 {
                     b.Navigation("EntrepreneurWorkshopSessions");
+
+                    b.Navigation("TrainerWorkshopSessions");
                 });
 
             modelBuilder.Entity("EquityYouthApp.Models.WorkshopStatus", b =>

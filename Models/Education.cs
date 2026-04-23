@@ -10,11 +10,11 @@ namespace EquityYouthApp.Models
         public Guid EducationId { get; set; } = Guid.NewGuid();
 
         [Required, MaxLength(45)]
-        public string EducationName { get; set; } = string.Empty;
+        public string EducationName { get; set; } = null!;
         public ICollection<Entrepreneur> Entrepreneurs { get; set; } = new List<Entrepreneur>();
 
         [Required]
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-        public DateOnly ? UpdatedAt { get; set; } = null;
+        public DateTime ? UpdatedAt { get; set; } = null;
     }
 }

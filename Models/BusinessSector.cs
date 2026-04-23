@@ -7,8 +7,8 @@ namespace EquityYouthApp.Models
         [Key]
         public Guid SectorId { get; set; } = Guid.NewGuid();
 
-        [Required, MaxLength(15)]
-        public string SectorName { get; set; } = string.Empty;
+        [Required]
+        public string SectorName { get; set; } = null!;
        
         [Required]
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;

@@ -6,6 +6,6 @@ namespace EquityYouthApp.DTOs
     {
         [Required(ErrorMessage = "Nationality name is required")]
         [StringLength(60, ErrorMessage = "Nationality name cannot exceed 60 characters")]
-        public string nationalityName { get; set; } = string.Empty;
+        public string nationalityName { get; set; } = null!;
     }
 }
