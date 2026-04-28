@@ -17,29 +17,6 @@ public class EntrepreneurStatusController : ControllerBase
         _service = service;
     }
 
-    // 🔹 Créer un nouveau statut d'entrepreneur
-    /*
-    [HttpPost]
-    public IActionResult Create([FromBody] EntrepreneurStatusDto dto)
-    {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
-        // Vérifier si le statut existe déjà
-        if (_context.EntrepreneurStatuses.Any(s => s.EntrepreneurStatusName == dto.entrepreneurStatusName))
-            return Conflict(new { message = "Entrepreneur status already exists." });
-
-        var status = new EntrepreneurStatus
-        {
-            EntrepreneurStatusName = dto.entrepreneurStatusName
-        };
-
-        _context.EntrepreneurStatuses.Add(status);
-        _context.SaveChanges();
-
-        return Ok(new { message = "Entrepreneur status created successfully", statusId = status.EntrepreneurStatusId });
-    }*/
-
     // 🔹 Récupérer un statut par ID
     [HttpGet("{id}")]
     public IActionResult GetById(Guid id)
@@ -49,8 +26,8 @@ public class EntrepreneurStatusController : ControllerBase
             .Select(s => new
             {
                 s.EntrepreneurStatusId,
-                s.EntrepreneurStatusName,
-                EntrepreneursCount = s.Entrepreneurs.Count
+                s.EntrepreneurStatusName
+               // EntrepreneursCount = s.en
             })
             .FirstOrDefault();
 
@@ -68,16 +45,16 @@ public class EntrepreneurStatusController : ControllerBase
             .Select(s => new
             {
                 s.EntrepreneurStatusId,
-                s.EntrepreneurStatusName,
-                EntrepreneursCount = s.Entrepreneurs.Count
+                s.EntrepreneurStatusName
+              //  EntrepreneursCount = s.Entrepreneurs.Count
             })
             .ToList();
 
         return Ok(statuses);
     }
 
-    [HttpPatch]
-    public IActionResult UpdateStatus(UpdateEntrepreneurStatusDto dto)
+    [HttpPost]
+    public IActionResult Status(UpdateEntrepreneurStatusDto dto)
     {
         if (dto.Action == Guid.Empty)
         {
@@ -86,7 +63,7 @@ public class EntrepreneurStatusController : ControllerBase
 
         var entrepreneurs = _context.Entrepreneurs
             .Where(e => dto.EntrepreneurIds.Contains(e.EntrepreneurId))
-            .Include(e => e.EntrepreneurStatuses)
+            .Include(e => e.EntrepreneurEntrepreneurStatuses)
             .ToList();
 
         if (!entrepreneurs.Any())
@@ -117,9 +94,7 @@ public class EntrepreneurStatusController : ControllerBase
             // =====================
             else if (dto.Action == EntrepreneurService.Certify)
             {
-                if (!(_service.IsEnrolled(entrepreneur)
-                    && _service.IsApproved(entrepreneur)
-                    && _service.IsTrainingCompleted(entrepreneur)))
+                if (!(_service.IsEnrolled(entrepreneur) && _service.IsApproved(entrepreneur)  && _service.IsTrainingCompleted(entrepreneur)))
                 {
                     return BadRequest(new
                     {
@@ -128,6 +103,22 @@ public class EntrepreneurStatusController : ControllerBase
                 }
 
                 _service.ActivateStatus(entrepreneur, EntrepreneurService.Certified);
+            }
+
+            // =====================
+            // COMPLETED TRAINING
+            // =====================
+            else if (dto.Action == EntrepreneurService.CompleteTraining)
+            {
+                if (!(_service.IsEnrolled(entrepreneur) && _service.IsApproved(entrepreneur)))
+                {
+                    return BadRequest(new
+                    {
+                        message = $"Entrepreneur {entrepreneur.EntrepreneurId} must be Enrolled end Approved."
+                    });
+                }
+
+                _service.ActivateStatus(entrepreneur, EntrepreneurService.CompletedTraining);
             }
 
             // =====================

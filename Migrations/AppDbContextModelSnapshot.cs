@@ -2221,13 +2221,13 @@ namespace EquityYouthApp.Migrations
             modelBuilder.Entity("EquityYouthApp.Models.EntrepreneurEntrepreneurStatus", b =>
                 {
                     b.HasOne("EquityYouthApp.Models.Entrepreneur", "Entrepreneur")
-                        .WithMany("EntrepreneurStatuses")
+                        .WithMany("EntrepreneurEntrepreneurStatuses")
                         .HasForeignKey("EntrepreneurId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("EquityYouthApp.Models.EntrepreneurStatus", "EntrepreneurStatus")
-                        .WithMany("Entrepreneurs")
+                        .WithMany("EntrepreneurEntrepreneurStatus")
                         .HasForeignKey("EntrepreneurStatusId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -2470,9 +2470,9 @@ namespace EquityYouthApp.Migrations
                 {
                     b.Navigation("Company");
 
-                    b.Navigation("EntrepreneurLocation");
+                    b.Navigation("EntrepreneurEntrepreneurStatuses");
 
-                    b.Navigation("EntrepreneurStatuses");
+                    b.Navigation("EntrepreneurLocation");
 
                     b.Navigation("EntrepreneurTrainingSessions");
 
@@ -2483,7 +2483,7 @@ namespace EquityYouthApp.Migrations
 
             modelBuilder.Entity("EquityYouthApp.Models.EntrepreneurStatus", b =>
                 {
-                    b.Navigation("Entrepreneurs");
+                    b.Navigation("EntrepreneurEntrepreneurStatus");
                 });
 
             modelBuilder.Entity("EquityYouthApp.Models.EntrepreneurTrainingSession", b =>

@@ -458,3 +458,9 @@
 /Users/equitybank/Documents/Projet/New Project/YoungFormService/obj/Debug/net9.0/EquityYouthApp.pdb
 /Users/equitybank/Documents/Projet/New Project/YoungFormService/obj/Debug/net9.0/EquityYouthApp.genruntimeconfig.cache
 /Users/equitybank/Documents/Projet/New Project/YoungFormService/obj/Debug/net9.0/ref/EquityYouthApp.dll
+/Users/equitybank/Documents/Projet/New Project/YoungFormService/bin/Debug/net9.0/publish_young/web.config
+/Users/equitybank/Documents/Projet/New Project/YoungFormService/bin/Debug/net9.0/publish_young/appsettings.Development.json
+/Users/equitybank/Documents/Projet/New Project/YoungFormService/bin/Debug/net9.0/publish_young/appsettings.json
+/Users/equitybank/Documents/Projet/New Project/YoungFormService/bin/Debug/net9.0/publish_young/EquityYouthApp.deps.json
+/Users/equitybank/Documents/Projet/New Project/YoungFormService/bin/Debug/net9.0/publish_young/EquityYouthApp.runtimeconfig.json
+/Users/equitybank/Documents/Projet/New Project/YoungFormService/bin/Debug/net9.0/publish_young/EquityYouthApp.staticwebassets.endpoints.json

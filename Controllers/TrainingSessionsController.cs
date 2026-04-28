@@ -127,6 +127,20 @@ public class TrainingSessionsController : ControllerBase
             });
         }
 
+        // Vérifier que le formateur existe
+        var trainerExists = await _context.Trainers
+            .AnyAsync(t => t.TrainerId == dto.TrainerId);
+
+        if (!trainerExists)
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "Trainer not found",
+                trainerId = dto.TrainerId
+            });
+        }
+
         // Validation des dates
         var totalDays = dto.EndDate.ToDateTime(TimeOnly.MinValue)
             .Subtract(dto.StartDate.ToDateTime(TimeOnly.MinValue))
@@ -146,7 +160,7 @@ public class TrainingSessionsController : ControllerBase
             return BadRequest(new
             {
                 success = false,
-                message = "Invalid duration",
+                message = "Number of days cannot exceed the interval between StartDate and EndDate",
                 details = new
                 {
                     numberOfDays = dto.NumberOfDays,
@@ -186,7 +200,16 @@ public class TrainingSessionsController : ControllerBase
         };
 
         _context.TrainingSessions.Add(session);
+        await _context.SaveChangesAsync();
 
+        // Ajouter l'association formateur - session
+        var trainerTrainingSession = new TrainerTrainingSession
+        {
+            TrainerId = dto.TrainerId,
+            TrainingSessionId = session.TrainingSessionId
+        };
+
+        _context.TrainerTrainingSessions.Add(trainerTrainingSession);
         await _context.SaveChangesAsync();
 
         return CreatedAtAction(nameof(GetById), new { id = session.TrainingSessionId }, new

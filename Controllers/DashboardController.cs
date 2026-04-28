@@ -23,8 +23,17 @@ public class DashboardController : ControllerBase
 
         //  Récupérer les statuts des entrepreneurs
         var entrepreneurStatuses = await _context.Entrepreneurs
-            .Include(e => e.EntrepreneurStatuses) // Inclure les statuts associés
-            .ThenInclude(es => es.EntrepreneurStatus) // Inclure les détails des statuts
+            .Select(e => new
+            {
+                EntrepreneurStatuses = e.EntrepreneurEntrepreneurStatuses
+                    .OrderBy(etm => etm.EntrepreneurStatus.CreatedAt)
+                    .Select(etm => new
+                    {
+                        etm.EntrepreneurStatusId,
+                        etm.EntrepreneurStatus.EntrepreneurStatusName,
+                        etm.IsActive
+                    })
+            })
             .ToListAsync();
 
         // Comptage des entrepreneurs par statut

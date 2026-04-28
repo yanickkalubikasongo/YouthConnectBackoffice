@@ -165,7 +165,7 @@ namespace EquityYouthApp.Controllers
             });
         }
 
-        [HttpPut("{id}")]
+        [HttpPatch("{id}")]
         public async Task<IActionResult> UpdateTrainer(Guid id, [FromBody] TrainerDto dto)
         {
             var trainer = await _context.Trainers.FindAsync(id);

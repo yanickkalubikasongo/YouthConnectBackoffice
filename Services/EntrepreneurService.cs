@@ -10,6 +10,7 @@ namespace EquityYouthApp.Services
         public static readonly Guid Approve = Guid.Parse("2b3c4d5e-0001-4f5e-8b2c-111111111111");
         public static readonly Guid Certify = Guid.Parse("2b3c4d5e-0002-4f5e-8b2c-222222222222");
         public static readonly Guid OpenBankAccount = Guid.Parse("2b3c4d5e-0003-4f5e-8b2c-333333333333");
+        public static readonly Guid CompleteTraining = Guid.Parse("2b3c4d5e-0005-4f5e-8b2c-555555555555");
 
         // =========================
         // STATUS GUIDS
@@ -25,7 +26,7 @@ namespace EquityYouthApp.Services
         // =========================    
         public void ActivateStatus(Entrepreneur entrepreneur, Guid statusId)
         {
-            var existing = entrepreneur.EntrepreneurStatuses
+            var existing = entrepreneur.EntrepreneurEntrepreneurStatuses
                 .FirstOrDefault(s => s.EntrepreneurStatusId == statusId);
 
             if (existing != null)
@@ -38,7 +39,7 @@ namespace EquityYouthApp.Services
             }
             else
             {
-                entrepreneur.EntrepreneurStatuses.Add(new EntrepreneurEntrepreneurStatus
+                entrepreneur.EntrepreneurEntrepreneurStatuses.Add(new EntrepreneurEntrepreneurStatus
                 {
                     EntrepreneurId = entrepreneur.EntrepreneurId,
                     EntrepreneurStatusId = statusId,
@@ -47,14 +48,8 @@ namespace EquityYouthApp.Services
                 });
             }
         }
-
-        public bool IsEnrolled(Entrepreneur e) =>
-            e.EntrepreneurStatuses.Any(s => s.EntrepreneurStatusId == Enrolled && s.IsActive);
-
-        public bool IsApproved(Entrepreneur e) =>
-            e.EntrepreneurStatuses.Any(s => s.EntrepreneurStatusId == Approved && s.IsActive);
-
-        public bool IsTrainingCompleted(Entrepreneur e) =>
-            e.EntrepreneurStatuses.Any(s => s.EntrepreneurStatusId == CompletedTraining && s.IsActive);
+        public bool IsEnrolled(Entrepreneur e) => e.EntrepreneurEntrepreneurStatuses.Any(s => s.EntrepreneurStatusId == Enrolled && s.IsActive);
+        public bool IsApproved(Entrepreneur e) => e.EntrepreneurEntrepreneurStatuses.Any(s => s.EntrepreneurStatusId == Approved && s.IsActive);
+        public bool IsTrainingCompleted(Entrepreneur e) => e.EntrepreneurEntrepreneurStatuses.Any(s => s.EntrepreneurStatusId == CompletedTraining && s.IsActive);
     }
 }

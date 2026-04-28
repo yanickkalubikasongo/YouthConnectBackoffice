@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace EquityYouthApp.DTOs
 {
-    public class WorkshopSessionDto : IValidatableObject
+   public class WorkshopSessionDto : IValidatableObject
     {
         [Required(ErrorMessage = "Workshop module is required.")]
         public Guid WorkshopId { get; set; }
@@ -25,11 +25,10 @@ namespace EquityYouthApp.DTOs
         [MaxLength(150, ErrorMessage = "Location cannot exceed 150 characters.")]
         public string? Location { get; set; }
 
-        // Retirer la propriété TrainerId
-        // [Required(ErrorMessage = "Trainer is required.")]
-        // public Guid TrainerId { get; set; }
+        // Réintroduction de la propriété TrainerId
+        [Required(ErrorMessage = "Trainer is required.")]
+        public Guid TrainerId { get; set; }
 
-        // Validation personnalisée
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
             if (EndDate < StartDate)

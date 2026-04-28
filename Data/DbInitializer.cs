@@ -181,12 +181,12 @@ namespace EquityYouthApp.Data
 
             modelBuilder.Entity<EntrepreneurEntrepreneurStatus>()
                 .HasOne(x => x.Entrepreneur)
-                .WithMany(x => x.EntrepreneurStatuses)
+                .WithMany(x => x.EntrepreneurEntrepreneurStatuses)
                 .HasForeignKey(x => x.EntrepreneurId);
 
             modelBuilder.Entity<EntrepreneurEntrepreneurStatus>()
                 .HasOne(x => x.EntrepreneurStatus)
-                .WithMany(x => x.Entrepreneurs)
+                .WithMany(x => x.EntrepreneurEntrepreneurStatus)
                 .HasForeignKey(x => x.EntrepreneurStatusId);
 
             modelBuilder.Entity<EntrepreneurEntrepreneurStatus>()

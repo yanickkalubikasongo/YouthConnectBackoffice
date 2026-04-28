@@ -21,7 +21,7 @@ public class EntrepreneurController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Register([FromBody] RegistrationFormDto dto)
     {
-        var forbiddenNationality = Guid.Parse("3a1b4c5d-0025-4f6e-8c3d-252525252525");
+        var entrepreneurStatusId = Guid.Parse("2b3c4d5e-0007-4f5e-8b2c-777777777777");
 
         var errors = new Dictionary<string, string[]>();
 
@@ -62,27 +62,6 @@ public class EntrepreneurController : ControllerBase
             });
         }
 
-        var firstStatusEntrepreneur = await _context.EntrepreneurStatuses
-            .OrderBy(s => s.EntrepreneurStatusName)
-            .FirstOrDefaultAsync();
-
-        var firstStatusProject = await _context.ProjectStatuses
-            .OrderBy(s => s.ProjectStatusName)
-            .FirstOrDefaultAsync();
-
-        var firstStatusCompany = await _context.CompanyTypes
-            .OrderBy(s => s.CompanyTypeName)
-            .FirstOrDefaultAsync();
-
-        if (firstStatusEntrepreneur == null || firstStatusProject == null || firstStatusCompany == null)
-        {
-            return Ok(new
-            {
-                success = false,
-                message = "Données de statut manquantes."
-            });
-        }
-
         var cityExists = await _context.Cities
             .AnyAsync(c => c.CityId == dto.cityOfEstablishment);
 
@@ -92,6 +71,18 @@ public class EntrepreneurController : ControllerBase
             {
                 success = false,
                 message = "La ville sélectionnée n'existe pas."
+            });
+        }
+
+        var companyTypeExists = await _context.CompanyTypes
+            .AnyAsync(ct => ct.CompanyTypeId == dto.companyType);
+
+        if (!companyTypeExists)
+        {
+            return Ok(new
+            {
+                success = false,
+                message = "Le type d'entreprise sélectionné n'existe pas."
             });
         }
 
@@ -145,7 +136,7 @@ public class EntrepreneurController : ControllerBase
             SectorId = dto.sector,
             AddressReference = dto.addressReference,
             YearOfCreation = dto.yearOfCreation,
-            CompanyTypeId = firstStatusCompany.CompanyTypeId,
+            CompanyTypeId = dto.companyType,
             CityOfEstablishmentId = dto.cityOfEstablishment,
             EmployeeCount = dto.employeeCount,
             Entrepreneur = entrepreneur,
@@ -156,6 +147,17 @@ public class EntrepreneurController : ControllerBase
                 CompanyLocationAddress = dto.addressEntrepreneur
             }
         };
+
+         var entrepreneurStatus = new EntrepreneurEntrepreneurStatus
+        {
+            EntrepreneurId = entrepreneur.EntrepreneurId,
+            EntrepreneurStatusId = entrepreneurStatusId,
+            IsActive = true,
+            AssignedAt = DateTime.UtcNow
+        };
+
+        // Ajouter le statut de l'entrepreneur
+        _context.EntrepreneurEntrepreneurStatuses.Add(entrepreneurStatus);
 
         _context.Entrepreneurs.Add(entrepreneur);
         _context.Companies.Add(company);
@@ -250,6 +252,16 @@ public class EntrepreneurController : ControllerBase
                         moduleDuration = etm.TrainingSession.TrainingModule.Duration
                     }),
 
+                // ENTREPRENEUR STATUTS
+                EntrepreneurStatuses = e.EntrepreneurEntrepreneurStatuses
+                    .OrderBy(etm => etm.EntrepreneurStatus.CreatedAt)
+                    .Select(etm => new
+                    {
+                        etm.EntrepreneurStatusId,
+                        etm.EntrepreneurStatus.EntrepreneurStatusName,
+                        etm.IsActive
+                    }),
+
                 // WORKSHOP
                 workshops = e.EntrepreneurWorkshopSessions
                     .OrderBy(ew => ew.WorkshopSession.CreatedAt)
@@ -317,14 +329,13 @@ public class EntrepreneurController : ControllerBase
                     e.EmploymentStatus.EmploymentStatusName
                 },
 
-                // COMPANY (with null checks)
+                // COMPANY
                 Company = e.Company == null ? null : new
                 {
                     e.Company.CompanyId,
                     e.Company.CompanyName,
                     e.Company.BusinessActivity,
                     e.Company.AddressReference,
-                    e.Company.AddressUpdatedAt,
                     e.Company.YearOfCreation,
                     e.Company.EmployeeCount,
 
@@ -361,6 +372,7 @@ public class EntrepreneurController : ControllerBase
                     e.FundingProposal.ProjectedJobs,
                     e.FundingProposal.RequestedAmount
                 }
+
             })
             .FirstOrDefault();
 
@@ -409,6 +421,16 @@ public class EntrepreneurController : ControllerBase
                         etm.TrainingSession.NumberOfDays,
                         moduleTitle = etm.TrainingSession.TrainingModule.TrainingTitle,
                         moduleDuration = etm.TrainingSession.TrainingModule.Duration
+                    }),
+                
+                 // ENTREPRENEUR STATUTS
+                EntrepreneurStatuses = e.EntrepreneurEntrepreneurStatuses
+                    .OrderBy(etm => etm.EntrepreneurStatus.CreatedAt)
+                    .Select(etm => new
+                    {
+                        etm.EntrepreneurStatusId,
+                        etm.EntrepreneurStatus.EntrepreneurStatusName,
+                        etm.IsActive
                     }),
 
                 // WORKSHOP
@@ -483,7 +505,6 @@ public class EntrepreneurController : ControllerBase
                 Company = e.Company == null ? null : new
                 {
                     AddressReference = e.Company.AddressReference ?? "N/A",
-                    e.Company.AddressUpdatedAt,
                     e.Company.BusinessSector,
                     e.Company.City,
                     e.Company.CityOfEstablishmentId,

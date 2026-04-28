@@ -124,6 +124,20 @@ public class WorkshopSessionsController : ControllerBase
             });
         }
 
+        // Vérifier que le formateur existe
+        var trainerExists = await _context.Trainers
+            .AnyAsync(t => t.TrainerId == dto.TrainerId);
+
+        if (!trainerExists)
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "Trainer not found",
+                trainerId = dto.TrainerId
+            });
+        }
+
         // Validation des dates
         var totalDays = dto.EndDate.ToDateTime(TimeOnly.MinValue)
             .Subtract(dto.StartDate.ToDateTime(TimeOnly.MinValue))
@@ -192,10 +206,16 @@ public class WorkshopSessionsController : ControllerBase
         };
 
         _context.WorkshopSessions.Add(session);
+        await _context.SaveChangesAsync();
 
-        // Plus besoin d'ajouter un formateur à la session de l'atelier
-        // J'ai retiré la partie qui ajoutait le formateur à la session
+        // Ajouter l'association formateur - session d'atelier
+        var trainerWorkshopSession = new TrainerWorkshopSession
+        {
+            TrainerId = dto.TrainerId,
+            WorkshopSessionId = session.WorkshopSessionId
+        };
 
+        _context.TrainerWorkshopSessions.Add(trainerWorkshopSession);
         await _context.SaveChangesAsync();
 
         return CreatedAtAction(nameof(GetById), new { id = session.WorkshopSessionId }, new

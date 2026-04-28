@@ -72,7 +72,7 @@ namespace EquityYouthApp.Models
 
         public ICollection<EntrepreneurTrainingSession> EntrepreneurTrainingSessions { get; set; } = new List<EntrepreneurTrainingSession>();
         public ICollection<EntrepreneurWorkshopSession> EntrepreneurWorkshopSessions { get; set; } = new List<EntrepreneurWorkshopSession>();
-        public ICollection<EntrepreneurEntrepreneurStatus> EntrepreneurStatuses { get; set; } = new List<EntrepreneurEntrepreneurStatus>();
+        public ICollection<EntrepreneurEntrepreneurStatus> EntrepreneurEntrepreneurStatuses { get; set; } = new List<EntrepreneurEntrepreneurStatus>();
         public FundingProposal? FundingProposal { get; set; }
 
         [Required]
