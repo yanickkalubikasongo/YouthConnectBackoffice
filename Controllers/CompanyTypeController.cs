@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using EquityYouthApp.DTOs;
 using EquityYouthApp.Models;
 using EquityYouthApp.Data;
+using Microsoft.AspNetCore.Authorization;
 
 [ApiController]
 [Route("api/company-types")]
@@ -17,6 +18,7 @@ public class CompanyTypeController : ControllerBase
     // ===========================
     // Ajouter un type d'entreprise
     // ===========================
+    //[Authorize(Policy = "CompanyTypeCreate")]
     [HttpPost]
     public IActionResult Create([FromBody] CompanyTypeFromDto dto)
     {
@@ -54,6 +56,7 @@ public class CompanyTypeController : ControllerBase
     // ===========================
     // Récupérer tous les types d'entreprise
     // ===========================
+    //[Authorize(Policy = "CompanyTypeView")]
     [HttpGet]
     public IActionResult GetAll()
     {
@@ -72,6 +75,7 @@ public class CompanyTypeController : ControllerBase
     // ===========================
     // Récupérer un type par ID
     // ===========================
+    //[Authorize(Policy = "CompanyTypeView")]
     [HttpGet("{id}")]
     public IActionResult GetById(Guid id)
     {

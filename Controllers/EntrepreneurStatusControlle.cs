@@ -3,6 +3,7 @@ using EquityYouthApp.DTOs;
 using EquityYouthApp.Data;
 using EquityYouthApp.Services;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 [ApiController]
 [Route("api/entrepreneur-status")]
@@ -10,14 +11,19 @@ public class EntrepreneurStatusController : ControllerBase
 {
     private readonly AppDbContext _context;
     private readonly EntrepreneurService _service;
+    private readonly NotificationService _notificationService;
+    private readonly IConfiguration _configuration;
 
-    public EntrepreneurStatusController(AppDbContext context, EntrepreneurService service)
+    public EntrepreneurStatusController(AppDbContext context, IConfiguration configuration, NotificationService notificationService, EntrepreneurService service)
     {
         _context = context;
         _service = service;
+        _notificationService = notificationService;
+        _configuration = configuration;
     }
 
     // 🔹 Récupérer un statut par ID
+    //[Authorize(Policy = "EntrepreneurStatusView")]
     [HttpGet("{id}")]
     public IActionResult GetById(Guid id)
     {
@@ -38,6 +44,7 @@ public class EntrepreneurStatusController : ControllerBase
     }
 
     // 🔹 Lister tous les statuts
+    //[Authorize(Policy = "EntrepreneurStatusView")]
     [HttpGet]
     public IActionResult GetAll()
     {
@@ -53,8 +60,9 @@ public class EntrepreneurStatusController : ControllerBase
         return Ok(statuses);
     }
 
+    //[Authorize(Policy = "EntrepreneurStatusCreate")]
     [HttpPost]
-    public IActionResult Status(UpdateEntrepreneurStatusDto dto)
+    public async Task<IActionResult> Status(UpdateEntrepreneurStatusDto dto)
     {
         if (dto.Action == Guid.Empty)
         {
@@ -71,8 +79,14 @@ public class EntrepreneurStatusController : ControllerBase
             return NotFound(new { message = "No entrepreneurs found." });
         }
 
+        var notifications = new List<(string Email, string Body)>();
+
+       // using var transaction = await _context.Database.BeginTransactionAsync();
+
         foreach (var entrepreneur in entrepreneurs)
         {
+            string body;
+
             // =====================
             // APPROVE
             // =====================
@@ -87,6 +101,7 @@ public class EntrepreneurStatusController : ControllerBase
                 }
 
                 _service.ActivateStatus(entrepreneur, EntrepreneurService.Approved);
+                body = "Approuvé";
             }
 
             // =====================
@@ -94,7 +109,7 @@ public class EntrepreneurStatusController : ControllerBase
             // =====================
             else if (dto.Action == EntrepreneurService.Certify)
             {
-                if (!(_service.IsEnrolled(entrepreneur) && _service.IsApproved(entrepreneur)  && _service.IsTrainingCompleted(entrepreneur)))
+                if (!(_service.IsEnrolled(entrepreneur) && _service.IsApproved(entrepreneur) && _service.IsTrainingCompleted(entrepreneur)))
                 {
                     return BadRequest(new
                     {
@@ -103,6 +118,7 @@ public class EntrepreneurStatusController : ControllerBase
                 }
 
                 _service.ActivateStatus(entrepreneur, EntrepreneurService.Certified);
+                body = "Certifié";
             }
 
             // =====================
@@ -114,11 +130,12 @@ public class EntrepreneurStatusController : ControllerBase
                 {
                     return BadRequest(new
                     {
-                        message = $"Entrepreneur {entrepreneur.EntrepreneurId} must be Enrolled end Approved."
+                        message = $"Entrepreneur {entrepreneur.EntrepreneurId} must be Enrolled and Approved."
                     });
                 }
 
                 _service.ActivateStatus(entrepreneur, EntrepreneurService.CompletedTraining);
+                body = "Formation achevée";
             }
 
             // =====================
@@ -127,14 +144,32 @@ public class EntrepreneurStatusController : ControllerBase
             else if (dto.Action == EntrepreneurService.OpenBankAccount)
             {
                 _service.ActivateStatus(entrepreneur, EntrepreneurService.BankOpened);
+                body = "Compte bancaire ouvert";
             }
             else
             {
                 return BadRequest(new { message = "Invalid action." });
             }
+
+            // On stocke les notifications pour les envoyer après SaveChanges
+            notifications.Add((entrepreneur.EmailEntrepreneur, body));
         }
 
-        _context.SaveChanges();
+        // Sauvegarde atomique de tous les changements
+        await _context.SaveChangesAsync();
+      //  await transaction.CommitAsync();
+
+        // Envoi des notifications après la confirmation en DB
+        foreach (var (email, body) in notifications)
+        {
+            await _notificationService.SendAsync(
+                email,
+                body,
+                "fr",
+                _configuration.GetSection("NotificationService:TemplateCodeUpdateStatus").Value!,
+                "STATUS"
+            );
+        }
 
         return Ok(new
         {

@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using EquityYouthApp.Models;
 using EquityYouthApp.DTOs;
 using EquityYouthApp.Data;
+using Microsoft.AspNetCore.Authorization;
 
 [ApiController]
 [Route("api/training-sessions")]
@@ -16,7 +17,7 @@ public class TrainingSessionsController : ControllerBase
     }
 
     // GET: api/TrainingSessions
-    // Retourne directement les modèles
+    //[Authorize(Policy = "TrainingSessionsView")]
     [HttpGet]
     public async Task<ActionResult> GetAll()
     {
@@ -57,7 +58,7 @@ public class TrainingSessionsController : ControllerBase
     }
 
     // GET: api/TrainingSessions/{id}
-    // Retourne directement le modèle
+    //[Authorize(Policy = "TrainingSessionsView")]
     [HttpGet("{id}")]
     public async Task<ActionResult> GetById(Guid id)
     {
@@ -100,6 +101,7 @@ public class TrainingSessionsController : ControllerBase
         return Ok(result);
     }
 
+    //[Authorize(Policy = "TrainingSessionsCreate")]
     [HttpPost]
     public async Task<ActionResult<TrainingSessionDto>> Create([FromBody] TrainingSessionDto dto)
     {

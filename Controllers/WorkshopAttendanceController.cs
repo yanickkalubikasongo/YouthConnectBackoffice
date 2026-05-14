@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using EquityYouthApp.Data;
 using EquityYouthApp.Models;
 using EquityYouthApp.DTOs;
+using EquityYouthApp.Services;
+using Microsoft.AspNetCore.Authorization;
 
 namespace EquityYouthApp.Controllers
 {
@@ -11,10 +13,14 @@ namespace EquityYouthApp.Controllers
     public class WorkshopAttendanceController : ControllerBase
     {
         private readonly AppDbContext _context;
+        private readonly NotificationService _notificationService;
+        private readonly IConfiguration _configuration;
 
-        public WorkshopAttendanceController(AppDbContext context)
+        public WorkshopAttendanceController(AppDbContext context, IConfiguration configuration, NotificationService notificationService)
         {
             _context = context;
+            _notificationService = notificationService;
+            _configuration = configuration;
         }
 
         // =========================
@@ -62,18 +68,23 @@ namespace EquityYouthApp.Controllers
         // =========================
         // UPSERT MULTIPLE
         // =========================
-        [HttpPost("record-or-update-multiple")]
+        [HttpPost]
         public async Task<IActionResult> CreateOrUpdateMultiple([FromBody] WorkshopAttendanceBatchDto dto)
         {
             if (!ModelState.IsValid)
             {
+                var errors = ModelState
+                    .Where(x => x.Value?.Errors.Count > 0)
+                    .ToDictionary(
+                        kvp => kvp.Key,
+                        kvp => kvp.Value!.Errors.Select(e => e.ErrorMessage).ToArray()
+                    );
+
                 return BadRequest(new
                 {
                     success = false,
                     message = "Validation error",
-                    errors = ModelState.Values
-                        .SelectMany(v => v.Errors)
-                        .Select(e => e.ErrorMessage)
+                    errors
                 });
             }
 
@@ -95,11 +106,12 @@ namespace EquityYouthApp.Controllers
                 });
             }
 
-            var workshop = await _context.WorkshopSessions
+            var session = await _context.WorkshopSessions
                 .Include(w => w.EntrepreneurWorkshopSessions)
+                .Include(w => w.Workshop) // <-- ajout pour éviter NullReferenceException
                 .FirstOrDefaultAsync(w => w.WorkshopSessionId == dto.WorkshopSessionId);
 
-            if (workshop == null)
+            if (session == null)
             {
                 return NotFound(new
                 {
@@ -190,6 +202,30 @@ namespace EquityYouthApp.Controllers
             try
             {
                 await _context.SaveChangesAsync();
+
+                // --- Send emails after saving ---
+                foreach (var item in dto.Attendances)
+                {
+                    if (item.EntrepreneurId != Guid.Empty)
+                    {
+                        var entrepreneur = await _context.Entrepreneurs
+                            .FirstOrDefaultAsync(e => e.EntrepreneurId == item.EntrepreneurId);
+
+                        // Vérification du workshop pour éviter NullReferenceException
+                        if (entrepreneur != null && session.Workshop != null)
+                        {
+                            var body = $@" {session.Workshop.WorkshopTitle} du {dto.Date:yyyy-MM-dd}";
+
+                            await _notificationService.SendAsync(
+                                entrepreneur.EmailEntrepreneur,
+                                body,
+                                "fr",
+                                _configuration.GetSection("NotificationService:TemplateCodePresenceWorkshop").Value!,
+                                "PRESENCE_WORKSHOP"
+                            );
+                        }
+                    }
+                }
             }
             catch (DbUpdateException ex)
             {

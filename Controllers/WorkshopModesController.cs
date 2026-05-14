@@ -3,6 +3,7 @@ using EquityYouthApp.DTOs;
 using EquityYouthApp.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace EquityYouthApp.Controllers
 {
@@ -20,6 +21,7 @@ namespace EquityYouthApp.Controllers
         // =========================
         // GET ALL
         // =========================
+        //[Authorize(Policy = "WorkshopModesView")]
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
@@ -44,6 +46,7 @@ namespace EquityYouthApp.Controllers
         // =========================
         // GET BY ID
         // =========================
+        //[Authorize(Policy = "WorkshopModesView")]
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(Guid id)
         {
@@ -79,6 +82,7 @@ namespace EquityYouthApp.Controllers
         // =========================
         // CREATE
         // =========================
+        //[Authorize(Policy = "WorkshopModesCreate")]
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateWorkshopModeDto dto)
         {

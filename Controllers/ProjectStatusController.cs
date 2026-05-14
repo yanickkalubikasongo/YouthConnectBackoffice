@@ -3,6 +3,7 @@ using EquityYouthApp.DTOs;
 using EquityYouthApp.Models;
 using EquityYouthApp.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 [ApiController]
 [Route("api/project-statuses")]
@@ -18,6 +19,7 @@ public class ProjectStatusController : ControllerBase
     // ===========================
     // Ajouter un statut de projet
     // ===========================
+    //[Authorize(Policy = "ProjectStatusCreate")]
     [HttpPost]
     public IActionResult Create([FromBody] ProjectStatusDto dto)
     {
@@ -55,6 +57,7 @@ public class ProjectStatusController : ControllerBase
     // ====================================
     // Récupérer tous les statuts de projet
     // ====================================
+    //[Authorize(Policy = "ProjectStatusView")]
     [HttpGet]
     public IActionResult GetAll()
     {
@@ -83,6 +86,7 @@ public class ProjectStatusController : ControllerBase
     // ===========================
     // Récupérer un statut par ID
     // ===========================
+    //[Authorize(Policy = "ProjectStatusView")]
     [HttpGet("{id}")]
     public IActionResult GetById(Guid id)
     {

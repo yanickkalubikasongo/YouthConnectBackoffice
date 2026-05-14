@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using EquityYouthApp.Models;
 using EquityYouthApp.Data;
-
+using Microsoft.AspNetCore.Authorization;
 
 namespace EquityYouthApp.Controllers
 {
@@ -18,7 +18,7 @@ namespace EquityYouthApp.Controllers
         }
 
         // GET: api/Trainer
-        
+        //[Authorize(Policy = "TrainerView")]
         [HttpGet]
         public async Task<ActionResult<IEnumerable<TrainerDto>>> GetTrainers(int page = 1, int pageSize = 10)
         {
@@ -80,6 +80,7 @@ namespace EquityYouthApp.Controllers
             });
         }
 
+        //[Authorize(Policy = "TrainerView")]
         [HttpGet("{id}")]
         public async Task<ActionResult<TrainerDto>> GetTrainerById(Guid id)
         {
@@ -131,6 +132,7 @@ namespace EquityYouthApp.Controllers
             });
         }
 
+        //[Authorize(Policy = "TrainerCreate")]
         [HttpPost]
         public async Task<ActionResult<TrainerDto>> CreateTrainer([FromBody] TrainerDto dto)
         {
@@ -165,6 +167,7 @@ namespace EquityYouthApp.Controllers
             });
         }
 
+        //[Authorize(Policy = "TrainerUpdate")]
         [HttpPatch("{id}")]
         public async Task<IActionResult> UpdateTrainer(Guid id, [FromBody] TrainerDto dto)
         {

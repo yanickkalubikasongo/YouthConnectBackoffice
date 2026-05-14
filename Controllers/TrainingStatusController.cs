@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using EquityYouthApp.Data;
 using EquityYouthApp.Models;
 using EquityYouthApp.DTOs;
+using Microsoft.AspNetCore.Authorization;
 
 namespace EquityYouthApp.Controllers
 {
@@ -17,6 +18,7 @@ namespace EquityYouthApp.Controllers
             _context = context;
         }
 
+        //[Authorize(Policy = "TrainingSessionsView")]
         [HttpGet]
         public async Task<ActionResult<IEnumerable<TrainingStatusReadDto>>> GetAll()
         {
@@ -33,6 +35,7 @@ namespace EquityYouthApp.Controllers
 
             return Ok(statuses);
         }
+        //[Authorize(Policy = "TrainingSessionsView")]
         [HttpGet("{id}")]
         public async Task<ActionResult<TrainingStatusReadDto>> GetById(Guid id)
         {
@@ -53,6 +56,7 @@ namespace EquityYouthApp.Controllers
 
             return Ok(dto);
         }
+        //[Authorize(Policy = "TrainingSessionsCreate")]
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] TrainingStatusCreateDto dto)
         {
@@ -89,6 +93,7 @@ namespace EquityYouthApp.Controllers
         }
 
         // PUT: api/training-statuses/{id}
+        //[Authorize(Policy = "TrainingSessionsUpdate")]
         [HttpPatch("{id}")]
         public async Task<IActionResult> Update(Guid id, [FromBody] TrainingStatusUpdateDto dto)
         {

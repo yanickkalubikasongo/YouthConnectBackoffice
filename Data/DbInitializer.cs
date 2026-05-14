@@ -44,6 +44,10 @@ namespace EquityYouthApp.Data
         public DbSet<Trainer> Trainers { get; set; } = null!;
         public DbSet<TrainerTrainingSession> TrainerTrainingSessions { get; set; } = null!;
         public DbSet<TrainerWorkshopSession> TrainerWorkshopSessions { get; set; } = null!;
+        public DbSet<Psi> Psis { get; set; } = null!;
+        public DbSet<LoginHistory> LoginHistories { get; set; } = null!;
+        public DbSet<IpLoginAttempt> IpLoginAttempts { get; set; } = null!;
+        public DbSet<BlacklistedToken> BlacklistedTokens { get; set; }
 
 
         // =========================
@@ -59,6 +63,13 @@ namespace EquityYouthApp.Data
                 .WithMany(p => p.Entrepreneurs)
                 .HasForeignKey(e => e.ProvinceId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            // Relation Many-to-One : Entrepreneur ↔ PSI
+            modelBuilder.Entity<Entrepreneur>()
+                .HasOne(e => e.Psi)
+                .WithMany(p => p.Entrepreneurs)
+                .HasForeignKey(e => e.PsiId)
+                .IsRequired(false); // <-- indique que la relation est optionnelle
             
             // City unique par Province
             modelBuilder.Entity<City>()

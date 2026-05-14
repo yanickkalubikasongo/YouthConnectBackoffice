@@ -19,6 +19,7 @@ namespace EquityYouthApp.Models
 
         public Guid WorkshopModeId { get; set; }
         [ForeignKey(nameof(WorkshopModeId))]
+        [JsonIgnore]
         public WorkshopMode WorkshopMode { get; set; } = null!;
         public DateTime ? CreatedAt { get; set; } = null;
         public DateTime ? UpdatedAt { get; set; } = null;

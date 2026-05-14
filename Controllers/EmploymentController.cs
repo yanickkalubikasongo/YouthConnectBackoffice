@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using EquityYouthApp.DTOs;
 using EquityYouthApp.Models;
 using EquityYouthApp.Data;
+using Microsoft.AspNetCore.Authorization;
 
 [ApiController]
 [Route("api/employment-statuses")]
@@ -14,6 +15,7 @@ public class EmploymentStatusController : ControllerBase
         _context = context;
     }
 
+    //[Authorize(Policy = "EmploymentStatusCreate")]
     [HttpPost]
     public IActionResult Register([FromBody] EmploymentStatusDto dto)
     {
@@ -47,6 +49,7 @@ public class EmploymentStatusController : ControllerBase
         return Ok(new { message = "Registration successful" });
     }
 
+    //[Authorize(Policy = "EmploymentStatusView")]
     [HttpGet]
     public IActionResult GetAll()
     {
@@ -62,6 +65,7 @@ public class EmploymentStatusController : ControllerBase
         return Ok(statuses);
     }
 
+    //[Authorize(Policy = "EmploymentStatusView")]
     [HttpGet("{id}")]
     public IActionResult GetById(Guid id)
     {

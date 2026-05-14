@@ -60,6 +60,13 @@ namespace EquityYouthApp.Models
         [JsonIgnore]
         public MaritalStatus MaritalStatus { get; set; } = null!;
 
+        //[Required]
+        public int ? PsiId { get; set; }
+
+        [ForeignKey(nameof(PsiId))]
+        [JsonIgnore]
+        public Psi ? Psi { get; set; }
+
         [Required]
         public Guid EmploymentStatusId { get; set; }
 
@@ -77,7 +84,6 @@ namespace EquityYouthApp.Models
 
         [Required]
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-
         public DateTime? UpdatedAt { get; set; }
     }
 }

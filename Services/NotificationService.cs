@@ -14,16 +14,15 @@ namespace EquityYouthApp.Services
             _configuration = configuration;
         }
  
-        public async Task<(bool Success, string Message)> SendAsync(string recipient, string content, string? language)
+        public async Task<(bool Success, string Message)> SendAsync(string recipient, string content, string? language, string templateCode, string token)
         {
             if (string.IsNullOrWhiteSpace(recipient))
                 return (false, "Recipient is required.");
-
             try
             {
                 var request = new NotificationTemplateRequest
                 {
-                    TemplateCode = _configuration["NotificationService:OtpTemplateCode"]!,
+                    TemplateCode = templateCode,
                     NotificationType = _configuration["NotificationService:NotificationType"]!,
                     Priority = _configuration["NotificationService:Priority"]!,
                     Recipient = recipient,
@@ -31,7 +30,7 @@ namespace EquityYouthApp.Services
                     Language = string.IsNullOrWhiteSpace(language) ? _configuration["NotificationService:DefaultLanguage"]! : language,
                     Tokens = new Dictionary<string, string>
                     {
-                        ["OTP"] = content
+                        { token, content }     
                     }/*,
                     AttachmentIds = new List<int>()*/
                 };

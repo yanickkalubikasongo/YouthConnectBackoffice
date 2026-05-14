@@ -1,9 +1,11 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using EquityYouthApp.Data;
+using Microsoft.AspNetCore.Authorization;
 
 [ApiController]
 [Route("api/dashboards")]
+//[Authorize(Policy = "Dashboard")]
 public class DashboardController : ControllerBase
 {
     private readonly AppDbContext _context;

@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using EquityYouthApp.DTOs;
 using EquityYouthApp.Models;
 using EquityYouthApp.Data;
+using Microsoft.AspNetCore.Authorization;
 
 [ApiController]
 [Route("api/business-sectors")]
@@ -17,6 +18,8 @@ public class BusinessSectorController : ControllerBase
     // ===========================
     // Ajouter un nouveau secteur
     // ===========================
+    
+    //[Authorize(Policy = "BusinessSectorsCreate")]
     [HttpPost]
     public IActionResult Create([FromBody] BusinessSectorFromDto dto)
     {
@@ -54,6 +57,7 @@ public class BusinessSectorController : ControllerBase
     // ===========================
     // Récupérer tous les secteurs
     // ===========================
+    //[Authorize(Policy = "BusinessSectorsView")]
     [HttpGet]
     public IActionResult GetAll()
     {
@@ -72,6 +76,7 @@ public class BusinessSectorController : ControllerBase
     // ===========================
     // Récupérer un secteur par ID
     // ===========================
+    //[Authorize(Policy = "BusinessSectorsView")]
     [HttpGet("{id}")]
     public IActionResult GetById(Guid id)
     {

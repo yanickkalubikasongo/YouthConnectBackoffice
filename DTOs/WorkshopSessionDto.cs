@@ -4,7 +4,7 @@ namespace EquityYouthApp.DTOs
 {
    public class WorkshopSessionDto : IValidatableObject
     {
-        [Required(ErrorMessage = "Workshop module is required.")]
+        [Required(ErrorMessage = "Workshop is required.")]
         public Guid WorkshopId { get; set; }
         
         [Required(ErrorMessage = "Number Of Days is required.")]
@@ -23,6 +23,8 @@ namespace EquityYouthApp.DTOs
         public TimeSpan EndTime { get; set; }
 
         [MaxLength(150, ErrorMessage = "Location cannot exceed 150 characters.")]
+        [Sanitize]
+        [Display(Name = "Location")]
         public string? Location { get; set; }
 
         // Réintroduction de la propriété TrainerId

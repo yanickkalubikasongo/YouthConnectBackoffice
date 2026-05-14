@@ -3,6 +3,7 @@ using EquityYouthApp.DTOs;
 using EquityYouthApp.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace EquityYouthApp.Controllers
 {
@@ -18,6 +19,7 @@ namespace EquityYouthApp.Controllers
         }
 
         // GET ALL
+        //[Authorize(Policy = "TrainingModesView")]
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
@@ -40,6 +42,7 @@ namespace EquityYouthApp.Controllers
         }
 
         // GET BY ID
+        //[Authorize(Policy = "TrainingModesView")]
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(Guid id)
         {
@@ -73,6 +76,7 @@ namespace EquityYouthApp.Controllers
         }
 
         // CREATE
+        //[Authorize(Policy = "TrainingModesCreate")]
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateTrainingModeDto dto)
         {

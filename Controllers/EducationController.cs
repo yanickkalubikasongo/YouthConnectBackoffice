@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using EquityYouthApp.DTOs;
 using EquityYouthApp.Models;
 using EquityYouthApp.Data;
+using Microsoft.AspNetCore.Authorization;
 
 [ApiController]
 [Route("api/educations")]
@@ -14,6 +15,7 @@ public class EducationController : ControllerBase
         _context = context;
     }
 
+    //[Authorize(Policy = "EducationCreate")]
     [HttpPost]
     public IActionResult Register([FromBody] EducationFormDto dto)
     {
@@ -46,6 +48,7 @@ public class EducationController : ControllerBase
 
         return Ok(new { message = "Registration successful" });
     }
+    //[Authorize(Policy = "EducationView")]
     [HttpGet]
     public IActionResult GetAll()
     {
@@ -60,6 +63,7 @@ public class EducationController : ControllerBase
 
         return Ok(educations);
     }
+    //[Authorize(Policy = "EducationView")]
     [HttpGet("{id}")]
     public IActionResult GetById(Guid id)
     {

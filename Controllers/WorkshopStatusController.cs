@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using EquityYouthApp.Data;
 using EquityYouthApp.Models;
 using EquityYouthApp.DTOs;
+using Microsoft.AspNetCore.Authorization;
 
 namespace EquityYouthApp.Controllers
 {
@@ -17,6 +18,7 @@ namespace EquityYouthApp.Controllers
             _context = context;
         }
 
+        //[Authorize(Policy = "WorkshopSessionsView")]
         [HttpGet]
         public async Task<ActionResult<IEnumerable<WorkshopStatusReadDto>>> GetAll()
         {
@@ -35,6 +37,7 @@ namespace EquityYouthApp.Controllers
             return Ok(new { data = statuses });
         }
         
+        //[Authorize(Policy = "WorkshopSessionsView")]
         [HttpGet("{id}")]
         public async Task<ActionResult<WorkshopStatusReadDto>> GetById(Guid id)
         {
@@ -56,6 +59,7 @@ namespace EquityYouthApp.Controllers
             return Ok(new { data = dto });
         }
 
+        //[Authorize(Policy = "WorkshopSessionsCreate")]
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] WorkshopStatusCreateDto dto)
         {
@@ -91,6 +95,7 @@ namespace EquityYouthApp.Controllers
                 });
         }
 
+        //[Authorize(Policy = "WorkshopSessionsUpdate")]
         [HttpPatch("{id}")]
         public async Task<IActionResult> Update(Guid id, [FromBody] WorkshopStatusUpdateDto dto)
         {

@@ -1,0 +1,51 @@
+version: "3.9"  # version récente, la plus compatible
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64   # nécessaire sur Mac M1/M2
+    container_name: sqlserver
+    environment:
+      SA_PASSWORD: "${SA_PASSWORD}"
+      ACCEPT_EULA: "Y"
+      MSSQL_DATABASE: "${DB_NAME}"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+    healthcheck:
+      test: >
+        /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P "$$SA_PASSWORD" -Q "SELECT 1" -C || exit 1
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+
+  equityyouthapp:
+    build: .
+    image: youngformservice-equityyouthapp
+    container_name: equityyouthapp
+    platform: linux/amd64
+    ports:
+      - "127.0.0.1:5000:80"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      SQL_SERVER: sqlserver
+      SA_PASSWORD: "${SA_PASSWORD}"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=${DB_NAME};User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True;"
+    depends_on:
+      - sqlserver  # dépend du conteneur SQL Server
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    # Healthcheck optionnel, le script wait-for-sql.sh gère déjà l'attente
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:80/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  sql_data:

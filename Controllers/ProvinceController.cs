@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using EquityYouthApp.DTOs;
 using EquityYouthApp.Models;
 using EquityYouthApp.Data;
+using Microsoft.AspNetCore.Authorization;
 
 [ApiController]
 [Route("api/provinces")]
@@ -17,6 +18,7 @@ public class ProvinceController : ControllerBase
     // ===========================
     // Ajouter une province
     // ===========================
+    //[Authorize(Policy = "ProvinceCreate")]
     [HttpPost]
     public IActionResult Create([FromBody] ProvinceFromDto dto)
     {
@@ -51,9 +53,10 @@ public class ProvinceController : ControllerBase
         return Ok(new { message = "Province created successfully", provinceId = province.ProvinceId });
     }
 
-    // ===========================
+    // =============================
     // Récupérer toutes les provinces
-    // ===========================
+    // =============================
+    //[Authorize(Policy = "ProvinceView")]
     [HttpGet]
     public IActionResult GetAll()
     {
@@ -69,9 +72,10 @@ public class ProvinceController : ControllerBase
         return Ok(provinces);
     }
 
-    // ===========================
+    // =============================
     // Récupérer une province par ID
-    // ===========================
+    // =============================
+    //[Authorize(Policy = "ProvinceView")]
     [HttpGet("{id}")]
     public IActionResult GetById(Guid id)
     {

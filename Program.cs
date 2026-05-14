@@ -8,6 +8,7 @@ using Microsoft.OpenApi.Models;
 using Serilog;
 using Serilog.Filters;
 using System.Text;
+using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,22 +23,6 @@ Log.Logger = new LoggerConfiguration()
     .CreateLogger();
 
 builder.Host.UseSerilog();
-
-// =================================
-// CONTROLLERS + JSON + MODEL BINDER
-// =================================
-
-builder.Services.AddControllers(options =>
-{
-    options.ModelBinderProviders.Insert(0, new TrimmedStringModelBinderProvider());
-})
-.AddJsonOptions(options =>
-{
-    options.JsonSerializerOptions.Converters.Add(new TrimmedStringJsonConverter());
-    options.JsonSerializerOptions.ReferenceHandler =
-        System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
-    options.JsonSerializerOptions.WriteIndented = true;
-});
 
 // =======================
 // SWAGGER / OPENAPI
@@ -86,13 +71,22 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
 );
 
-builder.Services.AddScoped<EmailService>();
-builder.Services.AddScoped<BusinessSectorService>(); // Ajout du service d'insertion
+builder.Services.AddScoped<BusinessSectorService>();
 builder.Services.Configure<NotificationSettings>(builder.Configuration.GetSection("NotificationService"));
 
 builder.Services.AddHttpClient<NotificationService>();
 builder.Services.AddScoped<NotificationService>();
 builder.Services.AddScoped<EntrepreneurService>();
+builder.Services.AddScoped<IStringSanitizerService, StringSanitizerService>();
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<IClientInfoService, ClientInfoService>();
+builder.Services.AddScoped<IPasswordHasher<Psi>, PasswordHasher<Psi>>();
+
+builder.Services.AddAuthorization();   // << obligatoire pour UseAuthorization
+builder.Services.AddAuthentication();  // si tu utilises l'authentification
+builder.Services.AddControllers();
+
 
 // =======================
 // CORS
@@ -151,14 +145,245 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
+// AUTHORIZATION (SCOPES)
+// =======================
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("YouthConnect", policy =>
+        policy.RequireClaim("scope", "YouthConnect:YouthConnect"));
+
+    // Authentication
+
+    options.AddPolicy("RegisterUser", policy =>
+        policy.RequireClaim("scope", "YouthConnect:AuthenticationRegister"));
+
+    options.AddPolicy("AuthenticationView", policy =>
+        policy.RequireClaim("scope", "YouthConnect:AuthenticationView"));
+
+    // Business Sector
+
+    options.AddPolicy("BusinessSectorsCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:BusinessSectorsCreate"));
+
+    options.AddPolicy("BusinessSectorsView", policy =>
+        policy.RequireClaim("scope", "YouthConnect:BusinessSectorsView"));
+
+    // City
+
+    options.AddPolicy("CitiesView", policy =>
+        policy.RequireClaim("scope", "YouthConnect:CitiesView"));
+
+    options.AddPolicy("CitiesCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:CitiesCreate"));
+
+    // Company Type
+
+    options.AddPolicy("CompanyTypeView", policy =>
+        policy.RequireClaim("scope", "YouthConnect:CompanyTypeView"));
+
+    options.AddPolicy("CompanyTypeCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:CompanyTypeCreate"));
+
+    // Dashboard
+
+    options.AddPolicy("Dashboard", policy =>
+        policy.RequireClaim("scope", "YouthConnect:Dashboard"));
+
+    // Education
+
+    options.AddPolicy("EducationView", policy =>
+        policy.RequireClaim("scope", "YouthConnect:EducationView"));
+
+    options.AddPolicy("EducationCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:EducationCreate"));
+
+    // Employment Status
+
+    options.AddPolicy("EmploymentStatusView", policy =>
+        policy.RequireClaim("scope", "YouthConnect:employmentStatusView"));
+
+    options.AddPolicy("EmploymentStatusCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:employmentStatusCreate"));
+
+    // Entrepreneur
+
+    options.AddPolicy("EntrepreneurView", policy =>
+        policy.RequireClaim("scope", "YouthConnect:EntrepreneurView"));
+
+    options.AddPolicy("EntrepreneurCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:EntrepreneurCreate"));
+
+    // Entrepreneur Status
+
+    options.AddPolicy("EntrepreneurStatusCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:EntrepreneurStatusCreate"));
+
+    options.AddPolicy("EntrepreneurStatusView", policy =>
+        policy.RequireClaim("scope", "YouthConnect:EntrepreneurStatusView"));
+
+    // Entrepreneur Training Session
+
+    options.AddPolicy("EntrepreneurTrainingSessionCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:EntrepreneurTrainingSessionCreate"));
+
+    // Entrepreneur Workshop Session
+
+    options.AddPolicy("EntrepreneurWorkshopSessionCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:EntrepreneurWorkshopSessionCreate"));
+
+    // Marital Status
+
+    options.AddPolicy("MaritalStatusCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:MaritalStatusCreate"));
+
+    options.AddPolicy("MaritalStatusView", policy =>
+        policy.RequireClaim("scope", "YouthConnect:MaritalStatusView"));
+
+    // Nationality
+
+    options.AddPolicy("NationalityCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:NationalityStatusCreate"));
+
+    options.AddPolicy("NationalityView", policy =>
+        policy.RequireClaim("scope", "YouthConnect:NationalityStatusView"));
+
+    // Project Status
+
+    options.AddPolicy("ProjectStatusCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:ProjectStatusCreate"));
+
+    options.AddPolicy("ProjectStatusView", policy =>
+        policy.RequireClaim("scope", "YouthConnect:ProjectStatusView"));
+
+    // Province
+
+    options.AddPolicy("ProvinceCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:ProvinceCreate"));
+
+    options.AddPolicy("ProvinceView", policy =>
+        policy.RequireClaim("scope", "YouthConnect:ProvinceView"));
+
+    // Trainer
+
+    options.AddPolicy("TrainerCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:TrainerCreate"));
+
+    options.AddPolicy("TrainerView", policy =>
+        policy.RequireClaim("scope", "YouthConnect:TrainerView"));
+
+    options.AddPolicy("TrainerUpdate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:TrainerUpdate"));
+
+    // Training Modes
+
+    options.AddPolicy("TrainingModesCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:TrainingModesCreate"));
+
+    options.AddPolicy("TrainingModesView", policy =>
+        policy.RequireClaim("scope", "YouthConnect:TrainingModesView"));
+
+     // Training Module
+
+    options.AddPolicy("TrainingModuleCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:TrainingModuleCreate"));
+
+    options.AddPolicy("TrainingModuleView", policy =>
+        policy.RequireClaim("scope", "YouthConnect:TrainingModuleView"));
+
+    options.AddPolicy("TrainingModuleUpdate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:TrainingModuleUpdate"));
+
+    // Training Session Attendance
+
+    options.AddPolicy("TrainingSessionAttendanceCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:TrainingSessionAttendanceCreate"));
+
+    options.AddPolicy("TrainingSessionAttendanceView", policy =>
+        policy.RequireClaim("scope", "YouthConnect:TrainingSessionAttendanceView"));
+
+    options.AddPolicy("TrainingSessionAttendanceUpdate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:TrainingSessionAttendanceUpdate"));
+
+    // Training Sessions
+
+    options.AddPolicy("TrainingSessionsCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:TrainingSessionsCreate"));
+
+    options.AddPolicy("TrainingSessionsView", policy =>
+        policy.RequireClaim("scope", "YouthConnect:TrainingSessionsView"));
+
+    options.AddPolicy("TrainingSessionsUpdate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:TrainingSessionsUpdate"));
+
+    // Training Status
+
+    options.AddPolicy("TrainingStatusCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:TrainingStatusCreate"));
+
+    options.AddPolicy("TrainingStatusView", policy =>
+        policy.RequireClaim("scope", "YouthConnect:TrainingStatusView"));
+
+    options.AddPolicy("TrainingStatusUpdate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:TrainingStatusUpdate"));
+
+    // Workshop
+
+    options.AddPolicy("WorkshopCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:WorkshopCreate"));
+
+    options.AddPolicy("WorkshopView", policy =>
+        policy.RequireClaim("scope", "YouthConnect:WorkshopView"));
+
+    options.AddPolicy("WorkshopUpdate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:WorkshopUpdate"));
+
+    // Workshop Attendance
+
+    options.AddPolicy("WorkshopAttendanceCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:WorkshopAttendanceCreate"));
+
+    options.AddPolicy("WorkshopAttendanceView", policy =>
+        policy.RequireClaim("scope", "YouthConnect:WorkshopAttendanceView"));
+
+    // Workshop Modes
+
+    options.AddPolicy("WorkshopModesCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:WorkshopModesCreate"));
+
+    options.AddPolicy("WorkshopModesView", policy =>
+        policy.RequireClaim("scope", "YouthConnect:WorkshopModesView"));
+
+    // Workshop Sessions
+
+    options.AddPolicy("WorkshopSessionsCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:WorkshopSessionsCreate"));
+
+    options.AddPolicy("WorkshopSessionsView", policy =>
+        policy.RequireClaim("scope", "YouthConnect:WorkshopSessionsView"));
+
+    options.AddPolicy("WorkshopSessionsUpdate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:WorkshopSessionsUpdate"));
+
+    // Workshop Status
+
+    options.AddPolicy("WorkshopStatusCreate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:WorkshopStatusCreate"));
+
+    options.AddPolicy("WorkshopStatusView", policy =>
+        policy.RequireClaim("scope", "YouthConnect:WorkshopStatusView"));
+
+    options.AddPolicy("WorkshopStatusUpdate", policy =>
+        policy.RequireClaim("scope", "YouthConnect:WorkshopStatusUpdate"));
+});
+
 // =======================
 // BUILD
 // =======================
 var app = builder.Build();
 
-// =======================
+// ======================================
 // EXÉCUTION DU SCRIPT SQL UNE SEULE FOIS
-// =======================
+// ======================================
 using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();

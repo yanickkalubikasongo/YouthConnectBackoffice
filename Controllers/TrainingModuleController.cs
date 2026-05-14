@@ -3,6 +3,7 @@ using EquityYouthApp.Models;
 using EquityYouthApp.DTOs;
 using EquityYouthApp.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 [ApiController]
 [Route("api/training-modules")]
@@ -18,6 +19,8 @@ public class TrainingModuleController : ControllerBase
     // ==============================
     // CREATE
     // ==============================
+
+    //[Authorize(Policy = "TrainingModuleCreate")]
     [HttpPost]
     public IActionResult Create([FromBody] TrainingModuleDto dto)
     {
@@ -76,6 +79,7 @@ public class TrainingModuleController : ControllerBase
     // ==============================
     // GET ALL
     // ==============================
+    //[Authorize(Policy = "TrainingModuleView")]
     [HttpGet]
     public IActionResult GetAll()
     {
@@ -111,6 +115,7 @@ public class TrainingModuleController : ControllerBase
     // ==============================
     // GET BY ID
     // ==============================
+    //[Authorize(Policy = "TrainingModuleView")]
     [HttpGet("{id}")]
     public IActionResult GetById(Guid id)
     {
@@ -157,6 +162,7 @@ public class TrainingModuleController : ControllerBase
     // ==============================
     // GET WITH ENTREPRENEURS
     // ==============================
+    //[Authorize(Policy = "TrainingModuleView")]
     [HttpGet("{id}/entrepreneurs")]
     public async Task<IActionResult> GetTrainingModuleWithEntrepreneurs(Guid id)
     {
@@ -230,6 +236,7 @@ public class TrainingModuleController : ControllerBase
     // PATCH STATUS
     // ==============================
     
+    //[Authorize(Policy = "TrainingModuleUpdate")]
     [HttpPatch("{id}")]
     public async Task<IActionResult> UpdateTrainingStatus(Guid id, [FromBody] UpdateTrainingDto dto)
     {

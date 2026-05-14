@@ -22,6 +22,29 @@ namespace EquityYouthApp.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("EquityYouthApp.Models.BlacklistedToken", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("ExpireAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsLogout")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Token")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("BlacklistedTokens");
+                });
+
             modelBuilder.Entity("EquityYouthApp.Models.BusinessSector", b =>
                 {
                     b.Property<Guid>("SectorId")
@@ -411,6 +434,9 @@ namespace EquityYouthApp.Migrations
                     b.Property<Guid>("ProvinceId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int?>("PsiId")
+                        .HasColumnType("int");
+
                     b.Property<Guid?>("SpouseId")
                         .HasColumnType("uniqueidentifier");
 
@@ -428,6 +454,8 @@ namespace EquityYouthApp.Migrations
                     b.HasIndex("NationalityId");
 
                     b.HasIndex("ProvinceId");
+
+                    b.HasIndex("PsiId");
 
                     b.HasIndex("SpouseId")
                         .IsUnique()
@@ -2112,6 +2140,106 @@ namespace EquityYouthApp.Migrations
                         });
                 });
 
+            modelBuilder.Entity("IpLoginAttempt", b =>
+                {
+                    b.Property<int>("IpLoginAttemptId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IpLoginAttemptId"));
+
+                    b.Property<DateTime>("AttemptAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("IpAddress")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("IpLoginAttemptId");
+
+                    b.ToTable("IpLoginAttempts");
+                });
+
+            modelBuilder.Entity("LoginHistory", b =>
+                {
+                    b.Property<int>("LoginHistoryId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("LoginHistoryId"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("IpAddress")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("LoginAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("PsiId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserAgent")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("LoginHistoryId");
+
+                    b.HasIndex("PsiId");
+
+                    b.ToTable("LoginHistories");
+                });
+
+            modelBuilder.Entity("Psi", b =>
+                {
+                    b.Property<int>("PsiId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PsiId"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("FailedLoginAttempts")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsPasswordActive")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LockoutEnd")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Password")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PasswordResetToken")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("PasswordResetTokenExpireAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("PsiName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("PsiId");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.ToTable("Psis");
+                });
+
             modelBuilder.Entity("EquityYouthApp.Models.City", b =>
                 {
                     b.HasOne("EquityYouthApp.Models.Province", "Province")
@@ -2201,6 +2329,10 @@ namespace EquityYouthApp.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Psi", "Psi")
+                        .WithMany("Entrepreneurs")
+                        .HasForeignKey("PsiId");
+
                     b.HasOne("EquityYouthApp.Models.Spouse", "Spouse")
                         .WithOne()
                         .HasForeignKey("EquityYouthApp.Models.Entrepreneur", "SpouseId");
@@ -2214,6 +2346,8 @@ namespace EquityYouthApp.Migrations
                     b.Navigation("Nationality");
 
                     b.Navigation("Province");
+
+                    b.Navigation("Psi");
 
                     b.Navigation("Spouse");
                 });
@@ -2440,6 +2574,17 @@ namespace EquityYouthApp.Migrations
                     b.Navigation("EntrepreneurWorkshopSession");
                 });
 
+            modelBuilder.Entity("LoginHistory", b =>
+                {
+                    b.HasOne("Psi", "Psi")
+                        .WithMany("LoginHistories")
+                        .HasForeignKey("PsiId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Psi");
+                });
+
             modelBuilder.Entity("EquityYouthApp.Models.BusinessSector", b =>
                 {
                     b.Navigation("Companies");
@@ -2572,6 +2717,13 @@ namespace EquityYouthApp.Migrations
             modelBuilder.Entity("EquityYouthApp.Models.WorkshopStatus", b =>
                 {
                     b.Navigation("Workshops");
+                });
+
+            modelBuilder.Entity("Psi", b =>
+                {
+                    b.Navigation("Entrepreneurs");
+
+                    b.Navigation("LoginHistories");
                 });
 #pragma warning restore 612, 618
         }

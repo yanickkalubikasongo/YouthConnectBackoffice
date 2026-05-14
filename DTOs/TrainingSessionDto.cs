@@ -23,6 +23,8 @@ namespace EquityYouthApp.DTOs
         public TimeSpan EndTime { get; set; }
 
         [MaxLength(150, ErrorMessage = "Location cannot exceed 150 characters.")]
+        [Sanitize]
+        [Display(Name = "Location")]
         public string? Location { get; set; }
 
         [Required(ErrorMessage = "Trainer is required.")]

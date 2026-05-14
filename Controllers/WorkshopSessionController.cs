@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using EquityYouthApp.Models;
 using EquityYouthApp.DTOs;
 using EquityYouthApp.Data;
+using Microsoft.AspNetCore.Authorization;
 
 [ApiController]
 [Route("api/workshop-sessions")]
@@ -15,6 +16,7 @@ public class WorkshopSessionsController : ControllerBase
         _context = context;
     }
 
+    //[Authorize(Policy = "WorkshopSessionsView")]
     [HttpGet]
     public async Task<ActionResult> GetAll()
     {
@@ -54,6 +56,7 @@ public class WorkshopSessionsController : ControllerBase
         return Ok(result);
     }
 
+    //[Authorize(Policy = "WorkshopSessionsView")]
     [HttpGet("{id}")]
     public async Task<ActionResult> GetById(Guid id)
     {
@@ -97,6 +100,7 @@ public class WorkshopSessionsController : ControllerBase
         return Ok(result);
     }
 
+    //[Authorize(Policy = "WorkshopSessionsCreate")]
     [HttpPost]
     public async Task<ActionResult<WorkshopSessionDto>> Create([FromBody] WorkshopSessionDto dto)
     {

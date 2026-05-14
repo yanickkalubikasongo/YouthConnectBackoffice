@@ -3,6 +3,7 @@ using EquityYouthApp.DTOs;
 using EquityYouthApp.Models;
 using EquityYouthApp.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 [ApiController]
 [Route("api/workshops")]
@@ -18,6 +19,7 @@ public class WorkshopController : ControllerBase
     // ===========================
     // CREATE
     // ===========================
+    //[Authorize(Policy = "WorkshopCreate")]
     [HttpPost]
     public IActionResult Create([FromBody] WorkshopFromDto dto)
     {
@@ -62,6 +64,7 @@ public class WorkshopController : ControllerBase
     // ===========================
     // GET ALL
     // ===========================
+    //[Authorize(Policy = "WorkshopView")]
     [HttpGet]
     public IActionResult GetAll()
     {
@@ -95,6 +98,7 @@ public class WorkshopController : ControllerBase
     // ===========================
     // GET BY ID
     // ===========================
+    //[Authorize(Policy = "WorkshopView")]
     [HttpGet("{id}")]
     public IActionResult GetById(Guid id)
     {
@@ -140,6 +144,7 @@ public class WorkshopController : ControllerBase
     // ===========================
     // GET WITH ENTREPRENEURS
     // ===========================
+    //[Authorize(Policy = "WorkshopView")]
     [HttpGet("{id}/entrepreneur")]
     public async Task<IActionResult> GetWorkshopWithEntrepreneurs(Guid id)
     {
@@ -198,6 +203,7 @@ public class WorkshopController : ControllerBase
     // UPDATE
     // ===========================
     
+    //[Authorize(Policy = "WorkshopUpdate")]
     [HttpPatch("{id}")]
     public async Task<IActionResult> UpdateWorkshopStatus(Guid id, [FromBody] UpdateWorkshop dto)
     {

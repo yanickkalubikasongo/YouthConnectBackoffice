@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using EquityYouthApp.DTOs;
 using EquityYouthApp.Models;
 using EquityYouthApp.Data;
+using Microsoft.AspNetCore.Authorization;
 
 [ApiController]
 [Route("api/marital-statuses")]
@@ -15,6 +16,7 @@ public class MaritalStatusController : ControllerBase
     }
 
     // POST : Ajouter un statut marital
+    //[Authorize(Policy = "MaritalStatusCreate")]
     [HttpPost]
     public IActionResult Register([FromBody] MaritalStatusFromDto dto)
     {
@@ -52,6 +54,7 @@ public class MaritalStatusController : ControllerBase
     }
 
     // GET : récupérer tous les statuts
+    //[Authorize(Policy = "MaritalStatusView")]
     [HttpGet]
     public IActionResult GetAll()
     {
@@ -68,6 +71,7 @@ public class MaritalStatusController : ControllerBase
     }
 
     // GET : récupérer un statut par ID
+    //[Authorize(Policy = "MaritalStatusView")]
     [HttpGet("{id}")]
     public IActionResult GetById(Guid id)
     {

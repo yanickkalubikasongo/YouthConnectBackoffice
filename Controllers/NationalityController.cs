@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using EquityYouthApp.DTOs;
 using EquityYouthApp.Models;
 using EquityYouthApp.Data;
+using Microsoft.AspNetCore.Authorization;
 
 [ApiController]
 [Route("api/nationalities")]
@@ -17,6 +18,7 @@ public class NationalityController : ControllerBase
     // ===========================
     // Ajouter une nationalité
     // ===========================
+    //[Authorize(Policy = "NationalityCreate")]
     [HttpPost]
     public IActionResult Create([FromBody] NationalityFromDto dto)
     {
@@ -54,6 +56,7 @@ public class NationalityController : ControllerBase
     // ===========================
     // Récupérer toutes les nationalités
     // ===========================
+    //[Authorize(Policy = "NationalityView")]
     [HttpGet]
     public IActionResult GetAll()
     {
@@ -69,9 +72,10 @@ public class NationalityController : ControllerBase
         return Ok(nationalities);
     }
 
-    // ===========================
+    // ================================
     // Récupérer une nationalité par ID
-    // ===========================
+    // ================================
+    //[Authorize(Policy = "NationalityView")]
     [HttpGet("{id}")]
     public IActionResult GetById(Guid id)
     {

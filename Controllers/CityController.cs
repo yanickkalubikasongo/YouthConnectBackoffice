@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using EquityYouthApp.DTOs;
 using EquityYouthApp.Models;
 using EquityYouthApp.Data;
+using Microsoft.AspNetCore.Authorization;
 
 [ApiController]
 [Route("api/cities")]
@@ -17,6 +18,7 @@ public class CityController : ControllerBase
     // ===========================
     // Ajouter une nouvelle ville
     // ===========================
+    //[Authorize(Policy = "CitiesCreate")]
     [HttpPost]
     public IActionResult Create([FromBody] CityFromDto dto)
     {
@@ -60,6 +62,7 @@ public class CityController : ControllerBase
     // ===========================
     // Récupérer toutes les villes
     // ===========================
+    //[Authorize(Policy = "CitiesView")]
     [HttpGet]
     public IActionResult GetAll()
     {
@@ -82,6 +85,7 @@ public class CityController : ControllerBase
     // ===========================
     // Récupérer une ville par ID
     // ===========================
+    //[Authorize(Policy = "CitiesView")]
     [HttpGet("{id}")]
     public IActionResult GetById(Guid id)
     {

@@ -3,20 +3,26 @@ using Microsoft.EntityFrameworkCore;
 using EquityYouthApp.Data;
 using EquityYouthApp.Models;
 using EquityYouthApp.Services;
+using Microsoft.AspNetCore.Authorization;
 
 [ApiController]
 [Route("api/entrepreneur-workshop-sessions")]
 public class EntrepreneurWorkshopSessionController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly EmailService _emailService;
+    private readonly NotificationService _notificationService;
+    private readonly IConfiguration _configuration;
 
-    public EntrepreneurWorkshopSessionController(AppDbContext context, EmailService emailService)
+
+    public EntrepreneurWorkshopSessionController(AppDbContext context, IConfiguration configuration, NotificationService notificationService)
     {
         _context = context;
-        _emailService = emailService;
+        _notificationService = notificationService;
+        _configuration = configuration;
     }
 
+    //[Authorize(Policy = "EntrepreneurWorkshopSessionCreate")]
+    
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] EntrepreneurWorkshopSessionDto dto)
     {
@@ -48,7 +54,6 @@ public class EntrepreneurWorkshopSessionController : ControllerBase
             // ==============================
             var existingEntrepreneurs = await _context.Entrepreneurs
                 .Where(e => entrepreneurIds.Contains(e.EntrepreneurId))
-                .Select(e => e.EntrepreneurId)
                 .ToListAsync();
 
             if (existingEntrepreneurs.Count != entrepreneurIds.Count)
@@ -74,9 +79,7 @@ public class EntrepreneurWorkshopSessionController : ControllerBase
                 .Distinct()
                 .ToListAsync();
 
-            var notApproved = entrepreneurIds
-                .Except(approvedEntrepreneurs)
-                .ToList();
+            var notApproved = entrepreneurIds.Except(approvedEntrepreneurs).ToList();
 
             if (notApproved.Any())
             {
@@ -91,12 +94,13 @@ public class EntrepreneurWorkshopSessionController : ControllerBase
             // ==============================
             // ✅ VALIDATION WORKSHOPS
             // ==============================
-            var existingWorkshops = await _context.WorkshopSessions
+            var workshopsWithModules = await _context.WorkshopSessions
                 .Where(w => workshopIds.Contains(w.WorkshopSessionId))
-                .Select(w => w.WorkshopSessionId)
+                .Include(w => w.Workshop) // ⚠️ Inclure la navigation
+                .OrderBy(w => w.SessionOrder)
                 .ToListAsync();
 
-            if (existingWorkshops.Count != workshopIds.Count)
+            if (workshopsWithModules.Count != workshopIds.Count)
             {
                 return NotFound(new
                 {
@@ -155,61 +159,45 @@ public class EntrepreneurWorkshopSessionController : ControllerBase
             }
 
             // ==============================
-            // 📩 EMAIL
+            // 📩 EMAIL NOTIFICATIONS
             // ==============================
-            var workshopCache = await _context.WorkshopSessions
-                .Where(w => workshopIds.Contains(w.WorkshopSessionId))
-                .OrderBy(w => w.SessionOrder)
-                .ToListAsync();
+            // Créer dictionnaire pour un accès rapide aux workshops et entrepreneurs
+            var workshopsDict = workshopsWithModules.ToDictionary(w => w.WorkshopSessionId);
+            var entrepreneursDict = existingEntrepreneurs.ToDictionary(e => e.EntrepreneurId);
 
-            var enriched = newRecords
-                .Join(_context.Entrepreneurs,
-                    r => r.EntrepreneurId,
-                    e => e.EntrepreneurId,
-                    (r, e) => new { r, e })
-                .Join(_context.WorkshopSessions,
-                    re => re.r.WorkshopSessionId,
-                    w => w.WorkshopSessionId,
-                    (re, w) => new { re, w })
-                .ToList();
-
-            foreach (var item in enriched)
+            foreach (var record in newRecords)
             {
-                var sessions = workshopCache
-                    .Where(x => x.WorkshopSessionId == item.w.WorkshopSessionId)
+                if (!workshopsDict.TryGetValue(record.WorkshopSessionId, out var workshopSession))
+                    continue;
+
+                if (!entrepreneursDict.TryGetValue(record.EntrepreneurId, out var entrepreneur))
+                    continue;
+
+                // Sécurité si le module est null
+                if (workshopSession.Workshop == null)
+                    continue;
+
+                // Déterminer le numéro du workshop dans le module
+                var moduleSessions = workshopsWithModules
+                    .Where(w => w.WorkshopId == workshopSession.WorkshopId)
+                    .OrderBy(w => w.SessionOrder)
                     .ToList();
 
-                var index = sessions.FindIndex(x => x.WorkshopSessionId == item.w.WorkshopSessionId);
+                var index = moduleSessions.FindIndex(w => w.WorkshopSessionId == workshopSession.WorkshopSessionId);
+                var sessionName = $"Workshop {index + 1}";
 
-                var workshopName = $"Workshop {index + 1}";
+                var workshopName = workshopSession.Workshop.WorkshopTitle;
+                var body = $"{workshopName} / {sessionName}";
 
-                if (!string.IsNullOrWhiteSpace(item.re.e.EmailEntrepreneur))
+                if (!string.IsNullOrWhiteSpace(entrepreneur.EmailEntrepreneur))
                 {
-                    try
-                    {
-                        var subject = "Inscription à un workshop";
-
-                        var body = $@"
-                            <p>Bonjour <b>{item.re.e.FirstName}</b>,</p>
-                            <p>Votre inscription à un workshop a été confirmée avec succès.</p>
-                            <p><b>Workshop :</b> {workshopName}</p>
-                            <br/>
-                            <p>Merci.</p>
-                        ";
-
-                        await _emailService.SendEmailAsync(
-                            item.re.e.EmailEntrepreneur,
-                            subject,
-                            body,
-                            true
-                        );
-                    }
-                    catch (Exception ex)
-                    {
-                        Serilog.Log.Logger
-                            .ForContext("notification", true)
-                            .Error(ex, "Workshop email failed for {Email}", item.re.e.EmailEntrepreneur);
-                    }
+                    await _notificationService.SendAsync(
+                        entrepreneur.EmailEntrepreneur,
+                        body,
+                        "fr",
+                        _configuration.GetSection("NotificationService:TemplateCodeWorkshop").Value!,
+                        "WORKSHOP"
+                    );
                 }
             }
 

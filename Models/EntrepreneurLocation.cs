@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json.Serialization;
 
 namespace EquityYouthApp.Models
 {
@@ -8,10 +9,8 @@ namespace EquityYouthApp.Models
         [Key]
         public Guid EntrepreneurLocationId { get; set; } = Guid.NewGuid();
 
-        [Required]
         public decimal EntrepreneurLocationLatitude { get; set; }
 
-        [Required]
         public decimal EntrepreneurLocationLongitude { get; set; }
 
         [MaxLength(250)]
@@ -22,6 +21,7 @@ namespace EquityYouthApp.Models
         public Guid EntrepreneurId { get; set; }
 
         [ForeignKey(nameof(EntrepreneurId))]
+        [JsonIgnore]
         public Entrepreneur Entrepreneur { get; set; } = null!;
 
         [Required]

@@ -10171,11 +10171,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/equitybank/Documents/Projet/New Project/YoungFormService/EquityYouthApp.csproj",
+      "projectUniqueName": "/Users/equitybank/Documents/Projet/Youth/YoungFormService/EquityYouthApp.csproj",
       "projectName": "EquityYouthApp",
-      "projectPath": "/Users/equitybank/Documents/Projet/New Project/YoungFormService/EquityYouthApp.csproj",
+      "projectPath": "/Users/equitybank/Documents/Projet/Youth/YoungFormService/EquityYouthApp.csproj",
       "packagesPath": "/Users/equitybank/.nuget/packages/",
-      "outputPath": "/Users/equitybank/Documents/Projet/New Project/YoungFormService/obj/",
+      "outputPath": "/Users/equitybank/Documents/Projet/Youth/YoungFormService/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/equitybank/.nuget/NuGet/NuGet.Config"

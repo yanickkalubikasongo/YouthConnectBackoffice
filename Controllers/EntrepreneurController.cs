@@ -4,217 +4,184 @@ using EquityYouthApp.Models;
 using EquityYouthApp.Data;
 using Microsoft.EntityFrameworkCore;
 using EquityYouthApp.Services;
+using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Authorization;
 
 [ApiController]
 [Route("api/entrepreneurs")]
 public class EntrepreneurController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly EmailService _notificationService;
+    private readonly NotificationService _notificationService;
+    private readonly IConfiguration _configuration;
 
-    public EntrepreneurController(AppDbContext context, EmailService notificationService)
+    public EntrepreneurController(AppDbContext context,IConfiguration configuration, NotificationService notificationService)
     {
         _context = context;
         _notificationService = notificationService;
+        _configuration = configuration;
     }
 
+    //[Authorize(Policy = "EntrepreneurCreate")]
     [HttpPost]
-    public async Task<IActionResult> Register([FromBody] RegistrationFormDto dto)
+    public async Task<IActionResult> RegisterMultiple([FromBody] MultiRegistrationFormDto dto)
     {
         var entrepreneurStatusId = Guid.Parse("2b3c4d5e-0007-4f5e-8b2c-777777777777");
+        var marriedStatusId = Guid.Parse("7f8f81d7-6530-48be-a6ab-6151d23f54e0"); // Marié
 
-        var errors = new Dictionary<string, string[]>();
+        var results = new List<object>();
+        var emailsToSend = new List<(string Email, string Name)>(); // Liste pour les emails après insertion
 
-        if (!ModelState.IsValid)
+        foreach (var item in dto.Entrepreneurs)
         {
-            var errors_ = ModelState
-                .Where(x => x.Value?.Errors.Count > 0)
-                .ToDictionary(
-                    kvp => kvp.Key,
-                    kvp => kvp.Value!.Errors.Select(e => e.ErrorMessage).ToArray()
-                );
+            var errors = new Dictionary<string, string[]>();
 
-            return BadRequest(new
+            // Validation du DTO
+            var context = new ValidationContext(item);
+            var validationResults = new List<ValidationResult>();
+            if (!Validator.TryValidateObject(item, context, validationResults, true))
             {
-                message = "Erreur de validation",
-                errors_
-            });
-        }
+                errors = validationResults
+                    .GroupBy(e => e.MemberNames.FirstOrDefault() ?? "")
+                    .ToDictionary(g => g.Key, g => g.Select(e => e.ErrorMessage!).ToArray());
 
-        if (await _context.Companies.AnyAsync(c => c.CompanyName == dto.companyName))
-        {
-            return Ok(new
+                results.Add(new { success = false, message = "Erreur de validation", errors });
+                continue;
+            }
+
+            // Vérification de l'existence de l'entreprise
+            if (await _context.Companies.AnyAsync(c => c.CompanyName == item.companyName))
             {
-                success = false,
-                message = "L'entreprise existe déjà."
-            });
-        }
+                results.Add(new { success = false, message = $"L'entreprise '{item.companyName}' existe déjà." });
+                continue;
+            }
 
-        var sectorExists = await _context.BusinessSectors
-            .AnyAsync(b => b.SectorId == dto.sector);
-
-        if (!sectorExists)
-        {
-            return Ok(new
+            // Vérification du secteur
+            if (!await _context.BusinessSectors.AnyAsync(b => b.SectorId == item.sector))
             {
-                success = false,
-                message = "Identifiant de secteur invalide. Le secteur n'existe pas dans la base de données."
-            });
-        }
+                results.Add(new { success = false, message = $"Secteur invalide pour l'entreprise '{item.companyName}'." });
+                continue;
+            }
 
-        var cityExists = await _context.Cities
-            .AnyAsync(c => c.CityId == dto.cityOfEstablishment);
-
-        if (!cityExists)
-        {
-            return Ok(new
+            // Vérification de la ville
+            if (!await _context.Cities.AnyAsync(c => c.CityId == item.cityOfEstablishment))
             {
-                success = false,
-                message = "La ville sélectionnée n'existe pas."
-            });
-        }
+                results.Add(new { success = false, message = $"Ville invalide pour l'entreprise '{item.companyName}'." });
+                continue;
+            }
 
-        var companyTypeExists = await _context.CompanyTypes
-            .AnyAsync(ct => ct.CompanyTypeId == dto.companyType);
-
-        if (!companyTypeExists)
-        {
-            return Ok(new
+            // Vérification du type d'entreprise
+            if (!await _context.CompanyTypes.AnyAsync(ct => ct.CompanyTypeId == item.companyType))
             {
-                success = false,
-                message = "Le type d'entreprise sélectionné n'existe pas."
-            });
-        }
+                results.Add(new { success = false, message = $"Type d'entreprise invalide pour '{item.companyName}'." });
+                continue;
+            }
 
-        // Vérification du nom du conjoint si l'état civil est 'marié'
-        Spouse? spouse = null;
-        var marriedStatusId = Guid.Parse("7f8f81d7-6530-48be-a6ab-6151d23f54e0"); // Identifiant du statut "Marié"
-
-        if (dto.maritalStatus == marriedStatusId)
-        {
-            if (string.IsNullOrWhiteSpace(dto.spouseFullName)) // Vérification si le nom du conjoint est renseigné
+            // Vérification du nom du conjoint
+            Spouse? spouse = null;
+            if (item.maritalStatus == marriedStatusId)
             {
-                return Ok(new
+                if (string.IsNullOrWhiteSpace(item.spouseFullName))
                 {
-                    success = false,
-                    message = "Le nom du conjoint est obligatoire lorsque l'état civil est 'Marié'."
-                });
+                    results.Add(new { success = false, message = $"Le nom du conjoint est obligatoire pour '{item.firstName} {item.lastName}'." });
+                    continue;
+                }
+
+                spouse = new Spouse { SpouseFullName = item.spouseFullName };
             }
 
-            spouse = new Spouse
+            var entrepreneur = new Entrepreneur
             {
-                SpouseFullName = dto.spouseFullName
+                PsiId = item.responsible,
+                FirstName = item.firstName,
+                LastName = item.lastName,
+                GenderEntrepreneur = item.gender,
+                EducationId = item.education,
+                Spouse = spouse,
+                MaritalStatusId = item.maritalStatus,
+                ProvinceId = item.provinceId,
+                NationalityId = item.nationality,
+                AddressEntrepreneur = item.addressEntrepreneur,
+                PhoneNumber = item.phoneNumber,
+                EmploymentStatusId = item.employmentStatus,
+                EmailEntrepreneur = item.emailEntrepreneur,
+                EntrepreneurLocation = new EntrepreneurLocation
+                {
+                    EntrepreneurLocationLatitude = item.entrepreneurLocationLatitude,
+                    EntrepreneurLocationLongitude = item.entrepreneurLocationLongitude,
+                    EntrepreneurLocationAddress = item.addressEntrepreneur
+                }
             };
+
+            var company = new Company
+            {
+                CompanyName = item.companyName,
+                BusinessActivity = item.businessActivity,
+                SectorId = item.sector,
+                AddressReference = item.addressReference,
+                YearOfCreation = item.yearOfCreation,
+                CompanyTypeId = item.companyType,
+                CityOfEstablishmentId = item.cityOfEstablishment,
+                EmployeeCount = item.employeeCount,
+                Entrepreneur = entrepreneur,
+                CompanyLocation = new CompanyLocation
+                {
+                    CompanyLocationLatitude = item.companyLocationLatitude,
+                    CompanyLocationLongitude = item.companyLocationLongitude,
+                    CompanyLocationAddress = item.companyAddress
+                }
+            };
+
+            var entrepreneurStatus = new EntrepreneurEntrepreneurStatus
+            {
+                EntrepreneurId = entrepreneur.EntrepreneurId,
+                EntrepreneurStatusId = entrepreneurStatusId,
+                IsActive = true,
+                AssignedAt = DateTime.UtcNow
+            };
+
+            _context.EntrepreneurEntrepreneurStatuses.Add(entrepreneurStatus);
+            _context.Entrepreneurs.Add(entrepreneur);
+            _context.Companies.Add(company);
+            if (spouse != null) _context.Spouses.Add(spouse);
+
+            results.Add(new
+            {
+                success = true,
+                message = $"Enregistrement réussi pour '{entrepreneur.FirstName} {entrepreneur.LastName}'",
+                data = new { entrepreneurId = entrepreneur.EntrepreneurId, companyId = company.CompanyId }
+            });
+
+            // On stocke les emails à envoyer après la boucle
+            if (!string.IsNullOrWhiteSpace(entrepreneur.EmailEntrepreneur))
+            {
+                emailsToSend.Add((entrepreneur.EmailEntrepreneur, $"{entrepreneur.FirstName} {entrepreneur.LastName}"));
+            }
         }
 
-        var entrepreneur = new Entrepreneur
-        {
-            FirstName = dto.firstName,
-            LastName = dto.lastName,
-            GenderEntrepreneur = dto.gender,
-            EducationId = dto.education,
-            Spouse = spouse,
-            MaritalStatusId = dto.maritalStatus,
-            ProvinceId = dto.provinceId,
-            NationalityId = dto.nationality,
-            AddressEntrepreneur = dto.addressEntrepreneur,
-            PhoneNumber = dto.phoneNumber,
-            EmploymentStatusId = dto.employmentStatus,
-            EmailEntrepreneur = dto.emailEntrepreneur,
-            EntrepreneurLocation = new EntrepreneurLocation
-            {
-                EntrepreneurLocationLatitude = dto.entrepreneurLocationLatitude,
-                EntrepreneurLocationLongitude = dto.entrepreneurLocationLongitude,
-                EntrepreneurLocationAddress = dto.addressEntrepreneur
-            }
-        };
-
-        var company = new Company
-        {
-            CompanyName = dto.companyName,
-            BusinessActivity = dto.businessActivity,
-            SectorId = dto.sector,
-            AddressReference = dto.addressReference,
-            YearOfCreation = dto.yearOfCreation,
-            CompanyTypeId = dto.companyType,
-            CityOfEstablishmentId = dto.cityOfEstablishment,
-            EmployeeCount = dto.employeeCount,
-            Entrepreneur = entrepreneur,
-            CompanyLocation = new CompanyLocation
-            {
-                CompanyLocationLatitude = dto.entrepreneurLocationLatitude,
-                CompanyLocationLongitude = dto.entrepreneurLocationLongitude,
-                CompanyLocationAddress = dto.addressEntrepreneur
-            }
-        };
-
-         var entrepreneurStatus = new EntrepreneurEntrepreneurStatus
-        {
-            EntrepreneurId = entrepreneur.EntrepreneurId,
-            EntrepreneurStatusId = entrepreneurStatusId,
-            IsActive = true,
-            AssignedAt = DateTime.UtcNow
-        };
-
-        // Ajouter le statut de l'entrepreneur
-        _context.EntrepreneurEntrepreneurStatuses.Add(entrepreneurStatus);
-
-        _context.Entrepreneurs.Add(entrepreneur);
-        _context.Companies.Add(company);
-
-        // Ajouter le conjoint à la base de données uniquement si l'entrepreneur est marié
-        if (spouse != null)
-        {
-            _context.Spouses.Add(spouse);
-        }
-
+        // On sauvegarde toutes les entités d'un coup
         await _context.SaveChangesAsync();
 
-        // ==================================
-        // Envoi de l'email de confirmation
-        // ==================================
-        if (!string.IsNullOrWhiteSpace(entrepreneur.EmailEntrepreneur))
+        // Envoi des emails après la sauvegarde
+        foreach (var (email, name) in emailsToSend)
         {
             try
             {
-                var subject = "Confirmation d'enregistrement";
-                var body = $@"
-                    <p>Bonjour <b>{entrepreneur.FirstName}</b>,</p>
-                    <p>Votre inscription a été effectuée avec succès.</p>
-                    <p><b>Nom de l'entreprise :</b> {company.CompanyName}</p>
-                    <p><b>Adresse :</b> {company.AddressReference}</p>
-                    <p>Merci de faire partie de notre programme.</p>
-                    <br/>
-                    <p>Nous vous souhaitons bonne chance dans votre aventure entrepreneuriale !</p>
-                ";
-
-                await _notificationService.SendEmailAsync(
-                    entrepreneur.EmailEntrepreneur,
-                    subject,
-                    body,
-                    true
-                );
+                var body = $@" {name} ";
+                await _notificationService.SendAsync(email, body, "fr", _configuration["NotificationService:OtpTemplateCode"]!, "OTP");
             }
             catch (Exception ex)
             {
                 Serilog.Log.Logger
                     .ForContext("notification", true)
-                    .Error(ex, "L'email d'enregistrement a échoué pour {Email}", entrepreneur.EmailEntrepreneur);
+                    .Error(ex, "L'email d'enregistrement a échoué pour {Email}", email);
             }
         }
 
-        return Ok(new
-        {
-            success = true,
-            message = "Enregistrement réussi.",
-            data = new
-            {
-                entrepreneurId = entrepreneur.EntrepreneurId,
-                companyId = company.CompanyId
-            }
-        });
+        return Ok(results);
     }
 
+    //[Authorize(Policy = "EntrepreneurView")]
     [HttpGet("{id}")]
     public IActionResult GetById(Guid id)
     {
@@ -384,6 +351,7 @@ public class EntrepreneurController : ControllerBase
         return Ok(entrepreneur);
     }
 
+    //[Authorize(Policy = "EntrepreneurView")]
     [HttpGet]
     public IActionResult GetAll(int page = 1, int pageSize = 10)
     {

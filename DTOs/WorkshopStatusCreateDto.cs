@@ -5,12 +5,16 @@ namespace EquityYouthApp.DTOs
     public class WorkshopStatusCreateDto
     {
         [Required, MaxLength(30)]
+        [Sanitize]
+        [Display(Name = "Workshop Status Name")]
         public string WorkshopStatusName { get; set; } = null!;
     }
 
     public class WorkshopStatusUpdateDto
     {
-        [Required, MaxLength(30)]
+        [Required(ErrorMessage = "The Workshop Status Name is required"), MaxLength(30)]
+        [Sanitize]
+        [Display(Name = "Workshop Status Name")]
         public string WorkshopStatusName { get; set; } = null!;
     }
 

@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using EquityYouthApp.Data;
 using EquityYouthApp.Models;
 using EquityYouthApp.DTOs;
+using EquityYouthApp.Services;
+using Microsoft.AspNetCore.Authorization;
 
 namespace EquityYouthApp.Controllers
 {
@@ -11,10 +13,14 @@ namespace EquityYouthApp.Controllers
     public class TrainingSessionAttendanceController : ControllerBase
     {
         private readonly AppDbContext _context;
+        private readonly NotificationService _notificationService;
+        private readonly IConfiguration _configuration;
 
-        public TrainingSessionAttendanceController(AppDbContext context)
+        public TrainingSessionAttendanceController(AppDbContext context, IConfiguration configuration, NotificationService notificationService)
         {
             _context = context;
+            _notificationService = notificationService;
+            _configuration = configuration;
         }
 
         // =========================
@@ -62,7 +68,7 @@ namespace EquityYouthApp.Controllers
         // =========================
         // CREATE / UPDATE MULTIPLE
         // =========================
-        [HttpPost("record-or-update-multiple")]
+        [HttpPost]
         public async Task<IActionResult> CreateOrUpdateMultiple([FromBody] TrainingSessionAttendanceBatchDto dto)
         {
             if (!ModelState.IsValid)
@@ -102,6 +108,7 @@ namespace EquityYouthApp.Controllers
 
             var session = await _context.TrainingSessions
                 .Include(s => s.EntrepreneurTrainingSessions)
+                .Include(s => s.TrainingModule) // <-- ajout pour éviter NullReferenceException
                 .FirstOrDefaultAsync(s => s.TrainingSessionId == dto.TrainingSessionId);
 
             if (session == null)
@@ -194,6 +201,30 @@ namespace EquityYouthApp.Controllers
             try
             {
                 await _context.SaveChangesAsync();
+
+                // --- Envoi des emails après la sauvegarde ---
+                foreach (var item in dto.Attendances)
+                {
+                    if (item.EntrepreneurId != Guid.Empty)
+                    {
+                        var entrepreneur = await _context.Entrepreneurs
+                            .FirstOrDefaultAsync(e => e.EntrepreneurId == item.EntrepreneurId);
+
+                        // Vérification du module pour éviter NullReferenceException
+                        if (entrepreneur != null && session.TrainingModule != null)
+                        {
+                            var body = $@" {session.TrainingModule.TrainingTitle} du {dto.Date:yyyy-MM-dd}";
+
+                            await _notificationService.SendAsync(
+                                entrepreneur.EmailEntrepreneur,
+                                body,
+                                "fr",
+                                _configuration.GetSection("NotificationService:TemplateCodePresenceTraining").Value!,
+                                "PRESENCE_TRAINING"
+                            );
+                        }
+                    }
+                }
             }
             catch (DbUpdateException ex)
             {

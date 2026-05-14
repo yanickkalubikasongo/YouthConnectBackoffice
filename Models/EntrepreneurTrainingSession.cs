@@ -19,6 +19,7 @@ namespace EquityYouthApp.Models
         
         public Guid TrainingModeId { get; set; }
         [ForeignKey(nameof(TrainingModeId))]
+        [JsonIgnore]
         public TrainingMode TrainingMode { get; set; } = null!;
         public DateTime ? CreatedAt { get; set; } = null;
         public DateTime ? UpdatedAt { get; set; } = null;

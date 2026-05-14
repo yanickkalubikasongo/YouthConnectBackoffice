@@ -4,8 +4,10 @@ namespace EquityYouthApp.Models
 {
     public class TrainerDto
     {   
-        [Required]
+        [Required(ErrorMessage = "Full name is required")]
+        [Sanitize]
         [MaxLength(100)]
+        [Display(Name = "Full name")]
         public string FullName { get; set; } = null!; // Nom complet de l'entraîneur
     }
 
@@ -13,6 +15,7 @@ namespace EquityYouthApp.Models
     public class TrainerTrainingSessionDto
     {
         public Guid TrainerTrainingSessionId { get; set; }
+
         public string SessionName { get; set; } = null!;
     }
 

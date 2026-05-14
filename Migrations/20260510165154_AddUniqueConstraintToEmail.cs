@@ -8,11 +8,26 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace EquityYouthApp.Migrations
 {
     /// <inheritdoc />
-    public partial class Add : Migration
+    public partial class AddUniqueConstraintToEmail : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.CreateTable(
+                name: "BlacklistedTokens",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Token = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    IsLogout = table.Column<bool>(type: "bit", nullable: false),
+                    ExpireAt = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_BlacklistedTokens", x => x.Id);
+                });
+
             migrationBuilder.CreateTable(
                 name: "BusinessSectors",
                 columns: table => new
@@ -84,6 +99,20 @@ namespace EquityYouthApp.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "IpLoginAttempts",
+                columns: table => new
+                {
+                    IpLoginAttemptId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    IpAddress = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    AttemptAt = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_IpLoginAttempts", x => x.IpLoginAttemptId);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "MaritalStatuses",
                 columns: table => new
                 {
@@ -137,6 +166,28 @@ namespace EquityYouthApp.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Provinces", x => x.ProvinceId);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Psis",
+                columns: table => new
+                {
+                    PsiId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    PsiName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Email = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    Password = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    IsPasswordActive = table.Column<bool>(type: "bit", nullable: false),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    FailedLoginAttempts = table.Column<int>(type: "int", nullable: false),
+                    LockoutEnd = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    PasswordResetToken = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    PasswordResetTokenExpireAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Psis", x => x.PsiId);
                 });
 
             migrationBuilder.CreateTable(
@@ -245,6 +296,29 @@ namespace EquityYouthApp.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "LoginHistories",
+                columns: table => new
+                {
+                    LoginHistoryId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    PsiId = table.Column<int>(type: "int", nullable: false),
+                    LoginAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    IpAddress = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    UserAgent = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_LoginHistories", x => x.LoginHistoryId);
+                    table.ForeignKey(
+                        name: "FK_LoginHistories_Psis_PsiId",
+                        column: x => x.PsiId,
+                        principalTable: "Psis",
+                        principalColumn: "PsiId",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Entrepreneurs",
                 columns: table => new
                 {
@@ -259,6 +333,7 @@ namespace EquityYouthApp.Migrations
                     NationalityId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     EducationId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     MaritalStatusId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    PsiId = table.Column<int>(type: "int", nullable: false),
                     EmploymentStatusId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     SpouseId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -297,6 +372,12 @@ namespace EquityYouthApp.Migrations
                         principalTable: "Provinces",
                         principalColumn: "ProvinceId",
                         onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_Entrepreneurs_Psis_PsiId",
+                        column: x => x.PsiId,
+                        principalTable: "Psis",
+                        principalColumn: "PsiId",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Entrepreneurs_Spouses_SpouseId",
                         column: x => x.SpouseId,
@@ -1104,6 +1185,11 @@ namespace EquityYouthApp.Migrations
                 column: "ProvinceId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Entrepreneurs_PsiId",
+                table: "Entrepreneurs",
+                column: "PsiId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Entrepreneurs_SpouseId",
                 table: "Entrepreneurs",
                 column: "SpouseId",
@@ -1166,6 +1252,11 @@ namespace EquityYouthApp.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
+                name: "IX_LoginHistories_PsiId",
+                table: "LoginHistories",
+                column: "PsiId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_MaritalStatuses_MaritalStatusName",
                 table: "MaritalStatuses",
                 column: "MaritalStatusName",
@@ -1187,6 +1278,12 @@ namespace EquityYouthApp.Migrations
                 name: "IX_Provinces_ProvinceName",
                 table: "Provinces",
                 column: "ProvinceName",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Psis_Email",
+                table: "Psis",
+                column: "Email",
                 unique: true);
 
             migrationBuilder.CreateIndex(
@@ -1282,6 +1379,9 @@ namespace EquityYouthApp.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
+                name: "BlacklistedTokens");
+
+            migrationBuilder.DropTable(
                 name: "CompanyLocation");
 
             migrationBuilder.DropTable(
@@ -1292,6 +1392,12 @@ namespace EquityYouthApp.Migrations
 
             migrationBuilder.DropTable(
                 name: "FundingProposalProjectStatuses");
+
+            migrationBuilder.DropTable(
+                name: "IpLoginAttempts");
+
+            migrationBuilder.DropTable(
+                name: "LoginHistories");
 
             migrationBuilder.DropTable(
                 name: "TrainerTrainingSessions");
@@ -1367,6 +1473,9 @@ namespace EquityYouthApp.Migrations
 
             migrationBuilder.DropTable(
                 name: "Provinces");
+
+            migrationBuilder.DropTable(
+                name: "Psis");
 
             migrationBuilder.DropTable(
                 name: "Spouses");

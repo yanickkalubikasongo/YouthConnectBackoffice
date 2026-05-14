@@ -1,0 +1,1711 @@
+2026-05-10 17:46:47.793 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLatitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:46:47.809 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLongitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:46:47.809 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLatitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:46:47.809 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLongitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:46:50.593 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLatitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:46:50.609 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLongitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:46:50.609 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLatitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:46:50.609 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLongitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:46:50.859 +01:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-10 17:46:50.863 +01:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-10 17:46:50.885 +01:00 [INF] Executed DbCommand (21ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2026-05-10 17:46:50.905 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2026-05-10 17:46:50.910 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-10 17:46:50.911 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-10 17:46:50.917 +01:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-05-10 17:46:50.923 +01:00 [INF] Applying migration '20260510164648_AddUniqueConstraintToEmail'.
+2026-05-10 17:46:50.956 +01:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+ALTER TABLE [LoginHistories] DROP CONSTRAINT [FK_LoginHistories_UserAccounts_UserAccountId];
+2026-05-10 17:46:50.966 +01:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DROP TABLE [UserAccounts];
+2026-05-10 17:46:51.149 +01:00 [INF] Executed DbCommand (184ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+EXEC sp_rename N'[LoginHistories].[UserAccountId]', N'PsiId', 'COLUMN';
+2026-05-10 17:46:51.151 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+EXEC sp_rename N'[LoginHistories].[IX_LoginHistories_UserAccountId]', N'IX_LoginHistories_PsiId', 'INDEX';
+2026-05-10 17:46:51.154 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+ALTER TABLE [Entrepreneurs] ADD [PsiId] int NOT NULL DEFAULT 0;
+2026-05-10 17:46:51.156 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Psis] (
+    [PsiId] int NOT NULL IDENTITY,
+    [PsiName] nvarchar(max) NOT NULL,
+    [Email] nvarchar(450) NOT NULL,
+    [Password] nvarchar(max) NOT NULL,
+    [IsPasswordActive] bit NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    [FailedLoginAttempts] int NOT NULL,
+    [LockoutEnd] datetime2 NULL,
+    [PasswordResetToken] nvarchar(max) NOT NULL,
+    [PasswordResetTokenExpireAt] datetime2 NULL,
+    CONSTRAINT [PK_Psis] PRIMARY KEY ([PsiId])
+);
+2026-05-10 17:46:51.176 +01:00 [INF] Executed DbCommand (20ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Entrepreneurs_PsiId] ON [Entrepreneurs] ([PsiId]);
+2026-05-10 17:46:51.178 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_Psis_Email] ON [Psis] ([Email]);
+2026-05-10 17:46:51.194 +01:00 [ERR] Failed executing DbCommand (16ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+ALTER TABLE [Entrepreneurs] ADD CONSTRAINT [FK_Entrepreneurs_Psis_PsiId] FOREIGN KEY ([PsiId]) REFERENCES [Psis] ([PsiId]) ON DELETE CASCADE;
+2026-05-10 17:51:54.072 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLatitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:51:54.088 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLongitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:51:54.088 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLatitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:51:54.088 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLongitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:51:56.617 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLatitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:51:56.633 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLongitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:51:56.633 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLatitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:51:56.633 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLongitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:51:57.039 +01:00 [INF] Executed DbCommand (133ms) [Parameters=[], CommandType='"Text"', CommandTimeout='60']
+CREATE DATABASE [EquityYouthAppDb];
+2026-05-10 17:51:57.094 +01:00 [INF] Executed DbCommand (53ms) [Parameters=[], CommandType='"Text"', CommandTimeout='60']
+IF SERVERPROPERTY('EngineEdition') <> 5
+BEGIN
+    ALTER DATABASE [EquityYouthAppDb] SET READ_COMMITTED_SNAPSHOT ON;
+END;
+2026-05-10 17:51:57.110 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-10 17:51:57.113 +01:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-10 17:51:57.122 +01:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2026-05-10 17:51:57.144 +01:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2026-05-10 17:51:57.148 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-10 17:51:57.149 +01:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-10 17:51:57.155 +01:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-05-10 17:51:57.159 +01:00 [INF] Applying migration '20260510165154_AddUniqueConstraintToEmail'.
+2026-05-10 17:51:57.216 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [BlacklistedTokens] (
+    [Id] int NOT NULL IDENTITY,
+    [Token] nvarchar(max) NOT NULL,
+    [IsLogout] bit NOT NULL,
+    [ExpireAt] datetime2 NOT NULL,
+    CONSTRAINT [PK_BlacklistedTokens] PRIMARY KEY ([Id])
+);
+2026-05-10 17:51:57.217 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [BusinessSectors] (
+    [SectorId] uniqueidentifier NOT NULL,
+    [SectorName] nvarchar(max) NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_BusinessSectors] PRIMARY KEY ([SectorId])
+);
+2026-05-10 17:51:57.218 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [CompanyTypes] (
+    [CompanyTypeId] uniqueidentifier NOT NULL,
+    [CompanyTypeName] nvarchar(25) NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_CompanyTypes] PRIMARY KEY ([CompanyTypeId])
+);
+2026-05-10 17:51:57.219 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Educations] (
+    [EducationId] uniqueidentifier NOT NULL,
+    [EducationName] nvarchar(45) NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_Educations] PRIMARY KEY ([EducationId])
+);
+2026-05-10 17:51:57.220 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [EmploymentStatuses] (
+    [EmploymentStatusId] uniqueidentifier NOT NULL,
+    [EmploymentStatusName] nvarchar(18) NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_EmploymentStatuses] PRIMARY KEY ([EmploymentStatusId])
+);
+2026-05-10 17:51:57.221 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [EntrepreneurStatuses] (
+    [EntrepreneurStatusId] uniqueidentifier NOT NULL,
+    [EntrepreneurStatusName] nvarchar(100) NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_EntrepreneurStatuses] PRIMARY KEY ([EntrepreneurStatusId])
+);
+2026-05-10 17:51:57.223 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [IpLoginAttempts] (
+    [IpLoginAttemptId] int NOT NULL IDENTITY,
+    [IpAddress] nvarchar(max) NOT NULL,
+    [AttemptAt] datetime2 NOT NULL,
+    CONSTRAINT [PK_IpLoginAttempts] PRIMARY KEY ([IpLoginAttemptId])
+);
+2026-05-10 17:51:57.223 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [MaritalStatuses] (
+    [MaritalStatusId] uniqueidentifier NOT NULL,
+    [MaritalStatusName] nvarchar(15) NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_MaritalStatuses] PRIMARY KEY ([MaritalStatusId])
+);
+2026-05-10 17:51:57.224 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Nationalities] (
+    [NationalityId] uniqueidentifier NOT NULL,
+    [NationalityName] nvarchar(60) NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_Nationalities] PRIMARY KEY ([NationalityId])
+);
+2026-05-10 17:51:57.226 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [ProjectStatuses] (
+    [ProjectStatusId] uniqueidentifier NOT NULL,
+    [ProjectStatusName] nvarchar(30) NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_ProjectStatuses] PRIMARY KEY ([ProjectStatusId])
+);
+2026-05-10 17:51:57.227 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Provinces] (
+    [ProvinceId] uniqueidentifier NOT NULL,
+    [ProvinceName] nvarchar(30) NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_Provinces] PRIMARY KEY ([ProvinceId])
+);
+2026-05-10 17:51:57.228 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Psis] (
+    [PsiId] int NOT NULL IDENTITY,
+    [PsiName] nvarchar(max) NOT NULL,
+    [Email] nvarchar(450) NOT NULL,
+    [Password] nvarchar(max) NOT NULL,
+    [IsPasswordActive] bit NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    [FailedLoginAttempts] int NOT NULL,
+    [LockoutEnd] datetime2 NULL,
+    [PasswordResetToken] nvarchar(max) NOT NULL,
+    [PasswordResetTokenExpireAt] datetime2 NULL,
+    CONSTRAINT [PK_Psis] PRIMARY KEY ([PsiId])
+);
+2026-05-10 17:51:57.228 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Spouses] (
+    [SpouseId] uniqueidentifier NOT NULL,
+    [SpouseFullName] nvarchar(30) NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_Spouses] PRIMARY KEY ([SpouseId])
+);
+2026-05-10 17:51:57.230 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Trainers] (
+    [TrainerId] uniqueidentifier NOT NULL,
+    [FullName] nvarchar(100) NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_Trainers] PRIMARY KEY ([TrainerId])
+);
+2026-05-10 17:51:57.231 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [TrainingModes] (
+    [TrainingModeId] uniqueidentifier NOT NULL,
+    [TrainingModeName] nvarchar(10) NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_TrainingModes] PRIMARY KEY ([TrainingModeId])
+);
+2026-05-10 17:51:57.232 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [TrainingStatuses] (
+    [TrainingStatusId] uniqueidentifier NOT NULL,
+    [TrainingStatusName] nvarchar(30) NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_TrainingStatuses] PRIMARY KEY ([TrainingStatusId])
+);
+2026-05-10 17:51:57.232 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [WorkshopModes] (
+    [WorkshopModeId] uniqueidentifier NOT NULL,
+    [WorkshopModeName] nvarchar(10) NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_WorkshopModes] PRIMARY KEY ([WorkshopModeId])
+);
+2026-05-10 17:51:57.233 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [WorkshopStatuses] (
+    [WorkshopStatusId] uniqueidentifier NOT NULL,
+    [WorkshopStatusName] nvarchar(30) NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_WorkshopStatuses] PRIMARY KEY ([WorkshopStatusId])
+);
+2026-05-10 17:51:57.234 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Cities] (
+    [CityId] uniqueidentifier NOT NULL,
+    [CityName] nvarchar(50) NOT NULL,
+    [ProvinceId] uniqueidentifier NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_Cities] PRIMARY KEY ([CityId]),
+    CONSTRAINT [FK_Cities_Provinces_ProvinceId] FOREIGN KEY ([ProvinceId]) REFERENCES [Provinces] ([ProvinceId]) ON DELETE CASCADE
+);
+2026-05-10 17:51:57.236 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [LoginHistories] (
+    [LoginHistoryId] int NOT NULL IDENTITY,
+    [PsiId] int NOT NULL,
+    [LoginAt] datetime2 NOT NULL,
+    [IpAddress] nvarchar(max) NULL,
+    [UserAgent] nvarchar(max) NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    CONSTRAINT [PK_LoginHistories] PRIMARY KEY ([LoginHistoryId]),
+    CONSTRAINT [FK_LoginHistories_Psis_PsiId] FOREIGN KEY ([PsiId]) REFERENCES [Psis] ([PsiId]) ON DELETE CASCADE
+);
+2026-05-10 17:51:57.238 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Entrepreneurs] (
+    [EntrepreneurId] uniqueidentifier NOT NULL,
+    [FirstName] nvarchar(15) NOT NULL,
+    [LastName] nvarchar(15) NOT NULL,
+    [PhoneNumber] nvarchar(max) NOT NULL,
+    [EmailEntrepreneur] nvarchar(250) NOT NULL,
+    [AddressEntrepreneur] nvarchar(100) NOT NULL,
+    [GenderEntrepreneur] nvarchar(1) NOT NULL,
+    [ProvinceId] uniqueidentifier NOT NULL,
+    [NationalityId] uniqueidentifier NOT NULL,
+    [EducationId] uniqueidentifier NOT NULL,
+    [MaritalStatusId] uniqueidentifier NOT NULL,
+    [PsiId] int NOT NULL,
+    [EmploymentStatusId] uniqueidentifier NOT NULL,
+    [SpouseId] uniqueidentifier NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_Entrepreneurs] PRIMARY KEY ([EntrepreneurId]),
+    CONSTRAINT [FK_Entrepreneurs_Educations_EducationId] FOREIGN KEY ([EducationId]) REFERENCES [Educations] ([EducationId]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_Entrepreneurs_EmploymentStatuses_EmploymentStatusId] FOREIGN KEY ([EmploymentStatusId]) REFERENCES [EmploymentStatuses] ([EmploymentStatusId]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_Entrepreneurs_MaritalStatuses_MaritalStatusId] FOREIGN KEY ([MaritalStatusId]) REFERENCES [MaritalStatuses] ([MaritalStatusId]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_Entrepreneurs_Nationalities_NationalityId] FOREIGN KEY ([NationalityId]) REFERENCES [Nationalities] ([NationalityId]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_Entrepreneurs_Provinces_ProvinceId] FOREIGN KEY ([ProvinceId]) REFERENCES [Provinces] ([ProvinceId]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_Entrepreneurs_Psis_PsiId] FOREIGN KEY ([PsiId]) REFERENCES [Psis] ([PsiId]) ON DELETE CASCADE,
+    CONSTRAINT [FK_Entrepreneurs_Spouses_SpouseId] FOREIGN KEY ([SpouseId]) REFERENCES [Spouses] ([SpouseId])
+);
+2026-05-10 17:51:57.240 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [TrainingModules] (
+    [TrainingModuleId] uniqueidentifier NOT NULL,
+    [TrainingTitle] nvarchar(100) NOT NULL,
+    [Description] nvarchar(250) NOT NULL,
+    [UnitOfTime] nvarchar(15) NOT NULL,
+    [MaximumParticipantTrainingModule] int NOT NULL,
+    [TrainingStatusId] uniqueidentifier NOT NULL,
+    [Duration] int NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_TrainingModules] PRIMARY KEY ([TrainingModuleId]),
+    CONSTRAINT [FK_TrainingModules_TrainingStatuses_TrainingStatusId] FOREIGN KEY ([TrainingStatusId]) REFERENCES [TrainingStatuses] ([TrainingStatusId]) ON DELETE CASCADE
+);
+2026-05-10 17:51:57.241 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Workshops] (
+    [WorkshopId] uniqueidentifier NOT NULL,
+    [WorkshopTitle] nvarchar(100) NOT NULL,
+    [Description] nvarchar(500) NOT NULL,
+    [UnitOfTime] nvarchar(15) NOT NULL,
+    [WorkshopStatusId] uniqueidentifier NOT NULL,
+    [Duration] int NOT NULL,
+    [MaximumParticipantWorkshop] tinyint NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_Workshops] PRIMARY KEY ([WorkshopId]),
+    CONSTRAINT [FK_Workshops_WorkshopStatuses_WorkshopStatusId] FOREIGN KEY ([WorkshopStatusId]) REFERENCES [WorkshopStatuses] ([WorkshopStatusId]) ON DELETE CASCADE
+);
+2026-05-10 17:51:57.243 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Companies] (
+    [CompanyId] uniqueidentifier NOT NULL,
+    [CompanyName] nvarchar(100) NOT NULL,
+    [AddressReference] nvarchar(50) NOT NULL,
+    [AddressUpdatedAt] date NOT NULL,
+    [EmployeeCount] smallint NOT NULL,
+    [CityOfEstablishmentId] uniqueidentifier NOT NULL,
+    [YearOfCreation] smallint NOT NULL,
+    [BusinessActivity] nvarchar(100) NOT NULL,
+    [CompanyTypeId] uniqueidentifier NOT NULL,
+    [SectorId] uniqueidentifier NOT NULL,
+    [EntrepreneurId] uniqueidentifier NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_Companies] PRIMARY KEY ([CompanyId]),
+    CONSTRAINT [FK_Companies_BusinessSectors_SectorId] FOREIGN KEY ([SectorId]) REFERENCES [BusinessSectors] ([SectorId]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_Companies_Cities_CityOfEstablishmentId] FOREIGN KEY ([CityOfEstablishmentId]) REFERENCES [Cities] ([CityId]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_Companies_CompanyTypes_CompanyTypeId] FOREIGN KEY ([CompanyTypeId]) REFERENCES [CompanyTypes] ([CompanyTypeId]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_Companies_Entrepreneurs_EntrepreneurId] FOREIGN KEY ([EntrepreneurId]) REFERENCES [Entrepreneurs] ([EntrepreneurId]) ON DELETE CASCADE
+);
+2026-05-10 17:51:57.244 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [EntrepreneurEntrepreneurStatuses] (
+    [EntrepreneurId] uniqueidentifier NOT NULL,
+    [EntrepreneurStatusId] uniqueidentifier NOT NULL,
+    [IsActive] bit NOT NULL,
+    [AssignedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_EntrepreneurEntrepreneurStatuses] PRIMARY KEY ([EntrepreneurId], [EntrepreneurStatusId]),
+    CONSTRAINT [FK_EntrepreneurEntrepreneurStatuses_EntrepreneurStatuses_EntrepreneurStatusId] FOREIGN KEY ([EntrepreneurStatusId]) REFERENCES [EntrepreneurStatuses] ([EntrepreneurStatusId]) ON DELETE CASCADE,
+    CONSTRAINT [FK_EntrepreneurEntrepreneurStatuses_Entrepreneurs_EntrepreneurId] FOREIGN KEY ([EntrepreneurId]) REFERENCES [Entrepreneurs] ([EntrepreneurId]) ON DELETE CASCADE
+);
+2026-05-10 17:51:57.246 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [EntrepreneurLocations] (
+    [EntrepreneurLocationId] uniqueidentifier NOT NULL,
+    [EntrepreneurLocationLatitude] decimal(18,2) NOT NULL,
+    [EntrepreneurLocationLongitude] decimal(18,2) NOT NULL,
+    [EntrepreneurLocationAddress] nvarchar(250) NOT NULL,
+    [EntrepreneurId] uniqueidentifier NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_EntrepreneurLocations] PRIMARY KEY ([EntrepreneurLocationId]),
+    CONSTRAINT [FK_EntrepreneurLocations_Entrepreneurs_EntrepreneurId] FOREIGN KEY ([EntrepreneurId]) REFERENCES [Entrepreneurs] ([EntrepreneurId]) ON DELETE CASCADE
+);
+2026-05-10 17:51:57.247 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [FundingProposals] (
+    [FundingProposalId] uniqueidentifier NOT NULL,
+    [FundingProposalName] nvarchar(100) NOT NULL,
+    [FundingProposalDescription] nvarchar(250) NOT NULL,
+    [RequestedAmount] decimal(18,2) NOT NULL,
+    [ProjectedJobs] smallint NOT NULL,
+    [EstimatedRevenue] decimal(18,2) NOT NULL,
+    [EntrepreneurId] uniqueidentifier NOT NULL,
+    [CreatedAt] datetime2 NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_FundingProposals] PRIMARY KEY ([FundingProposalId]),
+    CONSTRAINT [FK_FundingProposals_Entrepreneurs_EntrepreneurId] FOREIGN KEY ([EntrepreneurId]) REFERENCES [Entrepreneurs] ([EntrepreneurId]) ON DELETE CASCADE
+);
+2026-05-10 17:51:57.248 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [TrainingSessions] (
+    [TrainingSessionId] uniqueidentifier NOT NULL,
+    [SessionOrder] int NOT NULL IDENTITY,
+    [TrainingModuleId] uniqueidentifier NOT NULL,
+    [StartDate] date NOT NULL,
+    [EndDate] date NOT NULL,
+    [NumberOfDays] int NOT NULL,
+    [StartTime] time NOT NULL,
+    [EndTime] time NOT NULL,
+    [Location] nvarchar(150) NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_TrainingSessions] PRIMARY KEY ([TrainingSessionId]),
+    CONSTRAINT [FK_TrainingSessions_TrainingModules_TrainingModuleId] FOREIGN KEY ([TrainingModuleId]) REFERENCES [TrainingModules] ([TrainingModuleId]) ON DELETE CASCADE
+);
+2026-05-10 17:51:57.249 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [WorkshopSessions] (
+    [WorkshopSessionId] uniqueidentifier NOT NULL,
+    [SessionOrder] int NOT NULL IDENTITY,
+    [WorkshopId] uniqueidentifier NOT NULL,
+    [StartDate] date NOT NULL,
+    [NumberOfDays] int NOT NULL,
+    [EndDate] date NOT NULL,
+    [StartTime] time NOT NULL,
+    [EndTime] time NOT NULL,
+    [Location] nvarchar(150) NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_WorkshopSessions] PRIMARY KEY ([WorkshopSessionId]),
+    CONSTRAINT [FK_WorkshopSessions_Workshops_WorkshopId] FOREIGN KEY ([WorkshopId]) REFERENCES [Workshops] ([WorkshopId]) ON DELETE CASCADE
+);
+2026-05-10 17:51:57.250 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [CompanyLocation] (
+    [CompanyLocationId] uniqueidentifier NOT NULL,
+    [CompanyLocationLatitude] decimal(18,2) NOT NULL,
+    [CompanyLocationLongitude] decimal(18,2) NOT NULL,
+    [CompanyLocationAddress] nvarchar(250) NOT NULL,
+    [CompanyId] uniqueidentifier NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_CompanyLocation] PRIMARY KEY ([CompanyLocationId]),
+    CONSTRAINT [FK_CompanyLocation_Companies_CompanyId] FOREIGN KEY ([CompanyId]) REFERENCES [Companies] ([CompanyId]) ON DELETE CASCADE
+);
+2026-05-10 17:51:57.252 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [FundingProposalProjectStatuses] (
+    [ProjectStatusId] uniqueidentifier NOT NULL,
+    [FundingProposalId] uniqueidentifier NOT NULL,
+    [IsActive] bit NOT NULL,
+    [AssignedAt] datetime2 NOT NULL,
+    CONSTRAINT [PK_FundingProposalProjectStatuses] PRIMARY KEY ([FundingProposalId], [ProjectStatusId]),
+    CONSTRAINT [FK_FundingProposalProjectStatuses_FundingProposals_FundingProposalId] FOREIGN KEY ([FundingProposalId]) REFERENCES [FundingProposals] ([FundingProposalId]) ON DELETE CASCADE,
+    CONSTRAINT [FK_FundingProposalProjectStatuses_ProjectStatuses_ProjectStatusId] FOREIGN KEY ([ProjectStatusId]) REFERENCES [ProjectStatuses] ([ProjectStatusId]) ON DELETE CASCADE
+);
+2026-05-10 17:51:57.253 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [EntrepreneurTrainingSessions] (
+    [EntrepreneurId] uniqueidentifier NOT NULL,
+    [TrainingSessionId] uniqueidentifier NOT NULL,
+    [TrainingModeId] uniqueidentifier NOT NULL,
+    [CreatedAt] datetime2 NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_EntrepreneurTrainingSessions] PRIMARY KEY ([EntrepreneurId], [TrainingSessionId]),
+    CONSTRAINT [FK_EntrepreneurTrainingSessions_Entrepreneurs_EntrepreneurId] FOREIGN KEY ([EntrepreneurId]) REFERENCES [Entrepreneurs] ([EntrepreneurId]) ON DELETE CASCADE,
+    CONSTRAINT [FK_EntrepreneurTrainingSessions_TrainingModes_TrainingModeId] FOREIGN KEY ([TrainingModeId]) REFERENCES [TrainingModes] ([TrainingModeId]) ON DELETE CASCADE,
+    CONSTRAINT [FK_EntrepreneurTrainingSessions_TrainingSessions_TrainingSessionId] FOREIGN KEY ([TrainingSessionId]) REFERENCES [TrainingSessions] ([TrainingSessionId]) ON DELETE CASCADE
+);
+2026-05-10 17:51:57.254 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [TrainerTrainingSessions] (
+    [TrainerId] uniqueidentifier NOT NULL,
+    [TrainingSessionId] uniqueidentifier NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_TrainerTrainingSessions] PRIMARY KEY ([TrainerId], [TrainingSessionId]),
+    CONSTRAINT [FK_TrainerTrainingSessions_Trainers_TrainerId] FOREIGN KEY ([TrainerId]) REFERENCES [Trainers] ([TrainerId]) ON DELETE CASCADE,
+    CONSTRAINT [FK_TrainerTrainingSessions_TrainingSessions_TrainingSessionId] FOREIGN KEY ([TrainingSessionId]) REFERENCES [TrainingSessions] ([TrainingSessionId]) ON DELETE CASCADE
+);
+2026-05-10 17:51:57.256 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [EntrepreneurWorkshopSessions] (
+    [EntrepreneurId] uniqueidentifier NOT NULL,
+    [WorkshopSessionId] uniqueidentifier NOT NULL,
+    [WorkshopModeId] uniqueidentifier NOT NULL,
+    [CreatedAt] datetime2 NULL,
+    [UpdatedAt] datetime2 NULL,
+    [WorkshopId] uniqueidentifier NULL,
+    CONSTRAINT [PK_EntrepreneurWorkshopSessions] PRIMARY KEY ([EntrepreneurId], [WorkshopSessionId]),
+    CONSTRAINT [FK_EntrepreneurWorkshopSessions_Entrepreneurs_EntrepreneurId] FOREIGN KEY ([EntrepreneurId]) REFERENCES [Entrepreneurs] ([EntrepreneurId]) ON DELETE CASCADE,
+    CONSTRAINT [FK_EntrepreneurWorkshopSessions_WorkshopModes_WorkshopModeId] FOREIGN KEY ([WorkshopModeId]) REFERENCES [WorkshopModes] ([WorkshopModeId]) ON DELETE CASCADE,
+    CONSTRAINT [FK_EntrepreneurWorkshopSessions_WorkshopSessions_WorkshopSessionId] FOREIGN KEY ([WorkshopSessionId]) REFERENCES [WorkshopSessions] ([WorkshopSessionId]) ON DELETE CASCADE,
+    CONSTRAINT [FK_EntrepreneurWorkshopSessions_Workshops_WorkshopId] FOREIGN KEY ([WorkshopId]) REFERENCES [Workshops] ([WorkshopId])
+);
+2026-05-10 17:51:57.257 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [TrainerWorkshopSessions] (
+    [TrainerId] uniqueidentifier NOT NULL,
+    [WorkshopSessionId] uniqueidentifier NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_TrainerWorkshopSessions] PRIMARY KEY ([TrainerId], [WorkshopSessionId]),
+    CONSTRAINT [FK_TrainerWorkshopSessions_Trainers_TrainerId] FOREIGN KEY ([TrainerId]) REFERENCES [Trainers] ([TrainerId]) ON DELETE CASCADE,
+    CONSTRAINT [FK_TrainerWorkshopSessions_WorkshopSessions_WorkshopSessionId] FOREIGN KEY ([WorkshopSessionId]) REFERENCES [WorkshopSessions] ([WorkshopSessionId]) ON DELETE CASCADE
+);
+2026-05-10 17:51:57.259 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [TrainingSessionAttendances] (
+    [AttendanceId] uniqueidentifier NOT NULL,
+    [EntrepreneurId] uniqueidentifier NOT NULL,
+    [TrainingSessionId] uniqueidentifier NOT NULL,
+    [IsPresent] bit NOT NULL,
+    [Date] datetime2 NOT NULL,
+    [Minutes] int NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_TrainingSessionAttendances] PRIMARY KEY ([AttendanceId]),
+    CONSTRAINT [FK_TrainingSessionAttendances_EntrepreneurTrainingSessions_EntrepreneurId_TrainingSessionId] FOREIGN KEY ([EntrepreneurId], [TrainingSessionId]) REFERENCES [EntrepreneurTrainingSessions] ([EntrepreneurId], [TrainingSessionId]) ON DELETE CASCADE
+);
+2026-05-10 17:51:57.260 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [WorkshopSessionAttendances] (
+    [AttendanceId] uniqueidentifier NOT NULL,
+    [EntrepreneurId] uniqueidentifier NOT NULL,
+    [WorkshopSessionId] uniqueidentifier NOT NULL,
+    [IsPresent] bit NOT NULL,
+    [Date] datetime2 NOT NULL,
+    [Minutes] int NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    CONSTRAINT [PK_WorkshopSessionAttendances] PRIMARY KEY ([AttendanceId]),
+    CONSTRAINT [FK_WorkshopSessionAttendances_EntrepreneurWorkshopSessions_EntrepreneurId_WorkshopSessionId] FOREIGN KEY ([EntrepreneurId], [WorkshopSessionId]) REFERENCES [EntrepreneurWorkshopSessions] ([EntrepreneurId], [WorkshopSessionId]) ON DELETE CASCADE
+);
+2026-05-10 17:51:57.289 +01:00 [INF] Executed DbCommand (29ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'CompanyTypeId', N'CompanyTypeName', N'CreatedAt', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[CompanyTypes]'))
+    SET IDENTITY_INSERT [CompanyTypes] ON;
+INSERT INTO [CompanyTypes] ([CompanyTypeId], [CompanyTypeName], [CreatedAt], [UpdatedAt])
+VALUES ('6fc93195-aa23-4e12-9dde-6a532008332d', N'Boutique', '2026-04-16T09:30:00.0000000Z', NULL),
+('7f8c1de3-396d-4774-a408-342ac008bb04', N'Commerce en ligne', '2026-04-16T09:30:00.0000000Z', NULL),
+('7f8f81d7-6530-48be-a6ab-6151d23f54e0', N'Food truck', '2026-04-16T09:30:00.0000000Z', NULL),
+('86bf26ac-428a-4c37-8266-1b65c59ab151', N'Étalage', '2026-04-16T09:30:00.0000000Z', NULL),
+('b9d6f9c6-5957-41c6-81ad-98dfe1f75c55', N'Garage', '2026-04-16T09:30:00.0000000Z', NULL),
+('ea504c3e-231d-4711-af21-d5a687bcb2a6', N'Imprimerie', '2026-04-16T09:30:00.0000000Z', NULL),
+('ea504c3e-231d-4711-af21-d5a687bcb2a7', N'Autre', '2026-04-16T09:30:00.0000000Z', NULL),
+('ea504c3e-231d-4711-af21-d5a687bcb2a8', N'Pharmacie', '2026-04-16T09:30:00.0000000Z', NULL);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'CompanyTypeId', N'CompanyTypeName', N'CreatedAt', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[CompanyTypes]'))
+    SET IDENTITY_INSERT [CompanyTypes] OFF;
+2026-05-10 17:51:57.298 +01:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'EducationId', N'CreatedAt', N'EducationName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[Educations]'))
+    SET IDENTITY_INSERT [Educations] ON;
+INSERT INTO [Educations] ([EducationId], [CreatedAt], [EducationName], [UpdatedAt])
+VALUES ('6fc93195-aa23-4e12-9dde-6a532008332d', '2026-04-16T09:30:00.0000000Z', N'Graduat', NULL),
+('7f8c1de3-396d-4774-a408-342ac008bb04', '2026-04-16T09:30:00.0000000Z', N'Licence', NULL),
+('7f8f81d7-6530-48be-a6ab-6151d23f54e0', '2026-04-16T09:30:00.0000000Z', N'Primaires', NULL),
+('86bf26ac-428a-4c37-8266-1b65c59ab151', '2026-04-16T09:30:00.0000000Z', N'Autres', NULL),
+('b9d6f9c6-5957-41c6-81ad-98dfe1f75c55', '2026-04-16T09:30:00.0000000Z', N'Diplôme d’État', NULL),
+('ea504c3e-231d-4711-af21-d5a687bcb2a6', '2026-04-16T09:30:00.0000000Z', N'Sans', NULL);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'EducationId', N'CreatedAt', N'EducationName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[Educations]'))
+    SET IDENTITY_INSERT [Educations] OFF;
+2026-05-10 17:51:57.307 +01:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'EmploymentStatusId', N'CreatedAt', N'EmploymentStatusName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[EmploymentStatuses]'))
+    SET IDENTITY_INSERT [EmploymentStatuses] ON;
+INSERT INTO [EmploymentStatuses] ([EmploymentStatusId], [CreatedAt], [EmploymentStatusName], [UpdatedAt])
+VALUES ('6fc93195-aa23-4e12-9dde-6a532008332d', '2026-04-16T09:30:00.0000000Z', N'Auto-entrepreneur', NULL),
+('7f8c1de3-396d-4774-a408-342ac008bb04', '2026-04-16T09:30:00.0000000Z', N'Chômeur', NULL),
+('7f8f81d7-6530-48be-a6ab-6151d23f54e0', '2026-04-16T09:30:00.0000000Z', N'Employé', NULL),
+('86bf26ac-428a-4c37-8266-1b65c59ab151', '2026-04-16T09:30:00.0000000Z', N'Etudiant', NULL);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'EmploymentStatusId', N'CreatedAt', N'EmploymentStatusName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[EmploymentStatuses]'))
+    SET IDENTITY_INSERT [EmploymentStatuses] OFF;
+2026-05-10 17:51:57.318 +01:00 [INF] Executed DbCommand (11ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'EntrepreneurStatusId', N'CreatedAt', N'EntrepreneurStatusName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[EntrepreneurStatuses]'))
+    SET IDENTITY_INSERT [EntrepreneurStatuses] ON;
+INSERT INTO [EntrepreneurStatuses] ([EntrepreneurStatusId], [CreatedAt], [EntrepreneurStatusName], [UpdatedAt])
+VALUES ('2b3c4d5e-0001-4f5e-8b2c-111111111111', '2026-04-16T09:30:00.0000000Z', N'Approved', NULL),
+('2b3c4d5e-0002-4f5e-8b2c-222222222222', '2026-04-16T09:30:00.0000000Z', N'Certified', NULL),
+('2b3c4d5e-0003-4f5e-8b2c-333333333333', '2026-04-16T09:30:00.0000000Z', N'Bank account opened', NULL),
+('2b3c4d5e-0005-4f5e-8b2c-555555555555', '2026-04-16T09:30:00.0000000Z', N'Trained', NULL),
+('2b3c4d5e-0007-4f5e-8b2c-777777777777', '2026-04-16T09:30:00.0000000Z', N'Enrolled', NULL);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'EntrepreneurStatusId', N'CreatedAt', N'EntrepreneurStatusName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[EntrepreneurStatuses]'))
+    SET IDENTITY_INSERT [EntrepreneurStatuses] OFF;
+2026-05-10 17:51:57.328 +01:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'MaritalStatusId', N'CreatedAt', N'MaritalStatusName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[MaritalStatuses]'))
+    SET IDENTITY_INSERT [MaritalStatuses] ON;
+INSERT INTO [MaritalStatuses] ([MaritalStatusId], [CreatedAt], [MaritalStatusName], [UpdatedAt])
+VALUES ('6fc93195-aa23-4e12-9dde-6a532008332d', '2026-04-16T09:30:00.0000000Z', N'Célibataire', NULL),
+('7f8c1de3-396d-4774-a408-342ac008bb04', '2026-04-16T09:30:00.0000000Z', N'Divorcé·e', NULL),
+('7f8f81d7-6530-48be-a6ab-6151d23f54e0', '2026-04-16T09:30:00.0000000Z', N'Marié·e', NULL),
+('86bf26ac-428a-4c37-8266-1b65c59ab151', '2026-04-16T09:30:00.0000000Z', N'Séparé·e', NULL),
+('b9d6f9c6-5957-41c6-81ad-98dfe1f75c55', '2026-04-16T09:30:00.0000000Z', N'Veuf·ve', NULL);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'MaritalStatusId', N'CreatedAt', N'MaritalStatusName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[MaritalStatuses]'))
+    SET IDENTITY_INSERT [MaritalStatuses] OFF;
+2026-05-10 17:51:57.342 +01:00 [INF] Executed DbCommand (14ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'NationalityId', N'CreatedAt', N'NationalityName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[Nationalities]'))
+    SET IDENTITY_INSERT [Nationalities] ON;
+INSERT INTO [Nationalities] ([NationalityId], [CreatedAt], [NationalityName], [UpdatedAt])
+VALUES ('3a1b4c5d-0001-4f6e-8c3d-111111111111', '2026-04-16T09:30:00.0000000Z', N'Algérien / Algérienne', NULL),
+('3a1b4c5d-0002-4f6e-8c3d-222222222222', '2026-04-16T09:30:00.0000000Z', N'Allemand / Allemande', NULL),
+('3a1b4c5d-0003-4f6e-8c3d-333333333333', '2026-04-16T09:30:00.0000000Z', N'Américain / Américaine (États-Unis)', NULL),
+('3a1b4c5d-0004-4f6e-8c3d-444444444444', '2026-04-16T09:30:00.0000000Z', N'Anglais / Anglaise', NULL),
+('3a1b4c5d-0005-4f6e-8c3d-555555555555', '2026-04-16T09:30:00.0000000Z', N'Angolais / Angolaise', NULL),
+('3a1b4c5d-0006-4f6e-8c3d-666666666666', '2026-04-16T09:30:00.0000000Z', N'Argentin / Argentine', NULL),
+('3a1b4c5d-0007-4f6e-8c3d-777777777777', '2026-04-16T09:30:00.0000000Z', N'Australien / Australienne', NULL),
+('3a1b4c5d-0008-4f6e-8c3d-888888888888', '2026-04-16T09:30:00.0000000Z', N'Autrichien / Autrichienne', NULL),
+('3a1b4c5d-0009-4f6e-8c3d-999999999999', '2026-04-16T09:30:00.0000000Z', N'Bangladais / Bangladaise', NULL),
+('3a1b4c5d-0010-4f6e-8c3d-101010101010', '2026-04-16T09:30:00.0000000Z', N'Belge / Belge', NULL),
+('3a1b4c5d-0011-4f6e-8c3d-111111111112', '2026-04-16T09:30:00.0000000Z', N'Béninois / Béninoise', NULL),
+('3a1b4c5d-0012-4f6e-8c3d-121212121212', '2026-04-16T09:30:00.0000000Z', N'Botswanais / Botswanaise', NULL),
+('3a1b4c5d-0013-4f6e-8c3d-131313131313', '2026-04-16T09:30:00.0000000Z', N'Brésilien / Brésilienne', NULL),
+('3a1b4c5d-0014-4f6e-8c3d-141414141414', '2026-04-16T09:30:00.0000000Z', N'Burundais / Burundaise', NULL),
+('3a1b4c5d-0015-4f6e-8c3d-151515151515', '2026-04-16T09:30:00.0000000Z', N'Burkinabé / Burkinabée', NULL),
+('3a1b4c5d-0016-4f6e-8c3d-161616161616', '2026-04-16T09:30:00.0000000Z', N'Cambodgien / Cambodgienne', NULL),
+('3a1b4c5d-0017-4f6e-8c3d-171717171717', '2026-04-16T09:30:00.0000000Z', N'Camerounais / Camerounaise', NULL),
+('3a1b4c5d-0018-4f6e-8c3d-181818181818', '2026-04-16T09:30:00.0000000Z', N'Canadien / Canadienne', NULL),
+('3a1b4c5d-0019-4f6e-8c3d-191919191919', '2026-04-16T09:30:00.0000000Z', N'Centrafricain / Centrafricaine', NULL),
+('3a1b4c5d-0020-4f6e-8c3d-202020202020', '2026-04-16T09:30:00.0000000Z', N'Chilien / Chilienne', NULL),
+('3a1b4c5d-0021-4f6e-8c3d-212121212121', '2026-04-16T09:30:00.0000000Z', N'Chinois / Chinoise', NULL),
+('3a1b4c5d-0022-4f6e-8c3d-222222222223', '2026-04-16T09:30:00.0000000Z', N'Colombien / Colombienne', NULL),
+('3a1b4c5d-0023-4f6e-8c3d-232323232323', '2026-04-16T09:30:00.0000000Z', N'Comorien / Comorienne', NULL),
+('3a1b4c5d-0024-4f6e-8c3d-242424242424', '2026-04-16T09:30:00.0000000Z', N'Congolais / Congolaise (Congo-Brazzaville)', NULL),
+('3a1b4c5d-0025-4f6e-8c3d-252525252525', '2026-04-16T09:30:00.0000000Z', N'Congolais / Congolaise (RDC)', NULL),
+('3a1b4c5d-0026-4f6e-8c3d-262626262626', '2026-04-16T09:30:00.0000000Z', N'Coréen / Coréenne', NULL),
+('3a1b4c5d-0027-4f6e-8c3d-272727272727', '2026-04-16T09:30:00.0000000Z', N'Cubain / Cubaine', NULL),
+('3a1b4c5d-0028-4f6e-8c3d-282828282828', '2026-04-16T09:30:00.0000000Z', N'Danois / Danoise', NULL),
+('3a1b4c5d-0029-4f6e-8c3d-292929292929', '2026-04-16T09:30:00.0000000Z', N'Djiboutien / Djiboutienne', NULL),
+('3a1b4c5d-0030-4f6e-8c3d-303030303030', '2026-04-16T09:30:00.0000000Z', N'Égyptien / Égyptienne', NULL),
+('3a1b4c5d-0031-4f6e-8c3d-313131313131', '2026-04-16T09:30:00.0000000Z', N'Émirati / Émiratie', NULL),
+('3a1b4c5d-0032-4f6e-8c3d-323232323232', '2026-04-16T09:30:00.0000000Z', N'Équatorien / Équatorienne', NULL),
+('3a1b4c5d-0033-4f6e-8c3d-333333333334', '2026-04-16T09:30:00.0000000Z', N'Espagnol / Espagnole', NULL),
+('3a1b4c5d-0034-4f6e-8c3d-343434343434', '2026-04-16T09:30:00.0000000Z', N'Éthiopien / Éthiopienne', NULL),
+('3a1b4c5d-0035-4f6e-8c3d-353535353535', '2026-04-16T09:30:00.0000000Z', N'Finlandais / Finlandaise', NULL),
+('3a1b4c5d-0036-4f6e-8c3d-363636363636', '2026-04-16T09:30:00.0000000Z', N'Fidjien / Fidjienne', NULL),
+('3a1b4c5d-0037-4f6e-8c3d-373737373737', '2026-04-16T09:30:00.0000000Z', N'Français / Française', NULL),
+('3a1b4c5d-0038-4f6e-8c3d-383838383838', '2026-04-16T09:30:00.0000000Z', N'Gabonais / Gabonaise', NULL),
+('3a1b4c5d-0039-4f6e-8c3d-393939393939', '2026-04-16T09:30:00.0000000Z', N'Ghanéen / Ghanéenne', NULL),
+('3a1b4c5d-0040-4f6e-8c3d-404040404040', '2026-04-16T09:30:00.0000000Z', N'Grec / Grecque', NULL),
+('3a1b4c5d-0041-4f6e-8c3d-414141414141', '2026-04-16T09:30:00.0000000Z', N'Guinéen / Guinéenne', NULL),
+('3a1b4c5d-0042-4f6e-8c3d-424242424242', '2026-04-16T09:30:00.0000000Z', N'Haïtien / Haïtienne', NULL);
+INSERT INTO [Nationalities] ([NationalityId], [CreatedAt], [NationalityName], [UpdatedAt])
+VALUES ('3a1b4c5d-0043-4f6e-8c3d-434343434343', '2026-04-16T09:30:00.0000000Z', N'Hongrois / Hongroise', NULL),
+('3a1b4c5d-0044-4f6e-8c3d-444444444445', '2026-04-16T09:30:00.0000000Z', N'Indien / Indienne', NULL),
+('3a1b4c5d-0045-4f6e-8c3d-454545454545', '2026-04-16T09:30:00.0000000Z', N'Indonésien / Indonésienne', NULL),
+('3a1b4c5d-0046-4f6e-8c3d-464646464646', '2026-04-16T09:30:00.0000000Z', N'Irakien / Irakienne', NULL),
+('3a1b4c5d-0047-4f6e-8c3d-474747474747', '2026-04-16T09:30:00.0000000Z', N'Iranien / Iranienne', NULL),
+('3a1b4c5d-0048-4f6e-8c3d-484848484848', '2026-04-16T09:30:00.0000000Z', N'Irlandais / Irlandaise', NULL),
+('3a1b4c5d-0049-4f6e-8c3d-494949494949', '2026-04-16T09:30:00.0000000Z', N'Italien / Italienne', NULL),
+('3a1b4c5d-0050-4f6e-8c3d-505050505050', '2026-04-16T09:30:00.0000000Z', N'Ivoirien / Ivoirienne', NULL),
+('3a1b4c5d-0051-4f6e-8c3d-515151515151', '2026-04-16T09:30:00.0000000Z', N'Japonais / Japonaise', NULL),
+('3a1b4c5d-0052-4f6e-8c3d-525252525252', '2026-04-16T09:30:00.0000000Z', N'Jordanien / Jordanienne', NULL),
+('3a1b4c5d-0053-4f6e-8c3d-535353535353', '2026-04-16T09:30:00.0000000Z', N'Kenyan / Kényane', NULL),
+('3a1b4c5d-0054-4f6e-8c3d-545454545454', '2026-04-16T09:30:00.0000000Z', N'Koweïtien / Koweïtienne', NULL),
+('3a1b4c5d-0055-4f6e-8c3d-555555555556', '2026-04-16T09:30:00.0000000Z', N'Libanais / Libanaise', NULL),
+('3a1b4c5d-0056-4f6e-8c3d-565656565656', '2026-04-16T09:30:00.0000000Z', N'Libyen / Libyenne', NULL),
+('3a1b4c5d-0057-4f6e-8c3d-575757575757', '2026-04-16T09:30:00.0000000Z', N'Malien / Malienne', NULL),
+('3a1b4c5d-0058-4f6e-8c3d-585858585858', '2026-04-16T09:30:00.0000000Z', N'Marocain / Marocaine', NULL),
+('3a1b4c5d-0059-4f6e-8c3d-595959595959', '2026-04-16T09:30:00.0000000Z', N'Mauritanien / Mauritanienne', NULL),
+('3a1b4c5d-0060-4f6e-8c3d-606060606060', '2026-04-16T09:30:00.0000000Z', N'Malagasy / Malgache', NULL),
+('3a1b4c5d-0061-4f6e-8c3d-616161616161', '2026-04-16T09:30:00.0000000Z', N'Mexicain / Mexicaine', NULL),
+('3a1b4c5d-0062-4f6e-8c3d-626262626262', '2026-04-16T09:30:00.0000000Z', N'Mozambicain / Mozambicaine', NULL),
+('3a1b4c5d-0063-4f6e-8c3d-636363636363', '2026-04-16T09:30:00.0000000Z', N'Namibien / Namibienne', NULL),
+('3a1b4c5d-0064-4f6e-8c3d-646464646464', '2026-04-16T09:30:00.0000000Z', N'Néerlandais / Néerlandaise', NULL),
+('3a1b4c5d-0065-4f6e-8c3d-656565656565', '2026-04-16T09:30:00.0000000Z', N'Néo-Zélandais / Néo-Zélandaise', NULL),
+('3a1b4c5d-0066-4f6e-8c3d-666666666667', '2026-04-16T09:30:00.0000000Z', N'Nigérian / Nigériane', NULL),
+('3a1b4c5d-0067-4f6e-8c3d-676767676767', '2026-04-16T09:30:00.0000000Z', N'Nigérien / Nigérienne', NULL),
+('3a1b4c5d-0068-4f6e-8c3d-686868686868', '2026-04-16T09:30:00.0000000Z', N'Norvégien / Norvégienne', NULL),
+('3a1b4c5d-0069-4f6e-8c3d-696969696969', '2026-04-16T09:30:00.0000000Z', N'Ougandais / Ougandaise', NULL),
+('3a1b4c5d-0070-4f6e-8c3d-707070707070', '2026-04-16T09:30:00.0000000Z', N'Pakistanais / Pakistanaise', NULL),
+('3a1b4c5d-0071-4f6e-8c3d-717171717171', '2026-04-16T09:30:00.0000000Z', N'Péruvien / Péruvienne', NULL),
+('3a1b4c5d-0072-4f6e-8c3d-727272727272', '2026-04-16T09:30:00.0000000Z', N'Philippin / Philippine', NULL),
+('3a1b4c5d-0073-4f6e-8c3d-737373737373', '2026-04-16T09:30:00.0000000Z', N'Polonais / Polonaise', NULL),
+('3a1b4c5d-0074-4f6e-8c3d-747474747474', '2026-04-16T09:30:00.0000000Z', N'Portugais / Portugaise', NULL),
+('3a1b4c5d-0075-4f6e-8c3d-757575757575', '2026-04-16T09:30:00.0000000Z', N'Qatarien / Qatarienne', NULL),
+('3a1b4c5d-0076-4f6e-8c3d-767676767676', '2026-04-16T09:30:00.0000000Z', N'Roumain / Roumaine', NULL),
+('3a1b4c5d-0077-4f6e-8c3d-777777777778', '2026-04-16T09:30:00.0000000Z', N'Russe / Russe', NULL),
+('3a1b4c5d-0078-4f6e-8c3d-787878787878', '2026-04-16T09:30:00.0000000Z', N'Rwandais / Rwandaise', NULL),
+('3a1b4c5d-0079-4f6e-8c3d-797979797979', '2026-04-16T09:30:00.0000000Z', N'Saoudien / Saoudienne', NULL),
+('3a1b4c5d-0080-4f6e-8c3d-808080808080', '2026-04-16T09:30:00.0000000Z', N'Sénégalais / Sénégalaise', NULL),
+('3a1b4c5d-0081-4f6e-8c3d-818181818181', '2026-04-16T09:30:00.0000000Z', N'Serbe / Serbe', NULL),
+('3a1b4c5d-0082-4f6e-8c3d-828282828282', '2026-04-16T09:30:00.0000000Z', N'Somalien / Somalienne', NULL),
+('3a1b4c5d-0083-4f6e-8c3d-838383838383', '2026-04-16T09:30:00.0000000Z', N'Soudanais / Soudanaise', NULL),
+('3a1b4c5d-0084-4f6e-8c3d-848484848484', '2026-04-16T09:30:00.0000000Z', N'Sud-Africain / Sud-Africaine', NULL);
+INSERT INTO [Nationalities] ([NationalityId], [CreatedAt], [NationalityName], [UpdatedAt])
+VALUES ('3a1b4c5d-0085-4f6e-8c3d-858585858585', '2026-04-16T09:30:00.0000000Z', N'Suédois / Suédoise', NULL),
+('3a1b4c5d-0086-4f6e-8c3d-868686868686', '2026-04-16T09:30:00.0000000Z', N'Suisse / Suisse', NULL),
+('3a1b4c5d-0087-4f6e-8c3d-878787878787', '2026-04-16T09:30:00.0000000Z', N'Syrien / Syrienne', NULL),
+('3a1b4c5d-0088-4f6e-8c3d-888888888889', '2026-04-16T09:30:00.0000000Z', N'Tchadien / Tchadienne', NULL),
+('3a1b4c5d-0089-4f6e-8c3d-898989898989', '2026-04-16T09:30:00.0000000Z', N'Tanzanien / Tanzanienne', NULL),
+('3a1b4c5d-0090-4f6e-8c3d-909090909090', '2026-04-16T09:30:00.0000000Z', N'Thaïlandais / Thaïlandaise', NULL),
+('3a1b4c5d-0091-4f6e-8c3d-919191919191', '2026-04-16T09:30:00.0000000Z', N'Togolais / Togolaise', NULL),
+('3a1b4c5d-0092-4f6e-8c3d-929292929292', '2026-04-16T09:30:00.0000000Z', N'Tunisien / Tunisienne', NULL),
+('3a1b4c5d-0093-4f6e-8c3d-939393939393', '2026-04-16T09:30:00.0000000Z', N'Turc / Turque', NULL),
+('3a1b4c5d-0094-4f6e-8c3d-949494949494', '2026-04-16T09:30:00.0000000Z', N'Ukrainien / Ukrainienne', NULL),
+('3a1b4c5d-0095-4f6e-8c3d-959595959595', '2026-04-16T09:30:00.0000000Z', N'Vénézuélien / Vénézuélienne', NULL),
+('3a1b4c5d-0096-4f6e-8c3d-969696969696', '2026-04-16T09:30:00.0000000Z', N'Vietnamien / Vietnamienne', NULL),
+('3a1b4c5d-0097-4f6e-8c3d-979797979797', '2026-04-16T09:30:00.0000000Z', N'Zambien / Zambienne', NULL),
+('3a1b4c5d-0098-4f6e-8c3d-989898989898', '2026-04-16T09:30:00.0000000Z', N'Zimbabwéen / Zimbabwéenne', NULL);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'NationalityId', N'CreatedAt', N'NationalityName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[Nationalities]'))
+    SET IDENTITY_INSERT [Nationalities] OFF;
+2026-05-10 17:51:57.351 +01:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'ProjectStatusId', N'CreatedAt', N'ProjectStatusName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[ProjectStatuses]'))
+    SET IDENTITY_INSERT [ProjectStatuses] ON;
+INSERT INTO [ProjectStatuses] ([ProjectStatusId], [CreatedAt], [ProjectStatusName], [UpdatedAt])
+VALUES ('6fc93195-aa23-4e12-9dde-6a532008332d', '2026-04-16T09:30:00.0000000Z', N'Approved', NULL),
+('7f8c1de3-396d-4774-a408-342ac008bb04', '2026-04-16T09:30:00.0000000Z', N'Under review', NULL),
+('7f8f81d7-6530-48be-a6ab-6151d23f54e0', '2026-04-16T09:30:00.0000000Z', N'Rejected', NULL),
+('86bf26ac-428a-4c37-8266-1b65c59ab151', '2026-04-16T09:30:00.0000000Z', N'Submitted', NULL);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'ProjectStatusId', N'CreatedAt', N'ProjectStatusName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[ProjectStatuses]'))
+    SET IDENTITY_INSERT [ProjectStatuses] OFF;
+2026-05-10 17:51:57.361 +01:00 [INF] Executed DbCommand (10ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'ProvinceId', N'CreatedAt', N'ProvinceName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[Provinces]'))
+    SET IDENTITY_INSERT [Provinces] ON;
+INSERT INTO [Provinces] ([ProvinceId], [CreatedAt], [ProvinceName], [UpdatedAt])
+VALUES ('a1b2c3d4-0001-4f5e-8a1b-111111111111', '2026-04-16T09:30:00.0000000Z', N'Bas-Uele', NULL),
+('a1b2c3d4-0002-4f5e-8a1b-222222222222', '2026-04-16T09:30:00.0000000Z', N'Équateur', NULL),
+('a1b2c3d4-0003-4f5e-8a1b-333333333333', '2026-04-16T09:30:00.0000000Z', N'Haut-Katanga', NULL),
+('a1b2c3d4-0004-4f5e-8a1b-444444444444', '2026-04-16T09:30:00.0000000Z', N'Haut-Lomami', NULL),
+('a1b2c3d4-0005-4f5e-8a1b-555555555555', '2026-04-16T09:30:00.0000000Z', N'Haut-Uele', NULL),
+('a1b2c3d4-0006-4f5e-8a1b-666666666666', '2026-04-16T09:30:00.0000000Z', N'Ituri', NULL),
+('a1b2c3d4-0007-4f5e-8a1b-777777777777', '2026-04-16T09:30:00.0000000Z', N'Kasaï', NULL),
+('a1b2c3d4-0008-4f5e-8a1b-888888888888', '2026-04-16T09:30:00.0000000Z', N'Kasaï-Central', NULL),
+('a1b2c3d4-0009-4f5e-8a1b-999999999999', '2026-04-16T09:30:00.0000000Z', N'Kasaï-Oriental', NULL),
+('a1b2c3d4-0010-4f5e-8a1b-101010101010', '2026-04-16T09:30:00.0000000Z', N'Kinshasa', NULL),
+('a1b2c3d4-0011-4f5e-8a1b-111111111110', '2026-04-16T09:30:00.0000000Z', N'Kongo-Central', NULL),
+('a1b2c3d4-0012-4f5e-8a1b-121212121212', '2026-04-16T09:30:00.0000000Z', N'Kwango', NULL),
+('a1b2c3d4-0013-4f5e-8a1b-131313131313', '2026-04-16T09:30:00.0000000Z', N'Kwilu', NULL),
+('a1b2c3d4-0014-4f5e-8a1b-141414141414', '2026-04-16T09:30:00.0000000Z', N'Lomami', NULL),
+('a1b2c3d4-0015-4f5e-8a1b-151515151515', '2026-04-16T09:30:00.0000000Z', N'Lualaba', NULL),
+('a1b2c3d4-0016-4f5e-8a1b-161616161616', '2026-04-16T09:30:00.0000000Z', N'Mai-Ndombe', NULL),
+('a1b2c3d4-0017-4f5e-8a1b-171717171717', '2026-04-16T09:30:00.0000000Z', N'Maniema', NULL),
+('a1b2c3d4-0018-4f5e-8a1b-181818181818', '2026-04-16T09:30:00.0000000Z', N'Mongala', NULL),
+('a1b2c3d4-0019-4f5e-8a1b-191919191919', '2026-04-16T09:30:00.0000000Z', N'Nord-Kivu', NULL),
+('a1b2c3d4-0020-4f5e-8a1b-202020202020', '2026-04-16T09:30:00.0000000Z', N'Nord-Ubangi', NULL),
+('a1b2c3d4-0021-4f5e-8a1b-212121212121', '2026-04-16T09:30:00.0000000Z', N'Sankuru', NULL),
+('a1b2c3d4-0022-4f5e-8a1b-222222222222', '2026-04-16T09:30:00.0000000Z', N'Sud-Kivu', NULL),
+('a1b2c3d4-0023-4f5e-8a1b-232323232323', '2026-04-16T09:30:00.0000000Z', N'Sud-Ubangi', NULL),
+('a1b2c3d4-0024-4f5e-8a1b-242424242424', '2026-04-16T09:30:00.0000000Z', N'Tanganyika', NULL),
+('a1b2c3d4-0025-4f5e-8a1b-252525252525', '2026-04-16T09:30:00.0000000Z', N'Tshopo', NULL),
+('a1b2c3d4-0026-4f5e-8a1b-262626262626', '2026-04-16T09:30:00.0000000Z', N'Tshuapa', NULL);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'ProvinceId', N'CreatedAt', N'ProvinceName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[Provinces]'))
+    SET IDENTITY_INSERT [Provinces] OFF;
+2026-05-10 17:51:57.369 +01:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'TrainingModeId', N'CreatedAt', N'TrainingModeName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[TrainingModes]'))
+    SET IDENTITY_INSERT [TrainingModes] ON;
+INSERT INTO [TrainingModes] ([TrainingModeId], [CreatedAt], [TrainingModeName], [UpdatedAt])
+VALUES ('6fc93195-aa23-4e12-9dde-6a532008332d', '2026-04-16T09:30:00.0000000Z', N'In-person', NULL),
+('7f8c1de3-396d-4774-a408-342ac008bb04', '2026-04-16T09:30:00.0000000Z', N'Online', NULL),
+('7f8f81d7-6530-48be-a6ab-6151d23f54e0', '2026-04-16T09:30:00.0000000Z', N'Hybrid', NULL);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'TrainingModeId', N'CreatedAt', N'TrainingModeName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[TrainingModes]'))
+    SET IDENTITY_INSERT [TrainingModes] OFF;
+2026-05-10 17:51:57.377 +01:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'TrainingStatusId', N'CreatedAt', N'TrainingStatusName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[TrainingStatuses]'))
+    SET IDENTITY_INSERT [TrainingStatuses] ON;
+INSERT INTO [TrainingStatuses] ([TrainingStatusId], [CreatedAt], [TrainingStatusName], [UpdatedAt])
+VALUES ('6fc93195-aa23-4e12-9dde-6a532008332d', '2026-04-16T09:30:00.0000000Z', N'Completed', NULL),
+('7f8c1de3-396d-4774-a408-342ac008bb04', '2026-04-16T09:30:00.0000000Z', N'In Progress', NULL),
+('7f8f81d7-6530-48be-a6ab-6151d23f54e0', '2026-04-16T09:30:00.0000000Z', N'Initiated', NULL);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'TrainingStatusId', N'CreatedAt', N'TrainingStatusName', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[TrainingStatuses]'))
+    SET IDENTITY_INSERT [TrainingStatuses] OFF;
+2026-05-10 17:51:57.385 +01:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'WorkshopModeId', N'CreatedAt', N'UpdatedAt', N'WorkshopModeName') AND [object_id] = OBJECT_ID(N'[WorkshopModes]'))
+    SET IDENTITY_INSERT [WorkshopModes] ON;
+INSERT INTO [WorkshopModes] ([WorkshopModeId], [CreatedAt], [UpdatedAt], [WorkshopModeName])
+VALUES ('6fc93195-aa23-4e12-9dde-6a532008332d', '2026-04-16T09:30:00.0000000Z', NULL, N'In-person'),
+('7f8c1de3-396d-4774-a408-342ac008bb04', '2026-04-16T09:30:00.0000000Z', NULL, N'Online'),
+('7f8f81d7-6530-48be-a6ab-6151d23f54e0', '2026-04-16T09:30:00.0000000Z', NULL, N'Hybrid');
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'WorkshopModeId', N'CreatedAt', N'UpdatedAt', N'WorkshopModeName') AND [object_id] = OBJECT_ID(N'[WorkshopModes]'))
+    SET IDENTITY_INSERT [WorkshopModes] OFF;
+2026-05-10 17:51:57.393 +01:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'WorkshopStatusId', N'CreatedAt', N'UpdatedAt', N'WorkshopStatusName') AND [object_id] = OBJECT_ID(N'[WorkshopStatuses]'))
+    SET IDENTITY_INSERT [WorkshopStatuses] ON;
+INSERT INTO [WorkshopStatuses] ([WorkshopStatusId], [CreatedAt], [UpdatedAt], [WorkshopStatusName])
+VALUES ('6fc93195-aa23-4e12-9dde-6a532008332d', '2026-04-16T09:30:00.0000000Z', NULL, N'Completed'),
+('7f8c1de3-396d-4774-a408-342ac008bb04', '2026-04-16T09:30:00.0000000Z', NULL, N'In Progress'),
+('7f8f81d7-6530-48be-a6ab-6151d23f54e0', '2026-04-16T09:30:00.0000000Z', NULL, N'Initiated');
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'WorkshopStatusId', N'CreatedAt', N'UpdatedAt', N'WorkshopStatusName') AND [object_id] = OBJECT_ID(N'[WorkshopStatuses]'))
+    SET IDENTITY_INSERT [WorkshopStatuses] OFF;
+2026-05-10 17:51:57.394 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_Cities_CityName_ProvinceId] ON [Cities] ([CityName], [ProvinceId]);
+2026-05-10 17:51:57.395 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Cities_ProvinceId] ON [Cities] ([ProvinceId]);
+2026-05-10 17:51:57.395 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Companies_CityOfEstablishmentId] ON [Companies] ([CityOfEstablishmentId]);
+2026-05-10 17:51:57.396 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Companies_CompanyTypeId] ON [Companies] ([CompanyTypeId]);
+2026-05-10 17:51:57.397 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_Companies_EntrepreneurId] ON [Companies] ([EntrepreneurId]);
+2026-05-10 17:51:57.398 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Companies_SectorId] ON [Companies] ([SectorId]);
+2026-05-10 17:51:57.398 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_CompanyLocation_CompanyId] ON [CompanyLocation] ([CompanyId]);
+2026-05-10 17:51:57.403 +01:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_CompanyTypes_CompanyTypeName] ON [CompanyTypes] ([CompanyTypeName]);
+2026-05-10 17:51:57.405 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_Educations_EducationName] ON [Educations] ([EducationName]);
+2026-05-10 17:51:57.407 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_EmploymentStatuses_EmploymentStatusName] ON [EmploymentStatuses] ([EmploymentStatusName]);
+2026-05-10 17:51:57.408 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_EntrepreneurEntrepreneurStatuses_EntrepreneurId_EntrepreneurStatusId] ON [EntrepreneurEntrepreneurStatuses] ([EntrepreneurId], [EntrepreneurStatusId]);
+2026-05-10 17:51:57.409 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_EntrepreneurEntrepreneurStatuses_EntrepreneurStatusId] ON [EntrepreneurEntrepreneurStatuses] ([EntrepreneurStatusId]);
+2026-05-10 17:51:57.409 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_EntrepreneurLocations_EntrepreneurId] ON [EntrepreneurLocations] ([EntrepreneurId]);
+2026-05-10 17:51:57.410 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Entrepreneurs_EducationId] ON [Entrepreneurs] ([EducationId]);
+2026-05-10 17:51:57.410 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Entrepreneurs_EmploymentStatusId] ON [Entrepreneurs] ([EmploymentStatusId]);
+2026-05-10 17:51:57.411 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Entrepreneurs_MaritalStatusId] ON [Entrepreneurs] ([MaritalStatusId]);
+2026-05-10 17:51:57.412 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Entrepreneurs_NationalityId] ON [Entrepreneurs] ([NationalityId]);
+2026-05-10 17:51:57.412 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Entrepreneurs_ProvinceId] ON [Entrepreneurs] ([ProvinceId]);
+2026-05-10 17:51:57.413 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Entrepreneurs_PsiId] ON [Entrepreneurs] ([PsiId]);
+2026-05-10 17:51:57.415 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_Entrepreneurs_SpouseId] ON [Entrepreneurs] ([SpouseId]) WHERE [SpouseId] IS NOT NULL;
+2026-05-10 17:51:57.417 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_EntrepreneurStatuses_EntrepreneurStatusName] ON [EntrepreneurStatuses] ([EntrepreneurStatusName]);
+2026-05-10 17:51:57.418 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_EntrepreneurTrainingSessions_EntrepreneurId_TrainingSessionId] ON [EntrepreneurTrainingSessions] ([EntrepreneurId], [TrainingSessionId]);
+2026-05-10 17:51:57.419 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_EntrepreneurTrainingSessions_TrainingModeId] ON [EntrepreneurTrainingSessions] ([TrainingModeId]);
+2026-05-10 17:51:57.419 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_EntrepreneurTrainingSessions_TrainingSessionId] ON [EntrepreneurTrainingSessions] ([TrainingSessionId]);
+2026-05-10 17:51:57.420 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_EntrepreneurWorkshopSessions_EntrepreneurId_WorkshopSessionId] ON [EntrepreneurWorkshopSessions] ([EntrepreneurId], [WorkshopSessionId]);
+2026-05-10 17:51:57.421 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_EntrepreneurWorkshopSessions_WorkshopId] ON [EntrepreneurWorkshopSessions] ([WorkshopId]);
+2026-05-10 17:51:57.421 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_EntrepreneurWorkshopSessions_WorkshopModeId] ON [EntrepreneurWorkshopSessions] ([WorkshopModeId]);
+2026-05-10 17:51:57.422 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_EntrepreneurWorkshopSessions_WorkshopSessionId] ON [EntrepreneurWorkshopSessions] ([WorkshopSessionId]);
+2026-05-10 17:51:57.422 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_FundingProposalProjectStatuses_ProjectStatusId_FundingProposalId] ON [FundingProposalProjectStatuses] ([ProjectStatusId], [FundingProposalId]);
+2026-05-10 17:51:57.423 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_FundingProposals_EntrepreneurId] ON [FundingProposals] ([EntrepreneurId]);
+2026-05-10 17:51:57.424 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_LoginHistories_PsiId] ON [LoginHistories] ([PsiId]);
+2026-05-10 17:51:57.426 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_MaritalStatuses_MaritalStatusName] ON [MaritalStatuses] ([MaritalStatusName]);
+2026-05-10 17:51:57.428 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_Nationalities_NationalityName] ON [Nationalities] ([NationalityName]);
+2026-05-10 17:51:57.430 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_ProjectStatuses_ProjectStatusName] ON [ProjectStatuses] ([ProjectStatusName]);
+2026-05-10 17:51:57.432 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_Provinces_ProvinceName] ON [Provinces] ([ProvinceName]);
+2026-05-10 17:51:57.433 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_Psis_Email] ON [Psis] ([Email]);
+2026-05-10 17:51:57.434 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_TrainerTrainingSessions_TrainerId_TrainingSessionId] ON [TrainerTrainingSessions] ([TrainerId], [TrainingSessionId]);
+2026-05-10 17:51:57.434 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_TrainerTrainingSessions_TrainingSessionId] ON [TrainerTrainingSessions] ([TrainingSessionId]);
+2026-05-10 17:51:57.435 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_TrainerWorkshopSessions_TrainerId_WorkshopSessionId] ON [TrainerWorkshopSessions] ([TrainerId], [WorkshopSessionId]);
+2026-05-10 17:51:57.435 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_TrainerWorkshopSessions_WorkshopSessionId] ON [TrainerWorkshopSessions] ([WorkshopSessionId]);
+2026-05-10 17:51:57.437 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_TrainingModes_TrainingModeName] ON [TrainingModes] ([TrainingModeName]);
+2026-05-10 17:51:57.438 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_TrainingModules_TrainingStatusId] ON [TrainingModules] ([TrainingStatusId]);
+2026-05-10 17:51:57.438 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_TrainingModules_TrainingTitle] ON [TrainingModules] ([TrainingTitle]);
+2026-05-10 17:51:57.439 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_TrainingSessionAttendances_EntrepreneurId_TrainingSessionId] ON [TrainingSessionAttendances] ([EntrepreneurId], [TrainingSessionId]);
+2026-05-10 17:51:57.440 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_TrainingSessions_TrainingModuleId] ON [TrainingSessions] ([TrainingModuleId]);
+2026-05-10 17:51:57.442 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_TrainingStatuses_TrainingStatusName] ON [TrainingStatuses] ([TrainingStatusName]);
+2026-05-10 17:51:57.444 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_WorkshopModes_WorkshopModeName] ON [WorkshopModes] ([WorkshopModeName]);
+2026-05-10 17:51:57.444 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Workshops_WorkshopStatusId] ON [Workshops] ([WorkshopStatusId]);
+2026-05-10 17:51:57.445 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_Workshops_WorkshopTitle] ON [Workshops] ([WorkshopTitle]);
+2026-05-10 17:51:57.446 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_WorkshopSessionAttendances_EntrepreneurId_WorkshopSessionId] ON [WorkshopSessionAttendances] ([EntrepreneurId], [WorkshopSessionId]);
+2026-05-10 17:51:57.446 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_WorkshopSessions_WorkshopId] ON [WorkshopSessions] ([WorkshopId]);
+2026-05-10 17:51:57.449 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [IX_WorkshopStatuses_WorkshopStatusName] ON [WorkshopStatuses] ([WorkshopStatusName]);
+2026-05-10 17:51:57.450 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20260510165154_AddUniqueConstraintToEmail', N'9.0.0');
+2026-05-10 17:51:57.458 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_releaseapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session';
+SELECT @result
+2026-05-10 17:53:08.142 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLatitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:53:08.159 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLongitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:53:08.159 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLatitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:53:08.159 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLongitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:53:08.382 +01:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-10 17:53:08.386 +01:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-10 17:53:08.399 +01:00 [INF] Executed DbCommand (11ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2026-05-10 17:53:08.422 +01:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2026-05-10 17:53:08.430 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-10 17:53:08.432 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-10 17:53:08.437 +01:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-05-10 17:53:08.441 +01:00 [INF] No migrations were applied. The database is already up to date.
+2026-05-10 17:53:08.449 +01:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_releaseapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session';
+SELECT @result
+2026-05-10 17:53:08.470 +01:00 [INF] Executed DbCommand (20ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+                INSERT INTO BusinessSectors (SectorId, SectorName, CreatedAt)
+                VALUES
+                (NEWID(), 'Agriculture, sylviculture et pêche', GETUTCDATE()),
+                (NEWID(), 'Activités extractives', GETUTCDATE()),
+                (NEWID(), 'Activités de fabrication', GETUTCDATE()),
+                (NEWID(), 'Activités des organisations et organismes extra-territoriaux', GETUTCDATE()),
+                (NEWID(), 'Production et distribution d’électricité, de gaz, de vapeur et climatisation', GETUTCDATE()),
+                (NEWID(), 'Distribution d’eau; réseau d’assainissement; gestion des déchets et activités de remise en état', GETUTCDATE()),
+                (NEWID(), 'Construction', GETUTCDATE()),
+                (NEWID(), 'Commerce de gros et de détail, réparations de véhicules automobiles et de motocycles', GETUTCDATE()),
+                (NEWID(), 'Transport et entreposage', GETUTCDATE()),
+                (NEWID(), 'Activités d’hébergement et de restauration', GETUTCDATE()),
+                (NEWID(), 'Information et communication', GETUTCDATE()),
+                (NEWID(), 'Activités financières et d’assurances', GETUTCDATE()),
+                (NEWID(), 'Activités immobilières', GETUTCDATE()),
+                (NEWID(), 'Activités professionnelles, scientifiques et techniques', GETUTCDATE()),
+                (NEWID(), 'Activités de services administratifs et d’appui', GETUTCDATE()),
+                (NEWID(), 'Administration publique et défense; sécurité sociale obligatoire', GETUTCDATE()),
+                (NEWID(), 'Éducation', GETUTCDATE()),
+                (NEWID(), 'Santé et activités d’action sociale', GETUTCDATE()),
+                (NEWID(), 'Arts, spectacles et loisirs', GETUTCDATE()),
+                (NEWID(), 'Autres activités de services', GETUTCDATE()),
+                (NEWID(), 'Activités des ménages privés employant du personnel domestique; activités non différenciées de production de biens et de services des ménages privés pour usage propre', GETUTCDATE()),
+                (NEWID(), 'Activités des organisations et organismes extra-territoriaux', GETUTCDATE());
+2026-05-10 17:57:25.405 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLatitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:57:25.421 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLongitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:57:25.421 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLatitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:57:25.421 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLongitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 17:57:25.649 +01:00 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-10 17:57:25.653 +01:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-10 17:57:25.667 +01:00 [INF] Executed DbCommand (13ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2026-05-10 17:57:25.690 +01:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2026-05-10 17:57:25.698 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-10 17:57:25.700 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-10 17:57:25.705 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-05-10 17:57:25.709 +01:00 [INF] No migrations were applied. The database is already up to date.
+2026-05-10 17:57:25.716 +01:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_releaseapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session';
+SELECT @result
+2026-05-10 17:57:25.727 +01:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+                INSERT INTO BusinessSectors (SectorId, SectorName, CreatedAt)
+                VALUES
+                (NEWID(), 'Agriculture, sylviculture et pêche', GETUTCDATE()),
+                (NEWID(), 'Activités extractives', GETUTCDATE()),
+                (NEWID(), 'Activités de fabrication', GETUTCDATE()),
+                (NEWID(), 'Activités des organisations et organismes extra-territoriaux', GETUTCDATE()),
+                (NEWID(), 'Production et distribution d’électricité, de gaz, de vapeur et climatisation', GETUTCDATE()),
+                (NEWID(), 'Distribution d’eau; réseau d’assainissement; gestion des déchets et activités de remise en état', GETUTCDATE()),
+                (NEWID(), 'Construction', GETUTCDATE()),
+                (NEWID(), 'Commerce de gros et de détail, réparations de véhicules automobiles et de motocycles', GETUTCDATE()),
+                (NEWID(), 'Transport et entreposage', GETUTCDATE()),
+                (NEWID(), 'Activités d’hébergement et de restauration', GETUTCDATE()),
+                (NEWID(), 'Information et communication', GETUTCDATE()),
+                (NEWID(), 'Activités financières et d’assurances', GETUTCDATE()),
+                (NEWID(), 'Activités immobilières', GETUTCDATE()),
+                (NEWID(), 'Activités professionnelles, scientifiques et techniques', GETUTCDATE()),
+                (NEWID(), 'Activités de services administratifs et d’appui', GETUTCDATE()),
+                (NEWID(), 'Administration publique et défense; sécurité sociale obligatoire', GETUTCDATE()),
+                (NEWID(), 'Éducation', GETUTCDATE()),
+                (NEWID(), 'Santé et activités d’action sociale', GETUTCDATE()),
+                (NEWID(), 'Arts, spectacles et loisirs', GETUTCDATE()),
+                (NEWID(), 'Autres activités de services', GETUTCDATE()),
+                (NEWID(), 'Activités des ménages privés employant du personnel domestique; activités non différenciées de production de biens et de services des ménages privés pour usage propre', GETUTCDATE()),
+                (NEWID(), 'Activités des organisations et organismes extra-territoriaux', GETUTCDATE());
+2026-05-10 17:57:25.759 +01:00 [INF] User profile is available. Using '/Users/equitybank/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+2026-05-10 17:57:25.780 +01:00 [INF] Now listening on: http://localhost:8586
+2026-05-10 17:57:25.781 +01:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-10 17:57:25.781 +01:00 [INF] Hosting environment: Development
+2026-05-10 17:57:25.781 +01:00 [INF] Content root path: /Users/equitybank/Documents/Projet/Youth/YoungFormService
+2026-05-10 17:57:34.438 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/index.html - null null
+2026-05-10 17:57:34.490 +01:00 [INF] HTTP GET /swagger/index.html responded 200 in 41.6268 ms
+2026-05-10 17:57:34.494 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/index.html - 200 null text/html;charset=utf-8 56.7815ms
+2026-05-10 17:57:34.496 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/index.js - null null
+2026-05-10 17:57:34.499 +01:00 [INF] HTTP GET /swagger/index.js responded 200 in 2.5550 ms
+2026-05-10 17:57:34.500 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/index.js - 200 null application/javascript;charset=utf-8 3.295ms
+2026-05-10 17:57:34.559 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/v1/swagger.json - null null
+2026-05-10 17:57:34.612 +01:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 53.2284 ms
+2026-05-10 17:57:34.612 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 53.5151ms
+2026-05-10 17:59:40.494 +01:00 [INF] Request starting HTTP/1.1 POST http://localhost:8586/api/authentication/register - application/json 144
+2026-05-10 17:59:40.497 +01:00 [WRN] Failed to determine the https port for redirect.
+2026-05-10 17:59:40.498 +01:00 [INF] CORS policy execution successful.
+2026-05-10 17:59:40.521 +01:00 [INF] Executing endpoint 'AuthenticationController.Register (EquityYouthApp)'
+2026-05-10 17:59:40.533 +01:00 [INF] Route matched with {action = "Register", controller = "Authentication"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(RegisterDto) on controller AuthenticationController (EquityYouthApp).
+2026-05-10 17:59:40.555 +01:00 [INF] Executing BadRequestObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ValidationProblemDetails'.
+2026-05-10 17:59:40.568 +01:00 [INF] Executed action AuthenticationController.Register (EquityYouthApp) in 34.0679ms
+2026-05-10 17:59:40.568 +01:00 [INF] Executed endpoint 'AuthenticationController.Register (EquityYouthApp)'
+2026-05-10 17:59:40.568 +01:00 [INF] HTTP POST /api/authentication/register responded 400 in 71.8213 ms
+2026-05-10 17:59:40.568 +01:00 [INF] Request finished HTTP/1.1 POST http://localhost:8586/api/authentication/register - 400 null application/problem+json; charset=utf-8 74.8355ms
+2026-05-10 18:03:42.767 +01:00 [INF] Request starting HTTP/1.1 POST http://localhost:8586/api/authentication/register - application/json 145
+2026-05-10 18:03:42.779 +01:00 [INF] CORS policy execution successful.
+2026-05-10 18:03:42.781 +01:00 [INF] Executing endpoint 'AuthenticationController.Register (EquityYouthApp)'
+2026-05-10 18:03:42.782 +01:00 [INF] Route matched with {action = "Register", controller = "Authentication"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(RegisterDto) on controller AuthenticationController (EquityYouthApp).
+2026-05-10 18:03:42.943 +01:00 [INF] Executed DbCommand (34ms) [Parameters=[@__form_Email_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Psis] AS [p]
+        WHERE [p].[Email] = @__form_Email_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-05-10 18:03:43.063 +01:00 [INF] Executed DbCommand (37ms) [Parameters=[@p0='?' (DbType = DateTime2), @p1='?' (Size = 450), @p2='?' (DbType = Int32), @p3='?' (DbType = Boolean), @p4='?' (DbType = DateTime2), @p5='?' (Size = 4000), @p6='?' (Size = 4000), @p7='?' (DbType = DateTime2), @p8='?' (Size = 4000), @p9='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Psis] ([CreatedAt], [Email], [FailedLoginAttempts], [IsPasswordActive], [LockoutEnd], [Password], [PasswordResetToken], [PasswordResetTokenExpireAt], [PsiName], [UpdatedAt])
+OUTPUT INSERTED.[PsiId]
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9);
+2026-05-10 18:03:43.078 +01:00 [INF] Start processing HTTP request POST https://cdho-brokuat2.cd.ebsafrica.com:44553/api/notifications/template
+2026-05-10 18:03:43.079 +01:00 [INF] Sending HTTP request POST https://cdho-brokuat2.cd.ebsafrica.com:44553/api/notifications/template
+2026-05-10 18:03:43.418 +01:00 [ERR] HTTP error calling NotificationService
+System.Net.Http.HttpRequestException: nodename nor servname provided, or not known (cdho-brokuat2.cd.ebsafrica.com:44553)
+ ---> System.Net.Sockets.SocketException (0xFFFDFFFF): nodename nor servname provided, or not known
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EquityYouthApp.Services.NotificationService.SendAsync(String recipient, String content, String language, String templateCode, String token) in /Users/equitybank/Documents/Projet/Youth/YoungFormService/Services/NotificationService.cs:line 56
+2026-05-10 18:03:43.426 +01:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType2`1[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-10 18:03:43.429 +01:00 [INF] Executed action AuthenticationController.Register (EquityYouthApp) in 646.8659ms
+2026-05-10 18:03:43.429 +01:00 [INF] Executed endpoint 'AuthenticationController.Register (EquityYouthApp)'
+2026-05-10 18:03:43.429 +01:00 [INF] HTTP POST /api/authentication/register responded 200 in 651.9151 ms
+2026-05-10 18:03:43.430 +01:00 [INF] Request finished HTTP/1.1 POST http://localhost:8586/api/authentication/register - 200 null application/json; charset=utf-8 663.7127ms
+2026-05-10 18:11:30.914 +01:00 [INF] Application is shutting down...
+2026-05-10 18:15:19.416 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLatitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 18:15:19.434 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLongitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 18:15:19.434 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLatitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 18:15:19.434 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLongitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 18:15:22.790 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLatitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 18:15:22.808 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLongitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 18:15:22.808 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLatitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 18:15:22.808 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLongitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 18:15:23.042 +01:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-10 18:15:23.045 +01:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-10 18:15:23.054 +01:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2026-05-10 18:15:23.075 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2026-05-10 18:15:23.080 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-10 18:15:23.082 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-10 18:15:23.084 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-05-10 18:15:23.088 +01:00 [INF] Applying migration '20260510171519_AddUniqueConstrainToEmai'.
+2026-05-10 18:15:23.106 +01:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20260510171519_AddUniqueConstrainToEmai', N'9.0.0');
+2026-05-10 18:15:23.114 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_releaseapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session';
+SELECT @result
+2026-05-10 18:15:44.923 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLatitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 18:15:44.940 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLongitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 18:15:44.940 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLatitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 18:15:44.940 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLongitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 18:15:45.178 +01:00 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-10 18:15:45.182 +01:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-10 18:15:45.198 +01:00 [INF] Executed DbCommand (15ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2026-05-10 18:15:45.221 +01:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2026-05-10 18:15:45.230 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-10 18:15:45.232 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-10 18:15:45.236 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-05-10 18:15:45.240 +01:00 [INF] No migrations were applied. The database is already up to date.
+2026-05-10 18:15:45.245 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_releaseapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session';
+SELECT @result
+2026-05-10 18:15:45.264 +01:00 [INF] Executed DbCommand (18ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+                INSERT INTO BusinessSectors (SectorId, SectorName, CreatedAt)
+                VALUES
+                (NEWID(), 'Agriculture, sylviculture et pêche', GETUTCDATE()),
+                (NEWID(), 'Activités extractives', GETUTCDATE()),
+                (NEWID(), 'Activités de fabrication', GETUTCDATE()),
+                (NEWID(), 'Activités des organisations et organismes extra-territoriaux', GETUTCDATE()),
+                (NEWID(), 'Production et distribution d’électricité, de gaz, de vapeur et climatisation', GETUTCDATE()),
+                (NEWID(), 'Distribution d’eau; réseau d’assainissement; gestion des déchets et activités de remise en état', GETUTCDATE()),
+                (NEWID(), 'Construction', GETUTCDATE()),
+                (NEWID(), 'Commerce de gros et de détail, réparations de véhicules automobiles et de motocycles', GETUTCDATE()),
+                (NEWID(), 'Transport et entreposage', GETUTCDATE()),
+                (NEWID(), 'Activités d’hébergement et de restauration', GETUTCDATE()),
+                (NEWID(), 'Information et communication', GETUTCDATE()),
+                (NEWID(), 'Activités financières et d’assurances', GETUTCDATE()),
+                (NEWID(), 'Activités immobilières', GETUTCDATE()),
+                (NEWID(), 'Activités professionnelles, scientifiques et techniques', GETUTCDATE()),
+                (NEWID(), 'Activités de services administratifs et d’appui', GETUTCDATE()),
+                (NEWID(), 'Administration publique et défense; sécurité sociale obligatoire', GETUTCDATE()),
+                (NEWID(), 'Éducation', GETUTCDATE()),
+                (NEWID(), 'Santé et activités d’action sociale', GETUTCDATE()),
+                (NEWID(), 'Arts, spectacles et loisirs', GETUTCDATE()),
+                (NEWID(), 'Autres activités de services', GETUTCDATE()),
+                (NEWID(), 'Activités des ménages privés employant du personnel domestique; activités non différenciées de production de biens et de services des ménages privés pour usage propre', GETUTCDATE()),
+                (NEWID(), 'Activités des organisations et organismes extra-territoriaux', GETUTCDATE());
+2026-05-10 18:15:45.296 +01:00 [INF] User profile is available. Using '/Users/equitybank/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+2026-05-10 18:15:45.318 +01:00 [INF] Now listening on: http://localhost:8586
+2026-05-10 18:15:45.319 +01:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-10 18:15:45.319 +01:00 [INF] Hosting environment: Development
+2026-05-10 18:15:45.319 +01:00 [INF] Content root path: /Users/equitybank/Documents/Projet/Youth/YoungFormService
+2026-05-10 18:15:49.893 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/index.html - null null
+2026-05-10 18:15:49.945 +01:00 [INF] HTTP GET /swagger/index.html responded 200 in 40.0946 ms
+2026-05-10 18:15:49.947 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/index.html - 200 null text/html;charset=utf-8 54.6363ms
+2026-05-10 18:15:49.959 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/index.js - null null
+2026-05-10 18:15:49.960 +01:00 [INF] HTTP GET /swagger/index.js responded 200 in 0.9623 ms
+2026-05-10 18:15:49.960 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/index.js - 200 null application/javascript;charset=utf-8 1.2263ms
+2026-05-10 18:15:50.043 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/v1/swagger.json - null null
+2026-05-10 18:15:50.102 +01:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 58.9994 ms
+2026-05-10 18:15:50.103 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 59.3632ms
+2026-05-10 18:16:06.179 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/api/authentication?pageNumber=1&pageSize=10 - null null
+2026-05-10 18:16:06.184 +01:00 [WRN] Failed to determine the https port for redirect.
+2026-05-10 18:16:06.206 +01:00 [INF] Executing endpoint 'AuthenticationController.GetAll (EquityYouthApp)'
+2026-05-10 18:16:06.216 +01:00 [INF] Route matched with {action = "GetAll", controller = "Authentication"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[Psi]]] GetAll(Int32, Int32) on controller AuthenticationController (EquityYouthApp).
+2026-05-10 18:16:06.340 +01:00 [INF] Executed DbCommand (15ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Psis] AS [p]
+2026-05-10 18:16:06.351 +01:00 [WRN] The query uses a row limiting operator ('Skip'/'Take') without an 'OrderBy' operator. This may lead to unpredictable results. If the 'Distinct' operator is used after 'OrderBy', then make sure to use the 'OrderBy' operator after 'Distinct' as the ordering would otherwise get erased.
+2026-05-10 18:16:06.351 +01:00 [WRN] The query uses a row limiting operator ('Skip'/'Take') without an 'OrderBy' operator. This may lead to unpredictable results. If the 'Distinct' operator is used after 'OrderBy', then make sure to use the 'OrderBy' operator after 'Distinct' as the ordering would otherwise get erased.
+2026-05-10 18:16:06.378 +01:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-05-10 18:16:06.428 +01:00 [INF] Executed DbCommand (40ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[PsiId], [p0].[CreatedAt], [p0].[Email], [p0].[FailedLoginAttempts], [p0].[IsPasswordActive], [p0].[LockoutEnd], [p0].[Password], [p0].[PasswordResetToken], [p0].[PasswordResetTokenExpireAt], [p0].[PsiName], [p0].[UpdatedAt], [l].[LoginHistoryId], [l].[CreatedAt], [l].[IpAddress], [l].[LoginAt], [l].[PsiId], [l].[UserAgent], [e].[EntrepreneurId], [e].[AddressEntrepreneur], [e].[CreatedAt], [e].[EducationId], [e].[EmailEntrepreneur], [e].[EmploymentStatusId], [e].[FirstName], [e].[GenderEntrepreneur], [e].[LastName], [e].[MaritalStatusId], [e].[NationalityId], [e].[PhoneNumber], [e].[ProvinceId], [e].[PsiId], [e].[SpouseId], [e].[UpdatedAt]
+FROM (
+    SELECT [p].[PsiId], [p].[CreatedAt], [p].[Email], [p].[FailedLoginAttempts], [p].[IsPasswordActive], [p].[LockoutEnd], [p].[Password], [p].[PasswordResetToken], [p].[PasswordResetTokenExpireAt], [p].[PsiName], [p].[UpdatedAt]
+    FROM [Psis] AS [p]
+    ORDER BY (SELECT 1)
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [p0]
+LEFT JOIN [LoginHistories] AS [l] ON [p0].[PsiId] = [l].[PsiId]
+LEFT JOIN [Entrepreneurs] AS [e] ON [p0].[PsiId] = [e].[PsiId]
+ORDER BY [p0].[PsiId], [l].[LoginHistoryId]
+2026-05-10 18:16:06.452 +01:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType5`5[[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Collections.Generic.List`1[[Psi, EquityYouthApp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-10 18:16:06.473 +01:00 [INF] Executed action AuthenticationController.GetAll (EquityYouthApp) in 255.8424ms
+2026-05-10 18:16:06.473 +01:00 [INF] Executed endpoint 'AuthenticationController.GetAll (EquityYouthApp)'
+2026-05-10 18:16:06.473 +01:00 [INF] HTTP GET /api/authentication responded 200 in 291.4553 ms
+2026-05-10 18:16:06.474 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/api/authentication?pageNumber=1&pageSize=10 - 200 null application/json; charset=utf-8 295.4547ms
+2026-05-10 18:22:38.690 +01:00 [INF] Application is shutting down...
+2026-05-10 18:22:43.572 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLatitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 18:22:43.588 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLongitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 18:22:43.588 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLatitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 18:22:43.588 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLongitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 18:22:43.815 +01:00 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-10 18:22:43.819 +01:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-10 18:22:43.834 +01:00 [INF] Executed DbCommand (14ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2026-05-10 18:22:43.857 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2026-05-10 18:22:43.865 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-10 18:22:43.867 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-10 18:22:43.870 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-05-10 18:22:43.875 +01:00 [INF] No migrations were applied. The database is already up to date.
+2026-05-10 18:22:43.881 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_releaseapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session';
+SELECT @result
+2026-05-10 18:22:43.891 +01:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+                INSERT INTO BusinessSectors (SectorId, SectorName, CreatedAt)
+                VALUES
+                (NEWID(), 'Agriculture, sylviculture et pêche', GETUTCDATE()),
+                (NEWID(), 'Activités extractives', GETUTCDATE()),
+                (NEWID(), 'Activités de fabrication', GETUTCDATE()),
+                (NEWID(), 'Activités des organisations et organismes extra-territoriaux', GETUTCDATE()),
+                (NEWID(), 'Production et distribution d’électricité, de gaz, de vapeur et climatisation', GETUTCDATE()),
+                (NEWID(), 'Distribution d’eau; réseau d’assainissement; gestion des déchets et activités de remise en état', GETUTCDATE()),
+                (NEWID(), 'Construction', GETUTCDATE()),
+                (NEWID(), 'Commerce de gros et de détail, réparations de véhicules automobiles et de motocycles', GETUTCDATE()),
+                (NEWID(), 'Transport et entreposage', GETUTCDATE()),
+                (NEWID(), 'Activités d’hébergement et de restauration', GETUTCDATE()),
+                (NEWID(), 'Information et communication', GETUTCDATE()),
+                (NEWID(), 'Activités financières et d’assurances', GETUTCDATE()),
+                (NEWID(), 'Activités immobilières', GETUTCDATE()),
+                (NEWID(), 'Activités professionnelles, scientifiques et techniques', GETUTCDATE()),
+                (NEWID(), 'Activités de services administratifs et d’appui', GETUTCDATE()),
+                (NEWID(), 'Administration publique et défense; sécurité sociale obligatoire', GETUTCDATE()),
+                (NEWID(), 'Éducation', GETUTCDATE()),
+                (NEWID(), 'Santé et activités d’action sociale', GETUTCDATE()),
+                (NEWID(), 'Arts, spectacles et loisirs', GETUTCDATE()),
+                (NEWID(), 'Autres activités de services', GETUTCDATE()),
+                (NEWID(), 'Activités des ménages privés employant du personnel domestique; activités non différenciées de production de biens et de services des ménages privés pour usage propre', GETUTCDATE()),
+                (NEWID(), 'Activités des organisations et organismes extra-territoriaux', GETUTCDATE());
+2026-05-10 18:22:43.919 +01:00 [INF] User profile is available. Using '/Users/equitybank/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+2026-05-10 18:22:43.936 +01:00 [INF] Now listening on: http://localhost:8586
+2026-05-10 18:22:43.937 +01:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-10 18:22:43.937 +01:00 [INF] Hosting environment: Development
+2026-05-10 18:22:43.937 +01:00 [INF] Content root path: /Users/equitybank/Documents/Projet/Youth/YoungFormService
+2026-05-10 18:23:51.587 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/api/provinces - null null
+2026-05-10 18:23:51.611 +01:00 [WRN] Failed to determine the https port for redirect.
+2026-05-10 18:23:51.626 +01:00 [INF] Executing endpoint 'ProvinceController.GetAll (EquityYouthApp)'
+2026-05-10 18:23:51.630 +01:00 [INF] Route matched with {action = "GetAll", controller = "Province"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetAll() on controller ProvinceController (EquityYouthApp).
+2026-05-10 18:23:51.776 +01:00 [INF] Executed DbCommand (31ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[ProvinceId], [p].[ProvinceName], (
+    SELECT COUNT(*)
+    FROM [Cities] AS [c]
+    WHERE [p].[ProvinceId] = [c].[ProvinceId]) AS [CityCount]
+FROM [Provinces] AS [p]
+2026-05-10 18:23:51.778 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[<>f__AnonymousType68`3[[System.Guid, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], EquityYouthApp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-05-10 18:23:51.805 +01:00 [INF] Executed action ProvinceController.GetAll (EquityYouthApp) in 173.2067ms
+2026-05-10 18:23:51.805 +01:00 [INF] Executed endpoint 'ProvinceController.GetAll (EquityYouthApp)'
+2026-05-10 18:23:51.806 +01:00 [INF] HTTP GET /api/provinces responded 200 in 203.4118 ms
+2026-05-10 18:23:51.808 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/api/provinces - 200 null application/json; charset=utf-8 224.1857ms
+2026-05-10 18:24:23.007 +01:00 [INF] Request starting HTTP/1.1 POST http://localhost:8586/api/cities - application/json 84
+2026-05-10 18:24:23.018 +01:00 [INF] CORS policy execution successful.
+2026-05-10 18:24:23.020 +01:00 [INF] Executing endpoint 'CityController.Create (EquityYouthApp)'
+2026-05-10 18:24:23.026 +01:00 [INF] Route matched with {action = "Create", controller = "City"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Create(EquityYouthApp.DTOs.CityFromDto) on controller CityController (EquityYouthApp).
+2026-05-10 18:24:23.109 +01:00 [INF] Executed DbCommand (22ms) [Parameters=[@__p_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [p].[ProvinceId], [p].[CreatedAt], [p].[ProvinceName], [p].[UpdatedAt]
+FROM [Provinces] AS [p]
+WHERE [p].[ProvinceId] = @__p_0
+2026-05-10 18:24:23.140 +01:00 [INF] Executed DbCommand (11ms) [Parameters=[@__dto_cityName_0='?' (Size = 50), @__dto_provinceId_1='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Cities] AS [c]
+        WHERE [c].[CityName] = @__dto_cityName_0 AND [c].[ProvinceId] = @__dto_provinceId_1) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-05-10 18:24:23.196 +01:00 [INF] Executed DbCommand (25ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (Size = 50), @p2='?' (DbType = DateTime2), @p3='?' (DbType = Guid), @p4='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Cities] ([CityId], [CityName], [CreatedAt], [ProvinceId], [UpdatedAt])
+VALUES (@p0, @p1, @p2, @p3, @p4);
+2026-05-10 18:24:23.199 +01:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType10`2[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Guid, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-10 18:24:23.200 +01:00 [INF] Executed action CityController.Create (EquityYouthApp) in 173.8874ms
+2026-05-10 18:24:23.200 +01:00 [INF] Executed endpoint 'CityController.Create (EquityYouthApp)'
+2026-05-10 18:24:23.200 +01:00 [INF] HTTP POST /api/cities responded 200 in 183.1690 ms
+2026-05-10 18:24:23.200 +01:00 [INF] Request finished HTTP/1.1 POST http://localhost:8586/api/cities - 200 null application/json; charset=utf-8 192.9989ms
+2026-05-10 18:24:47.867 +01:00 [INF] Request starting HTTP/1.1 POST http://localhost:8586/api/entrepreneurs - application/json 1190
+2026-05-10 18:24:47.869 +01:00 [INF] CORS policy execution successful.
+2026-05-10 18:24:47.871 +01:00 [INF] Executing endpoint 'EntrepreneurController.RegisterMultiple (EquityYouthApp)'
+2026-05-10 18:24:47.877 +01:00 [INF] Route matched with {action = "RegisterMultiple", controller = "Entrepreneur"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] RegisterMultiple(EquityYouthApp.DTOs.MultiRegistrationFormDto) on controller EntrepreneurController (EquityYouthApp).
+2026-05-10 18:24:47.910 +01:00 [INF] Executing BadRequestObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ValidationProblemDetails'.
+2026-05-10 18:24:47.922 +01:00 [INF] Executed action EntrepreneurController.RegisterMultiple (EquityYouthApp) in 44.036ms
+2026-05-10 18:24:47.922 +01:00 [INF] Executed endpoint 'EntrepreneurController.RegisterMultiple (EquityYouthApp)'
+2026-05-10 18:24:47.922 +01:00 [INF] HTTP POST /api/entrepreneurs responded 400 in 53.6494 ms
+2026-05-10 18:24:47.922 +01:00 [INF] Request finished HTTP/1.1 POST http://localhost:8586/api/entrepreneurs - 400 null application/problem+json; charset=utf-8 54.8053ms
+2026-05-10 18:30:13.009 +01:00 [INF] Application is shutting down...
+2026-05-10 18:30:18.104 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLatitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 18:30:18.121 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLongitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 18:30:18.121 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLatitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 18:30:18.121 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLongitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 18:30:18.353 +01:00 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-10 18:30:18.357 +01:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-10 18:30:18.371 +01:00 [INF] Executed DbCommand (13ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2026-05-10 18:30:18.394 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2026-05-10 18:30:18.402 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-10 18:30:18.404 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-10 18:30:18.408 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-05-10 18:30:18.412 +01:00 [INF] No migrations were applied. The database is already up to date.
+2026-05-10 18:30:18.418 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_releaseapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session';
+SELECT @result
+2026-05-10 18:30:18.431 +01:00 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+                INSERT INTO BusinessSectors (SectorId, SectorName, CreatedAt)
+                VALUES
+                (NEWID(), 'Agriculture, sylviculture et pêche', GETUTCDATE()),
+                (NEWID(), 'Activités extractives', GETUTCDATE()),
+                (NEWID(), 'Activités de fabrication', GETUTCDATE()),
+                (NEWID(), 'Activités des organisations et organismes extra-territoriaux', GETUTCDATE()),
+                (NEWID(), 'Production et distribution d’électricité, de gaz, de vapeur et climatisation', GETUTCDATE()),
+                (NEWID(), 'Distribution d’eau; réseau d’assainissement; gestion des déchets et activités de remise en état', GETUTCDATE()),
+                (NEWID(), 'Construction', GETUTCDATE()),
+                (NEWID(), 'Commerce de gros et de détail, réparations de véhicules automobiles et de motocycles', GETUTCDATE()),
+                (NEWID(), 'Transport et entreposage', GETUTCDATE()),
+                (NEWID(), 'Activités d’hébergement et de restauration', GETUTCDATE()),
+                (NEWID(), 'Information et communication', GETUTCDATE()),
+                (NEWID(), 'Activités financières et d’assurances', GETUTCDATE()),
+                (NEWID(), 'Activités immobilières', GETUTCDATE()),
+                (NEWID(), 'Activités professionnelles, scientifiques et techniques', GETUTCDATE()),
+                (NEWID(), 'Activités de services administratifs et d’appui', GETUTCDATE()),
+                (NEWID(), 'Administration publique et défense; sécurité sociale obligatoire', GETUTCDATE()),
+                (NEWID(), 'Éducation', GETUTCDATE()),
+                (NEWID(), 'Santé et activités d’action sociale', GETUTCDATE()),
+                (NEWID(), 'Arts, spectacles et loisirs', GETUTCDATE()),
+                (NEWID(), 'Autres activités de services', GETUTCDATE()),
+                (NEWID(), 'Activités des ménages privés employant du personnel domestique; activités non différenciées de production de biens et de services des ménages privés pour usage propre', GETUTCDATE()),
+                (NEWID(), 'Activités des organisations et organismes extra-territoriaux', GETUTCDATE());
+2026-05-10 18:30:18.460 +01:00 [INF] User profile is available. Using '/Users/equitybank/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+2026-05-10 18:30:18.479 +01:00 [INF] Now listening on: http://localhost:8586
+2026-05-10 18:30:18.480 +01:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-10 18:30:18.480 +01:00 [INF] Hosting environment: Development
+2026-05-10 18:30:18.480 +01:00 [INF] Content root path: /Users/equitybank/Documents/Projet/Youth/YoungFormService
+2026-05-10 18:30:32.245 +01:00 [INF] Request starting HTTP/1.1 POST http://localhost:8586/api/entrepreneurs - application/json 1190
+2026-05-10 18:30:32.266 +01:00 [WRN] Failed to determine the https port for redirect.
+2026-05-10 18:30:32.266 +01:00 [INF] CORS policy execution successful.
+2026-05-10 18:30:32.278 +01:00 [INF] Executing endpoint 'EntrepreneurController.RegisterMultiple (EquityYouthApp)'
+2026-05-10 18:30:32.285 +01:00 [INF] Route matched with {action = "RegisterMultiple", controller = "Entrepreneur"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] RegisterMultiple(EquityYouthApp.DTOs.MultiRegistrationFormDto) on controller EntrepreneurController (EquityYouthApp).
+2026-05-10 18:30:32.445 +01:00 [INF] Executed DbCommand (25ms) [Parameters=[@__item_companyName_0='?' (Size = 100)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Companies] AS [c]
+        WHERE [c].[CompanyName] = @__item_companyName_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-05-10 18:30:32.459 +01:00 [INF] Executed DbCommand (12ms) [Parameters=[@__item_sector_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [BusinessSectors] AS [b]
+        WHERE [b].[SectorId] = @__item_sector_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-05-10 18:30:32.465 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[System.Object, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-10 18:30:32.474 +01:00 [INF] Executed action EntrepreneurController.RegisterMultiple (EquityYouthApp) in 188.1249ms
+2026-05-10 18:30:32.475 +01:00 [INF] Executed endpoint 'EntrepreneurController.RegisterMultiple (EquityYouthApp)'
+2026-05-10 18:30:32.476 +01:00 [INF] HTTP POST /api/entrepreneurs responded 200 in 216.8821 ms
+2026-05-10 18:30:32.479 +01:00 [INF] Request finished HTTP/1.1 POST http://localhost:8586/api/entrepreneurs - 200 null application/json; charset=utf-8 234.565ms
+2026-05-10 18:30:47.827 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/api/business-sectors - null null
+2026-05-10 18:30:47.840 +01:00 [INF] Executing endpoint 'BusinessSectorController.GetAll (EquityYouthApp)'
+2026-05-10 18:30:47.842 +01:00 [INF] Route matched with {action = "GetAll", controller = "BusinessSector"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetAll() on controller BusinessSectorController (EquityYouthApp).
+2026-05-10 18:30:47.920 +01:00 [INF] Executed DbCommand (17ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [b].[SectorId], [b].[SectorName], (
+    SELECT COUNT(*)
+    FROM [Companies] AS [c]
+    WHERE [b].[SectorId] = [c].[SectorId]) AS [CompanyCount]
+FROM [BusinessSectors] AS [b]
+2026-05-10 18:30:47.922 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[<>f__AnonymousType7`3[[System.Guid, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], EquityYouthApp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-05-10 18:30:47.926 +01:00 [INF] Executed action BusinessSectorController.GetAll (EquityYouthApp) in 83.3447ms
+2026-05-10 18:30:47.926 +01:00 [INF] Executed endpoint 'BusinessSectorController.GetAll (EquityYouthApp)'
+2026-05-10 18:30:47.926 +01:00 [INF] HTTP GET /api/business-sectors responded 200 in 91.1969 ms
+2026-05-10 18:30:47.926 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/api/business-sectors - 200 null application/json; charset=utf-8 98.8206ms
+2026-05-10 18:31:07.264 +01:00 [INF] Request starting HTTP/1.1 POST http://localhost:8586/api/entrepreneurs - application/json 1190
+2026-05-10 18:31:07.266 +01:00 [INF] CORS policy execution successful.
+2026-05-10 18:31:07.269 +01:00 [INF] Executing endpoint 'EntrepreneurController.RegisterMultiple (EquityYouthApp)'
+2026-05-10 18:31:07.269 +01:00 [INF] Route matched with {action = "RegisterMultiple", controller = "Entrepreneur"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] RegisterMultiple(EquityYouthApp.DTOs.MultiRegistrationFormDto) on controller EntrepreneurController (EquityYouthApp).
+2026-05-10 18:31:07.285 +01:00 [INF] Executed DbCommand (6ms) [Parameters=[@__item_companyName_0='?' (Size = 100)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Companies] AS [c]
+        WHERE [c].[CompanyName] = @__item_companyName_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-05-10 18:31:07.289 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[@__item_sector_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [BusinessSectors] AS [b]
+        WHERE [b].[SectorId] = @__item_sector_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-05-10 18:31:07.312 +01:00 [INF] Executed DbCommand (18ms) [Parameters=[@__item_cityOfEstablishment_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Cities] AS [c]
+        WHERE [c].[CityId] = @__item_cityOfEstablishment_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-05-10 18:31:07.322 +01:00 [INF] Executed DbCommand (5ms) [Parameters=[@__item_responsible_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Psis] AS [p]
+        WHERE [p].[PsiId] = @__item_responsible_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-05-10 18:31:07.336 +01:00 [INF] Executed DbCommand (9ms) [Parameters=[@__item_companyType_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [CompanyTypes] AS [c]
+        WHERE [c].[CompanyTypeId] = @__item_companyType_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-05-10 18:31:07.425 +01:00 [INF] Start processing HTTP request POST https://cdho-brokuat2.cd.ebsafrica.com:44553/api/notifications/template
+2026-05-10 18:31:07.426 +01:00 [INF] Sending HTTP request POST https://cdho-brokuat2.cd.ebsafrica.com:44553/api/notifications/template
+2026-05-10 18:31:07.730 +01:00 [ERR] HTTP error calling NotificationService
+System.Net.Http.HttpRequestException: nodename nor servname provided, or not known (cdho-brokuat2.cd.ebsafrica.com:44553)
+ ---> System.Net.Sockets.SocketException (0xFFFDFFFF): nodename nor servname provided, or not known
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EquityYouthApp.Services.NotificationService.SendAsync(String recipient, String content, String language, String templateCode, String token) in /Users/equitybank/Documents/Projet/Youth/YoungFormService/Services/NotificationService.cs:line 56
+2026-05-10 18:31:07.805 +01:00 [INF] Executed DbCommand (40ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (Size = 100), @p2='?' (DbType = DateTime2), @p3='?' (DbType = Guid), @p4='?' (Size = 250), @p5='?' (DbType = Guid), @p6='?' (Size = 15), @p7='?' (Size = 1), @p8='?' (Size = 15), @p9='?' (DbType = Guid), @p10='?' (DbType = Guid), @p11='?' (Size = 4000), @p12='?' (DbType = Guid), @p13='?' (DbType = Int32), @p14='?' (DbType = Guid), @p15='?' (DbType = DateTime2), @p16='?' (DbType = Guid), @p17='?' (Size = 50), @p18='?' (DbType = Date), @p19='?' (Size = 100), @p20='?' (DbType = Guid), @p21='?' (Size = 100), @p22='?' (DbType = Guid), @p23='?' (DbType = DateTime2), @p24='?' (DbType = Int16), @p25='?' (DbType = Guid), @p26='?' (DbType = Guid), @p27='?' (DbType = DateTime2), @p28='?' (DbType = Int16), @p29='?' (DbType = Guid), @p30='?' (DbType = Guid), @p31='?' (DbType = DateTime2), @p32='?' (DbType = Boolean), @p33='?' (DbType = DateTime2), @p34='?' (DbType = Guid), @p35='?' (DbType = DateTime2), @p36='?' (DbType = Guid), @p37='?' (Size = 250), @p38='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p39='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p40='?' (DbType = DateTime2), @p41='?' (DbType = Guid), @p42='?' (DbType = Guid), @p43='?' (Size = 250), @p44='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p45='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p46='?' (DbType = DateTime2), @p47='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET NOCOUNT ON;
+INSERT INTO [Entrepreneurs] ([EntrepreneurId], [AddressEntrepreneur], [CreatedAt], [EducationId], [EmailEntrepreneur], [EmploymentStatusId], [FirstName], [GenderEntrepreneur], [LastName], [MaritalStatusId], [NationalityId], [PhoneNumber], [ProvinceId], [PsiId], [SpouseId], [UpdatedAt])
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15);
+INSERT INTO [Companies] ([CompanyId], [AddressReference], [AddressUpdatedAt], [BusinessActivity], [CityOfEstablishmentId], [CompanyName], [CompanyTypeId], [CreatedAt], [EmployeeCount], [EntrepreneurId], [SectorId], [UpdatedAt], [YearOfCreation])
+VALUES (@p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25, @p26, @p27, @p28);
+INSERT INTO [EntrepreneurEntrepreneurStatuses] ([EntrepreneurId], [EntrepreneurStatusId], [AssignedAt], [IsActive], [UpdatedAt])
+VALUES (@p29, @p30, @p31, @p32, @p33);
+INSERT INTO [EntrepreneurLocations] ([EntrepreneurLocationId], [CreatedAt], [EntrepreneurId], [EntrepreneurLocationAddress], [EntrepreneurLocationLatitude], [EntrepreneurLocationLongitude], [UpdatedAt])
+VALUES (@p34, @p35, @p36, @p37, @p38, @p39, @p40);
+INSERT INTO [CompanyLocation] ([CompanyLocationId], [CompanyId], [CompanyLocationAddress], [CompanyLocationLatitude], [CompanyLocationLongitude], [CreatedAt], [UpdatedAt])
+VALUES (@p41, @p42, @p43, @p44, @p45, @p46, @p47);
+2026-05-10 18:31:07.812 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[System.Object, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-10 18:31:07.813 +01:00 [INF] Executed action EntrepreneurController.RegisterMultiple (EquityYouthApp) in 544.0878ms
+2026-05-10 18:31:07.813 +01:00 [INF] Executed endpoint 'EntrepreneurController.RegisterMultiple (EquityYouthApp)'
+2026-05-10 18:31:07.813 +01:00 [INF] HTTP POST /api/entrepreneurs responded 200 in 548.7318 ms
+2026-05-10 18:31:07.814 +01:00 [INF] Request finished HTTP/1.1 POST http://localhost:8586/api/entrepreneurs - 200 null application/json; charset=utf-8 549.4422ms
+2026-05-10 18:34:33.134 +01:00 [INF] Request starting HTTP/1.1 POST http://localhost:8586/api/authentication/login - application/json 71
+2026-05-10 18:34:33.135 +01:00 [INF] CORS policy execution successful.
+2026-05-10 18:34:33.135 +01:00 [INF] Executing endpoint 'AuthenticationController.Login (EquityYouthApp)'
+2026-05-10 18:34:33.140 +01:00 [INF] Route matched with {action = "Login", controller = "Authentication"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(LoginDto) on controller AuthenticationController (EquityYouthApp).
+2026-05-10 18:34:33.171 +01:00 [INF] Executed DbCommand (12ms) [Parameters=[@__clientIp_0='?' (Size = 4000), @__limitTime_1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [IpLoginAttempts] AS [i]
+WHERE [i].[IpAddress] = @__clientIp_0 AND [i].[AttemptAt] > @__limitTime_1
+2026-05-10 18:34:33.209 +01:00 [INF] Executed DbCommand (19ms) [Parameters=[@__form_Email_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [p].[PsiId], [p].[CreatedAt], [p].[Email], [p].[FailedLoginAttempts], [p].[IsPasswordActive], [p].[LockoutEnd], [p].[Password], [p].[PasswordResetToken], [p].[PasswordResetTokenExpireAt], [p].[PsiName], [p].[UpdatedAt]
+FROM [Psis] AS [p]
+WHERE [p].[Email] = @__form_Email_0
+2026-05-10 18:34:33.224 +01:00 [INF] Executed DbCommand (7ms) [Parameters=[@p0='?' (DbType = DateTime2), @p1='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [IpLoginAttempts] ([AttemptAt], [IpAddress])
+OUTPUT INSERTED.[IpLoginAttemptId]
+VALUES (@p0, @p1);
+2026-05-10 18:34:33.233 +01:00 [INF] Executing UnauthorizedObjectResult, writing value of type '<>f__AnonymousType1`1[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-10 18:34:33.233 +01:00 [INF] Executed action AuthenticationController.Login (EquityYouthApp) in 93.5605ms
+2026-05-10 18:34:33.233 +01:00 [INF] Executed endpoint 'AuthenticationController.Login (EquityYouthApp)'
+2026-05-10 18:34:33.233 +01:00 [INF] HTTP POST /api/authentication/login responded 401 in 98.5020 ms
+2026-05-10 18:34:33.234 +01:00 [INF] Request finished HTTP/1.1 POST http://localhost:8586/api/authentication/login - 401 null application/json; charset=utf-8 99.8607ms
+2026-05-10 18:35:15.659 +01:00 [INF] Request starting HTTP/1.1 POST http://localhost:8586/api/authentication/login - application/json 74
+2026-05-10 18:35:15.660 +01:00 [INF] CORS policy execution successful.
+2026-05-10 18:35:15.661 +01:00 [INF] Executing endpoint 'AuthenticationController.Login (EquityYouthApp)'
+2026-05-10 18:35:15.661 +01:00 [INF] Route matched with {action = "Login", controller = "Authentication"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(LoginDto) on controller AuthenticationController (EquityYouthApp).
+2026-05-10 18:35:15.667 +01:00 [INF] Executed DbCommand (4ms) [Parameters=[@__clientIp_0='?' (Size = 4000), @__limitTime_1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [IpLoginAttempts] AS [i]
+WHERE [i].[IpAddress] = @__clientIp_0 AND [i].[AttemptAt] > @__limitTime_1
+2026-05-10 18:35:15.671 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[@__form_Email_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [p].[PsiId], [p].[CreatedAt], [p].[Email], [p].[FailedLoginAttempts], [p].[IsPasswordActive], [p].[LockoutEnd], [p].[Password], [p].[PasswordResetToken], [p].[PasswordResetTokenExpireAt], [p].[PsiName], [p].[UpdatedAt]
+FROM [Psis] AS [p]
+WHERE [p].[Email] = @__form_Email_0
+2026-05-10 18:35:15.772 +01:00 [INF] Executed DbCommand (18ms) [Parameters=[@p0='?' (DbType = DateTime2), @p1='?' (Size = 4000), @p2='?' (DbType = DateTime2), @p3='?' (DbType = Int32), @p4='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [LoginHistories] ([CreatedAt], [IpAddress], [LoginAt], [PsiId], [UserAgent])
+OUTPUT INSERTED.[LoginHistoryId]
+VALUES (@p0, @p1, @p2, @p3, @p4);
+2026-05-10 18:35:15.783 +01:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType4`2[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-10 18:35:15.784 +01:00 [INF] Executed action AuthenticationController.Login (EquityYouthApp) in 122.8341ms
+2026-05-10 18:35:15.784 +01:00 [INF] Executed endpoint 'AuthenticationController.Login (EquityYouthApp)'
+2026-05-10 18:35:15.784 +01:00 [INF] HTTP POST /api/authentication/login responded 200 in 123.2590 ms
+2026-05-10 18:35:15.784 +01:00 [INF] Request finished HTTP/1.1 POST http://localhost:8586/api/authentication/login - 200 null application/json; charset=utf-8 125.004ms
+2026-05-10 18:43:30.775 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/v1/swagger.json - null null
+2026-05-10 18:43:30.843 +01:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 66.7045 ms
+2026-05-10 18:43:30.844 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 68.312ms
+2026-05-10 18:43:30.872 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/favicon.ico - null null
+2026-05-10 18:43:30.873 +01:00 [INF] HTTP GET /favicon.ico responded 404 in 0.6083 ms
+2026-05-10 18:43:30.873 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/favicon.ico - 404 0 null 0.949ms
+2026-05-10 18:43:30.873 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:8586/favicon.ico, Response status code: 404
+2026-05-10 19:14:25.754 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/index.html - null null
+2026-05-10 19:14:25.800 +01:00 [INF] HTTP GET /swagger/index.html responded 200 in 44.3047 ms
+2026-05-10 19:14:25.800 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/index.html - 200 null text/html;charset=utf-8 45.9786ms
+2026-05-10 19:14:25.814 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/index.js - null null
+2026-05-10 19:14:25.815 +01:00 [INF] HTTP GET /swagger/index.js responded 200 in 0.5519 ms
+2026-05-10 19:14:25.815 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/index.js - 200 null application/javascript;charset=utf-8 0.7354ms
+2026-05-10 19:14:25.855 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/v1/swagger.json - null null
+2026-05-10 19:14:25.870 +01:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 15.1500 ms
+2026-05-10 19:14:25.870 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 15.3619ms
+2026-05-10 19:14:29.966 +01:00 [INF] Application is shutting down...
+2026-05-10 19:14:39.213 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLatitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 19:14:39.228 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLongitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 19:14:39.228 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLatitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 19:14:39.228 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLongitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 19:14:39.444 +01:00 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-10 19:14:39.449 +01:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-10 19:14:39.464 +01:00 [INF] Executed DbCommand (14ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2026-05-10 19:14:39.486 +01:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2026-05-10 19:14:39.495 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-10 19:14:39.497 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-10 19:14:39.509 +01:00 [INF] Executed DbCommand (11ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-05-10 19:14:39.514 +01:00 [INF] No migrations were applied. The database is already up to date.
+2026-05-10 19:14:39.520 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_releaseapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session';
+SELECT @result
+2026-05-10 19:14:39.526 +01:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+                INSERT INTO BusinessSectors (SectorId, SectorName, CreatedAt)
+                VALUES
+                (NEWID(), 'Agriculture, sylviculture et pêche', GETUTCDATE()),
+                (NEWID(), 'Activités extractives', GETUTCDATE()),
+                (NEWID(), 'Activités de fabrication', GETUTCDATE()),
+                (NEWID(), 'Activités des organisations et organismes extra-territoriaux', GETUTCDATE()),
+                (NEWID(), 'Production et distribution d’électricité, de gaz, de vapeur et climatisation', GETUTCDATE()),
+                (NEWID(), 'Distribution d’eau; réseau d’assainissement; gestion des déchets et activités de remise en état', GETUTCDATE()),
+                (NEWID(), 'Construction', GETUTCDATE()),
+                (NEWID(), 'Commerce de gros et de détail, réparations de véhicules automobiles et de motocycles', GETUTCDATE()),
+                (NEWID(), 'Transport et entreposage', GETUTCDATE()),
+                (NEWID(), 'Activités d’hébergement et de restauration', GETUTCDATE()),
+                (NEWID(), 'Information et communication', GETUTCDATE()),
+                (NEWID(), 'Activités financières et d’assurances', GETUTCDATE()),
+                (NEWID(), 'Activités immobilières', GETUTCDATE()),
+                (NEWID(), 'Activités professionnelles, scientifiques et techniques', GETUTCDATE()),
+                (NEWID(), 'Activités de services administratifs et d’appui', GETUTCDATE()),
+                (NEWID(), 'Administration publique et défense; sécurité sociale obligatoire', GETUTCDATE()),
+                (NEWID(), 'Éducation', GETUTCDATE()),
+                (NEWID(), 'Santé et activités d’action sociale', GETUTCDATE()),
+                (NEWID(), 'Arts, spectacles et loisirs', GETUTCDATE()),
+                (NEWID(), 'Autres activités de services', GETUTCDATE()),
+                (NEWID(), 'Activités des ménages privés employant du personnel domestique; activités non différenciées de production de biens et de services des ménages privés pour usage propre', GETUTCDATE()),
+                (NEWID(), 'Activités des organisations et organismes extra-territoriaux', GETUTCDATE());
+2026-05-10 19:14:39.555 +01:00 [INF] User profile is available. Using '/Users/equitybank/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+2026-05-10 19:14:39.572 +01:00 [INF] Now listening on: http://localhost:8586
+2026-05-10 19:14:39.573 +01:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-10 19:14:39.573 +01:00 [INF] Hosting environment: Development
+2026-05-10 19:14:39.573 +01:00 [INF] Content root path: /Users/equitybank/Documents/Projet/Youth/YoungFormService
+2026-05-10 19:14:42.565 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/index.html - null null
+2026-05-10 19:14:42.615 +01:00 [INF] HTTP GET /swagger/index.html responded 200 in 39.6693 ms
+2026-05-10 19:14:42.618 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/index.html - 200 null text/html;charset=utf-8 53.4842ms
+2026-05-10 19:14:42.622 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/index.js - null null
+2026-05-10 19:14:42.623 +01:00 [INF] HTTP GET /swagger/index.js responded 200 in 0.7198 ms
+2026-05-10 19:14:42.623 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/index.js - 200 null application/javascript;charset=utf-8 1.1177ms
+2026-05-10 19:14:42.648 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/v1/swagger.json - null null
+2026-05-10 19:14:42.700 +01:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 51.1868 ms
+2026-05-10 19:14:42.700 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 51.4557ms
+2026-05-10 21:06:09.363 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLatitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 21:06:09.379 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLongitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 21:06:09.379 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLatitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 21:06:09.380 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLongitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 21:06:39.101 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLatitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 21:06:39.117 +01:00 [WRN] No store type was specified for the decimal property 'CompanyLocationLongitude' on entity type 'CompanyLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 21:06:39.117 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLatitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 21:06:39.117 +01:00 [WRN] No store type was specified for the decimal property 'EntrepreneurLocationLongitude' on entity type 'EntrepreneurLocation'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-10 21:06:39.407 +01:00 [INF] Executed DbCommand (15ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-10 21:06:39.411 +01:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-10 21:06:39.433 +01:00 [INF] Executed DbCommand (20ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2026-05-10 21:06:39.455 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2026-05-10 21:06:39.463 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-10 21:06:39.464 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-10 21:06:39.490 +01:00 [INF] Executed DbCommand (24ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-05-10 21:06:39.495 +01:00 [INF] No migrations were applied. The database is already up to date.
+2026-05-10 21:06:39.501 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_releaseapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session';
+SELECT @result
+2026-05-10 21:06:39.528 +01:00 [INF] Executed DbCommand (25ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+                INSERT INTO BusinessSectors (SectorId, SectorName, CreatedAt)
+                VALUES
+                (NEWID(), 'Agriculture, sylviculture et pêche', GETUTCDATE()),
+                (NEWID(), 'Activités extractives', GETUTCDATE()),
+                (NEWID(), 'Activités de fabrication', GETUTCDATE()),
+                (NEWID(), 'Activités des organisations et organismes extra-territoriaux', GETUTCDATE()),
+                (NEWID(), 'Production et distribution d’électricité, de gaz, de vapeur et climatisation', GETUTCDATE()),
+                (NEWID(), 'Distribution d’eau; réseau d’assainissement; gestion des déchets et activités de remise en état', GETUTCDATE()),
+                (NEWID(), 'Construction', GETUTCDATE()),
+                (NEWID(), 'Commerce de gros et de détail, réparations de véhicules automobiles et de motocycles', GETUTCDATE()),
+                (NEWID(), 'Transport et entreposage', GETUTCDATE()),
+                (NEWID(), 'Activités d’hébergement et de restauration', GETUTCDATE()),
+                (NEWID(), 'Information et communication', GETUTCDATE()),
+                (NEWID(), 'Activités financières et d’assurances', GETUTCDATE()),
+                (NEWID(), 'Activités immobilières', GETUTCDATE()),
+                (NEWID(), 'Activités professionnelles, scientifiques et techniques', GETUTCDATE()),
+                (NEWID(), 'Activités de services administratifs et d’appui', GETUTCDATE()),
+                (NEWID(), 'Administration publique et défense; sécurité sociale obligatoire', GETUTCDATE()),
+                (NEWID(), 'Éducation', GETUTCDATE()),
+                (NEWID(), 'Santé et activités d’action sociale', GETUTCDATE()),
+                (NEWID(), 'Arts, spectacles et loisirs', GETUTCDATE()),
+                (NEWID(), 'Autres activités de services', GETUTCDATE()),
+                (NEWID(), 'Activités des ménages privés employant du personnel domestique; activités non différenciées de production de biens et de services des ménages privés pour usage propre', GETUTCDATE()),
+                (NEWID(), 'Activités des organisations et organismes extra-territoriaux', GETUTCDATE());
+2026-05-10 21:06:39.564 +01:00 [INF] User profile is available. Using '/Users/equitybank/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+2026-05-10 21:06:39.584 +01:00 [INF] Now listening on: http://localhost:8586
+2026-05-10 21:06:39.585 +01:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-10 21:06:39.585 +01:00 [INF] Hosting environment: Development
+2026-05-10 21:06:39.585 +01:00 [INF] Content root path: /Users/equitybank/Documents/Projet/Youth/YoungFormService
+2026-05-10 21:06:45.444 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/index.html - null null
+2026-05-10 21:06:45.498 +01:00 [INF] HTTP GET /swagger/index.html responded 200 in 42.7395 ms
+2026-05-10 21:06:45.501 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/index.html - 200 null text/html;charset=utf-8 57.3136ms
+2026-05-10 21:06:45.503 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/index.js - null null
+2026-05-10 21:06:45.505 +01:00 [INF] HTTP GET /swagger/index.js responded 200 in 1.5223 ms
+2026-05-10 21:06:45.506 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/index.js - 200 null application/javascript;charset=utf-8 2.0308ms
+2026-05-10 21:06:45.532 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:8586/swagger/v1/swagger.json - null null
+2026-05-10 21:06:45.585 +01:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 52.3210 ms
+2026-05-10 21:06:45.585 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:8586/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 52.6058ms
+2026-05-10 22:40:05.385 +01:00 [INF] Application is shutting down...

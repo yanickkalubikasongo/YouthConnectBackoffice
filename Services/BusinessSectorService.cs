@@ -15,6 +15,8 @@ namespace EquityYouthApp.Services
         // Cette méthode exécute le script d'insertion
         public async Task ExecuteBusinessSectorsInsertionAsync()
         {
+            if (await _context.BusinessSectors.AnyAsync())
+                return; // Déjà inséré, on sort
             var sql = @"
                 INSERT INTO BusinessSectors (SectorId, SectorName, CreatedAt)
                 VALUES
