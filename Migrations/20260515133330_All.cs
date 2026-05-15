@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace EquityYouthApp.Migrations
 {
     /// <inheritdoc />
-    public partial class AddUniqueConstraintToEmail : Migration
+    public partial class All : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -333,7 +333,7 @@ namespace EquityYouthApp.Migrations
                     NationalityId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     EducationId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     MaritalStatusId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    PsiId = table.Column<int>(type: "int", nullable: false),
+                    PsiId = table.Column<int>(type: "int", nullable: true),
                     EmploymentStatusId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     SpouseId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -376,8 +376,7 @@ namespace EquityYouthApp.Migrations
                         name: "FK_Entrepreneurs_Psis_PsiId",
                         column: x => x.PsiId,
                         principalTable: "Psis",
-                        principalColumn: "PsiId",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "PsiId");
                     table.ForeignKey(
                         name: "FK_Entrepreneurs_Spouses_SpouseId",
                         column: x => x.SpouseId,
@@ -514,8 +513,8 @@ namespace EquityYouthApp.Migrations
                 columns: table => new
                 {
                     EntrepreneurLocationId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    EntrepreneurLocationLatitude = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    EntrepreneurLocationLongitude = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    EntrepreneurLocationLatitude = table.Column<decimal>(type: "decimal(9,6)", precision: 9, scale: 6, nullable: false),
+                    EntrepreneurLocationLongitude = table.Column<decimal>(type: "decimal(9,6)", precision: 9, scale: 6, nullable: false),
                     EntrepreneurLocationAddress = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false),
                     EntrepreneurId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -618,8 +617,8 @@ namespace EquityYouthApp.Migrations
                 columns: table => new
                 {
                     CompanyLocationId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    CompanyLocationLatitude = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    CompanyLocationLongitude = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    CompanyLocationLatitude = table.Column<decimal>(type: "decimal(9,6)", precision: 9, scale: 6, nullable: false),
+                    CompanyLocationLongitude = table.Column<decimal>(type: "decimal(9,6)", precision: 9, scale: 6, nullable: false),
                     CompanyLocationAddress = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false),
                     CompanyId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -1084,6 +1083,81 @@ namespace EquityYouthApp.Migrations
                     { new Guid("6fc93195-aa23-4e12-9dde-6a532008332d"), new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), null, "Completed" },
                     { new Guid("7f8c1de3-396d-4774-a408-342ac008bb04"), new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), null, "In Progress" },
                     { new Guid("7f8f81d7-6530-48be-a6ab-6151d23f54e0"), new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), null, "Initiated" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Cities",
+                columns: new[] { "CityId", "CityName", "CreatedAt", "ProvinceId", "UpdatedAt" },
+                values: new object[,]
+                {
+                    { new Guid("b1b2c3d4-0001-4f5e-8a1b-111111111111"), "Buta", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0001-4f5e-8a1b-111111111111"), null },
+                    { new Guid("b1b2c3d4-0002-4f5e-8a1b-111111111112"), "Aketi", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0001-4f5e-8a1b-111111111111"), null },
+                    { new Guid("b1b2c3d4-0003-4f5e-8a1b-222222222223"), "Mbandaka", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0002-4f5e-8a1b-222222222222"), null },
+                    { new Guid("b1b2c3d4-0004-4f5e-8a1b-222222222224"), "Gemena", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0002-4f5e-8a1b-222222222222"), null },
+                    { new Guid("b1b2c3d4-0005-4f5e-8a1b-222222222225"), "Bosobolo", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0002-4f5e-8a1b-222222222222"), null },
+                    { new Guid("b1b2c3d4-0006-4f5e-8a1b-333333333335"), "Lubumbashi", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0003-4f5e-8a1b-333333333333"), null },
+                    { new Guid("b1b2c3d4-0007-4f5e-8a1b-333333333336"), "Likasi", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0003-4f5e-8a1b-333333333333"), null },
+                    { new Guid("b1b2c3d4-0008-4f5e-8a1b-333333333337"), "Kolwezi", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0003-4f5e-8a1b-333333333333"), null },
+                    { new Guid("b1b2c3d4-0009-4f5e-8a1b-333333333338"), "Kasumbalesa", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0003-4f5e-8a1b-333333333333"), null },
+                    { new Guid("b1b2c3d4-0010-4f5e-8a1b-444444444447"), "Kamina", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0004-4f5e-8a1b-444444444444"), null },
+                    { new Guid("b1b2c3d4-0011-4f5e-8a1b-444444444448"), "Malemba-Nkulu", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0004-4f5e-8a1b-444444444444"), null },
+                    { new Guid("b1b2c3d4-0012-4f5e-8a1b-555555555559"), "Isiro", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0005-4f5e-8a1b-555555555555"), null },
+                    { new Guid("b1b2c3d4-0013-4f5e-8a1b-555555555560"), "Wamba", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0005-4f5e-8a1b-555555555555"), null },
+                    { new Guid("b1b2c3d4-0014-4f5e-8a1b-666666666667"), "Bunia", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0006-4f5e-8a1b-666666666666"), null },
+                    { new Guid("b1b2c3d4-0015-4f5e-8a1b-666666666668"), "Aru", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0006-4f5e-8a1b-666666666666"), null },
+                    { new Guid("b1b2c3d4-0016-4f5e-8a1b-666666666669"), "Mahagi", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0006-4f5e-8a1b-666666666666"), null },
+                    { new Guid("b1b2c3d4-0017-4f5e-8a1b-777777777718"), "Tshikapa", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0007-4f5e-8a1b-777777777777"), null },
+                    { new Guid("b1b2c3d4-0018-4f5e-8a1b-777777777719"), "Ilebo", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0007-4f5e-8a1b-777777777777"), null },
+                    { new Guid("b1b2c3d4-0019-4f5e-8a1b-888888888819"), "Kananga", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0008-4f5e-8a1b-888888888888"), null },
+                    { new Guid("b1b2c3d4-0020-4f5e-8a1b-888888888820"), "Luebo", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0008-4f5e-8a1b-888888888888"), null },
+                    { new Guid("b1b2c3d4-0021-4f5e-8a1b-999999999920"), "Mbuji-Mayi", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0009-4f5e-8a1b-999999999999"), null },
+                    { new Guid("b1b2c3d4-0022-4f5e-8a1b-999999999921"), "Mwene-Ditu", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0009-4f5e-8a1b-999999999999"), null },
+                    { new Guid("b1b2c3d4-0023-4f5e-8a1b-101010101011"), "Kinshasa", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0010-4f5e-8a1b-101010101010"), null },
+                    { new Guid("b1b2c3d4-0024-4f5e-8a1b-111111111112"), "Matadi", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0011-4f5e-8a1b-111111111110"), null },
+                    { new Guid("b1b2c3d4-0025-4f5e-8a1b-111111111113"), "Boma", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0011-4f5e-8a1b-111111111110"), null },
+                    { new Guid("b1b2c3d4-0026-4f5e-8a1b-111111111114"), "Moanda", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0011-4f5e-8a1b-111111111110"), null },
+                    { new Guid("b1b2c3d4-0027-4f5e-8a1b-121212121213"), "Kenge", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0012-4f5e-8a1b-121212121212"), null },
+                    { new Guid("b1b2c3d4-0028-4f5e-8a1b-121212121214"), "Popokabaka", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0012-4f5e-8a1b-121212121212"), null },
+                    { new Guid("b1b2c3d4-0029-4f5e-8a1b-131313131314"), "Bandundu", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0013-4f5e-8a1b-131313131313"), null },
+                    { new Guid("b1b2c3d4-0030-4f5e-8a1b-131313131315"), "Kikwit", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0013-4f5e-8a1b-131313131313"), null },
+                    { new Guid("b1b2c3d4-0031-4f5e-8a1b-131313131316"), "Idiofa", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0013-4f5e-8a1b-131313131313"), null },
+                    { new Guid("b1b2c3d4-0032-4f5e-8a1b-141414141415"), "Kabinda", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0014-4f5e-8a1b-141414141414"), null },
+                    { new Guid("b1b2c3d4-0033-4f5e-8a1b-141414141416"), "Kamiji", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0014-4f5e-8a1b-141414141414"), null },
+                    { new Guid("b1b2c3d4-0034-4f5e-8a1b-151515151517"), "Kolwezi", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0015-4f5e-8a1b-151515151515"), null },
+                    { new Guid("b1b2c3d4-0035-4f5e-8a1b-151515151518"), "Likasi", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0015-4f5e-8a1b-151515151515"), null },
+                    { new Guid("b1b2c3d4-0036-4f5e-8a1b-161616161617"), "Inongo", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0016-4f5e-8a1b-161616161616"), null },
+                    { new Guid("b1b2c3d4-0037-4f5e-8a1b-161616161618"), "Kutu", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0016-4f5e-8a1b-161616161616"), null },
+                    { new Guid("b1b2c3d4-0038-4f5e-8a1b-171717171719"), "Kindu", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0017-4f5e-8a1b-171717171717"), null },
+                    { new Guid("b1b2c3d4-0039-4f5e-8a1b-171717171720"), "Pangi", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0017-4f5e-8a1b-171717171717"), null },
+                    { new Guid("b1b2c3d4-0040-4f5e-8a1b-181818181821"), "Lisala", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0018-4f5e-8a1b-181818181818"), null },
+                    { new Guid("b1b2c3d4-0041-4f5e-8a1b-181818181822"), "Bumba", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0018-4f5e-8a1b-181818181818"), null },
+                    { new Guid("b1b2c3d4-0042-4f5e-8a1b-191919191923"), "Goma", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0019-4f5e-8a1b-191919191919"), null },
+                    { new Guid("b1b2c3d4-0043-4f5e-8a1b-191919191924"), "Beni", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0019-4f5e-8a1b-191919191919"), null },
+                    { new Guid("b1b2c3d4-0044-4f5e-8a1b-191919191925"), "Butembo", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0019-4f5e-8a1b-191919191919"), null },
+                    { new Guid("b1b2c3d4-0045-4f5e-8a1b-191919191926"), "Masisi", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0019-4f5e-8a1b-191919191919"), null },
+                    { new Guid("b1b2c3d4-0046-4f5e-8a1b-202020202021"), "Gbadolite", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0020-4f5e-8a1b-202020202020"), null },
+                    { new Guid("b1b2c3d4-0047-4f5e-8a1b-202020202022"), "Bosobolo", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0020-4f5e-8a1b-202020202020"), null },
+                    { new Guid("b1b2c3d4-0047-4f5e-8a1b-202020202027"), "Kalemie", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0024-4f5e-8a1b-242424242424"), null },
+                    { new Guid("b1b2c3d4-0048-4f5e-8a1b-202020202028"), "Kongolo", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0024-4f5e-8a1b-242424242424"), null },
+                    { new Guid("b1b2c3d4-0048-4f5e-8a1b-212121212123"), "Lusambo", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0021-4f5e-8a1b-212121212121"), null },
+                    { new Guid("b1b2c3d4-0049-4f5e-8a1b-202020202029"), "Manono", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0024-4f5e-8a1b-242424242424"), null },
+                    { new Guid("b1b2c3d4-0049-4f5e-8a1b-212121212124"), "Kole", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0021-4f5e-8a1b-212121212121"), null },
+                    { new Guid("b1b2c3d4-0050-4f5e-8a1b-202020202030"), "Nyunzu", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0024-4f5e-8a1b-242424242424"), null },
+                    { new Guid("b1b2c3d4-0050-4f5e-8a1b-222222222225"), "Bukavu", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0022-4f5e-8a1b-222222222222"), null },
+                    { new Guid("b1b2c3d4-0051-4f5e-8a1b-222222222226"), "Uvira", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0022-4f5e-8a1b-222222222222"), null },
+                    { new Guid("b1b2c3d4-0052-4f5e-8a1b-222222222227"), "Baraka", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0022-4f5e-8a1b-222222222222"), null },
+                    { new Guid("b1b2c3d4-0053-4f5e-8a1b-222222222228"), "Fizi", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0022-4f5e-8a1b-222222222222"), null },
+                    { new Guid("b1b2c3d4-0054-4f5e-8a1b-232323232324"), "Gemena", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0023-4f5e-8a1b-232323232323"), null },
+                    { new Guid("b1b2c3d4-0055-4f5e-8a1b-232323232325"), "Libenge", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0023-4f5e-8a1b-232323232323"), null },
+                    { new Guid("b1b2c3d4-0056-4f5e-8a1b-232323232326"), "Zongo", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0023-4f5e-8a1b-232323232323"), null },
+                    { new Guid("b1b2c3d4-0057-4f5e-8a1b-262626262627"), "Kisangani", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0025-4f5e-8a1b-252525252525"), null },
+                    { new Guid("b1b2c3d4-0058-4f5e-8a1b-262626262628"), "Ubundu", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0025-4f5e-8a1b-252525252525"), null },
+                    { new Guid("b1b2c3d4-0059-4f5e-8a1b-262626262629"), "Isangi", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0025-4f5e-8a1b-252525252525"), null },
+                    { new Guid("b1b2c3d4-0060-4f5e-8a1b-262626262630"), "Banalia", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0025-4f5e-8a1b-252525252525"), null },
+                    { new Guid("b1b2c3d4-0061-4f5e-8a1b-262626262631"), "Boende", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0026-4f5e-8a1b-262626262626"), null },
+                    { new Guid("b1b2c3d4-0062-4f5e-8a1b-262626262632"), "Bokungu", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0026-4f5e-8a1b-262626262626"), null },
+                    { new Guid("b1b2c3d4-0063-4f5e-8a1b-262626262633"), "Djolu", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0026-4f5e-8a1b-262626262626"), null },
+                    { new Guid("b1b2c3d4-0064-4f5e-8a1b-262626262634"), "Ikela", new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc), new Guid("a1b2c3d4-0026-4f5e-8a1b-262626262626"), null }
                 });
 
             migrationBuilder.CreateIndex(

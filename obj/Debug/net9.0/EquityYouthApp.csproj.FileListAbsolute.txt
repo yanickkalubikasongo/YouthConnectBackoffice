@@ -482,7 +482,6 @@
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/EquityYouthApp.pdb
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/Azure.Core.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/Azure.Identity.dll
-/Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/BouncyCastle.Cryptography.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/ClosedXML.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/ClosedXML.Parser.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/DocumentFormat.OpenXml.dll
@@ -505,7 +504,6 @@
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/itext.styledxmlparser.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/itext.svg.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/itext.commons.dll
-/Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/MailKit.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/Microsoft.AspNetCore.OpenApi.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/Microsoft.Bcl.AsyncInterfaces.dll
@@ -547,7 +545,6 @@
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/Microsoft.OpenApi.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/Microsoft.SqlServer.Server.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/Microsoft.Win32.SystemEvents.dll
-/Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/MimeKit.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/Mono.TextTemplating.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/Newtonsoft.Json.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/RBush.dll
@@ -697,3 +694,4 @@
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/publish/EquityYouthApp.deps.json
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/publish/EquityYouthApp.runtimeconfig.json
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/bin/Debug/net9.0/publish/EquityYouthApp.staticwebassets.endpoints.json
+/Users/equitybank/Documents/Projet/Youth/YoungFormService/obj/Debug/net9.0/EquityYouthApp.sourcelink.json

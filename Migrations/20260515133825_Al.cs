@@ -5,7 +5,7 @@
 namespace EquityYouthApp.Migrations
 {
     /// <inheritdoc />
-    public partial class NomDeLaMig : Migration
+    public partial class Al : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

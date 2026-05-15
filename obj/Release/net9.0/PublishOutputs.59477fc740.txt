@@ -6,7 +6,6 @@
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/publish/EquityYouthApp.pdb
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/publish/Azure.Core.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/publish/Azure.Identity.dll
-/Users/equitybank/Documents/Projet/Youth/YoungFormService/publish/BouncyCastle.Cryptography.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/publish/ClosedXML.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/publish/ClosedXML.Parser.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/publish/DocumentFormat.OpenXml.dll
@@ -28,7 +27,6 @@
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/publish/itext.styledxmlparser.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/publish/itext.svg.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/publish/itext.commons.dll
-/Users/equitybank/Documents/Projet/Youth/YoungFormService/publish/MailKit.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/publish/Microsoft.AspNetCore.Authentication.JwtBearer.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/publish/Microsoft.AspNetCore.OpenApi.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/publish/Microsoft.Bcl.AsyncInterfaces.dll
@@ -62,7 +60,6 @@
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/publish/Microsoft.OpenApi.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/publish/Microsoft.SqlServer.Server.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/publish/Microsoft.Win32.SystemEvents.dll
-/Users/equitybank/Documents/Projet/Youth/YoungFormService/publish/MimeKit.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/publish/Newtonsoft.Json.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/publish/RBush.dll
 /Users/equitybank/Documents/Projet/Youth/YoungFormService/publish/Serilog.dll

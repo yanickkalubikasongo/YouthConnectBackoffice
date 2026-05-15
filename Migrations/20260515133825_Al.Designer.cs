@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace EquityYouthApp.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260513132555_NomDeLaMigra")]
-    partial class NomDeLaMigra
+    [Migration("20260515133825_Al")]
+    partial class Al
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -97,6 +97,484 @@ namespace EquityYouthApp.Migrations
                         .IsUnique();
 
                     b.ToTable("Cities");
+
+                    b.HasData(
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0001-4f5e-8a1b-111111111111"),
+                            CityName = "Buta",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0001-4f5e-8a1b-111111111111")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0002-4f5e-8a1b-111111111112"),
+                            CityName = "Aketi",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0001-4f5e-8a1b-111111111111")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0003-4f5e-8a1b-222222222223"),
+                            CityName = "Mbandaka",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0002-4f5e-8a1b-222222222222")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0004-4f5e-8a1b-222222222224"),
+                            CityName = "Gemena",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0002-4f5e-8a1b-222222222222")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0005-4f5e-8a1b-222222222225"),
+                            CityName = "Bosobolo",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0002-4f5e-8a1b-222222222222")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0006-4f5e-8a1b-333333333335"),
+                            CityName = "Lubumbashi",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0003-4f5e-8a1b-333333333333")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0007-4f5e-8a1b-333333333336"),
+                            CityName = "Likasi",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0003-4f5e-8a1b-333333333333")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0008-4f5e-8a1b-333333333337"),
+                            CityName = "Kolwezi",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0003-4f5e-8a1b-333333333333")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0009-4f5e-8a1b-333333333338"),
+                            CityName = "Kasumbalesa",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0003-4f5e-8a1b-333333333333")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0010-4f5e-8a1b-444444444447"),
+                            CityName = "Kamina",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0004-4f5e-8a1b-444444444444")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0011-4f5e-8a1b-444444444448"),
+                            CityName = "Malemba-Nkulu",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0004-4f5e-8a1b-444444444444")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0012-4f5e-8a1b-555555555559"),
+                            CityName = "Isiro",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0005-4f5e-8a1b-555555555555")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0013-4f5e-8a1b-555555555560"),
+                            CityName = "Wamba",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0005-4f5e-8a1b-555555555555")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0014-4f5e-8a1b-666666666667"),
+                            CityName = "Bunia",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0006-4f5e-8a1b-666666666666")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0015-4f5e-8a1b-666666666668"),
+                            CityName = "Aru",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0006-4f5e-8a1b-666666666666")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0016-4f5e-8a1b-666666666669"),
+                            CityName = "Mahagi",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0006-4f5e-8a1b-666666666666")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0017-4f5e-8a1b-777777777718"),
+                            CityName = "Tshikapa",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0007-4f5e-8a1b-777777777777")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0018-4f5e-8a1b-777777777719"),
+                            CityName = "Ilebo",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0007-4f5e-8a1b-777777777777")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0019-4f5e-8a1b-888888888819"),
+                            CityName = "Kananga",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0008-4f5e-8a1b-888888888888")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0020-4f5e-8a1b-888888888820"),
+                            CityName = "Luebo",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0008-4f5e-8a1b-888888888888")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0021-4f5e-8a1b-999999999920"),
+                            CityName = "Mbuji-Mayi",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0009-4f5e-8a1b-999999999999")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0022-4f5e-8a1b-999999999921"),
+                            CityName = "Mwene-Ditu",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0009-4f5e-8a1b-999999999999")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0023-4f5e-8a1b-101010101011"),
+                            CityName = "Kinshasa",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0010-4f5e-8a1b-101010101010")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0024-4f5e-8a1b-111111111112"),
+                            CityName = "Matadi",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0011-4f5e-8a1b-111111111110")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0025-4f5e-8a1b-111111111113"),
+                            CityName = "Boma",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0011-4f5e-8a1b-111111111110")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0026-4f5e-8a1b-111111111114"),
+                            CityName = "Moanda",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0011-4f5e-8a1b-111111111110")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0027-4f5e-8a1b-121212121213"),
+                            CityName = "Kenge",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0012-4f5e-8a1b-121212121212")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0028-4f5e-8a1b-121212121214"),
+                            CityName = "Popokabaka",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0012-4f5e-8a1b-121212121212")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0029-4f5e-8a1b-131313131314"),
+                            CityName = "Bandundu",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0013-4f5e-8a1b-131313131313")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0030-4f5e-8a1b-131313131315"),
+                            CityName = "Kikwit",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0013-4f5e-8a1b-131313131313")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0031-4f5e-8a1b-131313131316"),
+                            CityName = "Idiofa",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0013-4f5e-8a1b-131313131313")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0032-4f5e-8a1b-141414141415"),
+                            CityName = "Kabinda",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0014-4f5e-8a1b-141414141414")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0033-4f5e-8a1b-141414141416"),
+                            CityName = "Kamiji",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0014-4f5e-8a1b-141414141414")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0034-4f5e-8a1b-151515151517"),
+                            CityName = "Kolwezi",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0015-4f5e-8a1b-151515151515")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0035-4f5e-8a1b-151515151518"),
+                            CityName = "Likasi",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0015-4f5e-8a1b-151515151515")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0036-4f5e-8a1b-161616161617"),
+                            CityName = "Inongo",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0016-4f5e-8a1b-161616161616")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0037-4f5e-8a1b-161616161618"),
+                            CityName = "Kutu",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0016-4f5e-8a1b-161616161616")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0038-4f5e-8a1b-171717171719"),
+                            CityName = "Kindu",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0017-4f5e-8a1b-171717171717")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0039-4f5e-8a1b-171717171720"),
+                            CityName = "Pangi",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0017-4f5e-8a1b-171717171717")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0040-4f5e-8a1b-181818181821"),
+                            CityName = "Lisala",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0018-4f5e-8a1b-181818181818")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0041-4f5e-8a1b-181818181822"),
+                            CityName = "Bumba",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0018-4f5e-8a1b-181818181818")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0042-4f5e-8a1b-191919191923"),
+                            CityName = "Goma",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0019-4f5e-8a1b-191919191919")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0043-4f5e-8a1b-191919191924"),
+                            CityName = "Beni",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0019-4f5e-8a1b-191919191919")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0044-4f5e-8a1b-191919191925"),
+                            CityName = "Butembo",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0019-4f5e-8a1b-191919191919")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0045-4f5e-8a1b-191919191926"),
+                            CityName = "Masisi",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0019-4f5e-8a1b-191919191919")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0046-4f5e-8a1b-202020202021"),
+                            CityName = "Gbadolite",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0020-4f5e-8a1b-202020202020")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0047-4f5e-8a1b-202020202022"),
+                            CityName = "Bosobolo",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0020-4f5e-8a1b-202020202020")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0048-4f5e-8a1b-212121212123"),
+                            CityName = "Lusambo",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0021-4f5e-8a1b-212121212121")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0049-4f5e-8a1b-212121212124"),
+                            CityName = "Kole",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0021-4f5e-8a1b-212121212121")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0050-4f5e-8a1b-222222222225"),
+                            CityName = "Bukavu",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0022-4f5e-8a1b-222222222222")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0051-4f5e-8a1b-222222222226"),
+                            CityName = "Uvira",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0022-4f5e-8a1b-222222222222")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0052-4f5e-8a1b-222222222227"),
+                            CityName = "Baraka",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0022-4f5e-8a1b-222222222222")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0053-4f5e-8a1b-222222222228"),
+                            CityName = "Fizi",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0022-4f5e-8a1b-222222222222")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0054-4f5e-8a1b-232323232324"),
+                            CityName = "Gemena",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0023-4f5e-8a1b-232323232323")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0055-4f5e-8a1b-232323232325"),
+                            CityName = "Libenge",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0023-4f5e-8a1b-232323232323")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0056-4f5e-8a1b-232323232326"),
+                            CityName = "Zongo",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0023-4f5e-8a1b-232323232323")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0047-4f5e-8a1b-202020202027"),
+                            CityName = "Kalemie",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0024-4f5e-8a1b-242424242424")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0048-4f5e-8a1b-202020202028"),
+                            CityName = "Kongolo",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0024-4f5e-8a1b-242424242424")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0049-4f5e-8a1b-202020202029"),
+                            CityName = "Manono",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0024-4f5e-8a1b-242424242424")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0050-4f5e-8a1b-202020202030"),
+                            CityName = "Nyunzu",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0024-4f5e-8a1b-242424242424")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0057-4f5e-8a1b-262626262627"),
+                            CityName = "Kisangani",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0025-4f5e-8a1b-252525252525")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0058-4f5e-8a1b-262626262628"),
+                            CityName = "Ubundu",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0025-4f5e-8a1b-252525252525")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0059-4f5e-8a1b-262626262629"),
+                            CityName = "Isangi",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0025-4f5e-8a1b-252525252525")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0060-4f5e-8a1b-262626262630"),
+                            CityName = "Banalia",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0025-4f5e-8a1b-252525252525")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0061-4f5e-8a1b-262626262631"),
+                            CityName = "Boende",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0026-4f5e-8a1b-262626262626")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0062-4f5e-8a1b-262626262632"),
+                            CityName = "Bokungu",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0026-4f5e-8a1b-262626262626")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0063-4f5e-8a1b-262626262633"),
+                            CityName = "Djolu",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0026-4f5e-8a1b-262626262626")
+                        },
+                        new
+                        {
+                            CityId = new Guid("b1b2c3d4-0064-4f5e-8a1b-262626262634"),
+                            CityName = "Ikela",
+                            CreatedAt = new DateTime(2026, 4, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ProvinceId = new Guid("a1b2c3d4-0026-4f5e-8a1b-262626262626")
+                        });
                 });
 
             modelBuilder.Entity("EquityYouthApp.Models.Company", b =>
@@ -176,10 +654,12 @@ namespace EquityYouthApp.Migrations
                         .HasColumnType("nvarchar(250)");
 
                     b.Property<decimal>("CompanyLocationLatitude")
-                        .HasColumnType("decimal(18,2)");
+                        .HasPrecision(9, 6)
+                        .HasColumnType("decimal(9,6)");
 
                     b.Property<decimal>("CompanyLocationLongitude")
-                        .HasColumnType("decimal(18,2)");
+                        .HasPrecision(9, 6)
+                        .HasColumnType("decimal(9,6)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -512,10 +992,12 @@ namespace EquityYouthApp.Migrations
                         .HasColumnType("nvarchar(250)");
 
                     b.Property<decimal>("EntrepreneurLocationLatitude")
-                        .HasColumnType("decimal(18,2)");
+                        .HasPrecision(9, 6)
+                        .HasColumnType("decimal(9,6)");
 
                     b.Property<decimal>("EntrepreneurLocationLongitude")
-                        .HasColumnType("decimal(18,2)");
+                        .HasPrecision(9, 6)
+                        .HasColumnType("decimal(9,6)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");

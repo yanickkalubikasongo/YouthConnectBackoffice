@@ -1,12 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "Z/u/ora8Uu0=",
+  "dgSpecHash": "iKvaCvqN2w8=",
   "success": true,
   "projectFilePath": "/Users/equitybank/Documents/Projet/Youth/YoungFormService/EquityYouthApp.csproj",
   "expectedPackageFiles": [
     "/Users/equitybank/.nuget/packages/azure.core/1.38.0/azure.core.1.38.0.nupkg.sha512",
     "/Users/equitybank/.nuget/packages/azure.identity/1.11.4/azure.identity.1.11.4.nupkg.sha512",
-    "/Users/equitybank/.nuget/packages/bouncycastle.cryptography/2.6.2/bouncycastle.cryptography.2.6.2.nupkg.sha512",
     "/Users/equitybank/.nuget/packages/closedxml/0.105.0/closedxml.0.105.0.nupkg.sha512",
     "/Users/equitybank/.nuget/packages/closedxml.parser/2.0.0/closedxml.parser.2.0.0.nupkg.sha512",
     "/Users/equitybank/.nuget/packages/documentformat.openxml/3.1.1/documentformat.openxml.3.1.1.nupkg.sha512",
@@ -21,7 +20,6 @@
     "/Users/equitybank/.nuget/packages/itext/9.5.0/itext.9.5.0.nupkg.sha512",
     "/Users/equitybank/.nuget/packages/itext.commons/9.5.0/itext.commons.9.5.0.nupkg.sha512",
     "/Users/equitybank/.nuget/packages/itext7/9.5.0/itext7.9.5.0.nupkg.sha512",
-    "/Users/equitybank/.nuget/packages/mailkit/4.15.1/mailkit.4.15.1.nupkg.sha512",
     "/Users/equitybank/.nuget/packages/microsoft.aspnetcore.authentication.jwtbearer/9.0.0/microsoft.aspnetcore.authentication.jwtbearer.9.0.0.nupkg.sha512",
     "/Users/equitybank/.nuget/packages/microsoft.aspnetcore.openapi/9.0.0/microsoft.aspnetcore.openapi.9.0.0.nupkg.sha512",
     "/Users/equitybank/.nuget/packages/microsoft.bcl.asyncinterfaces/7.0.0/microsoft.bcl.asyncinterfaces.7.0.0.nupkg.sha512",
@@ -74,7 +72,6 @@
     "/Users/equitybank/.nuget/packages/microsoft.win32.primitives/4.3.0/microsoft.win32.primitives.4.3.0.nupkg.sha512",
     "/Users/equitybank/.nuget/packages/microsoft.win32.registry/4.3.0/microsoft.win32.registry.4.3.0.nupkg.sha512",
     "/Users/equitybank/.nuget/packages/microsoft.win32.systemevents/6.0.0/microsoft.win32.systemevents.6.0.0.nupkg.sha512",
-    "/Users/equitybank/.nuget/packages/mimekit/4.15.1/mimekit.4.15.1.nupkg.sha512",
     "/Users/equitybank/.nuget/packages/mono.texttemplating/3.0.0/mono.texttemplating.3.0.0.nupkg.sha512",
     "/Users/equitybank/.nuget/packages/newtonsoft.json/11.0.1/newtonsoft.json.11.0.1.nupkg.sha512",
     "/Users/equitybank/.nuget/packages/rbush.signed/4.0.0/rbush.signed.4.0.0.nupkg.sha512",
@@ -159,7 +156,7 @@
     "/Users/equitybank/.nuget/packages/system.security.cryptography.cng/5.0.0/system.security.cryptography.cng.5.0.0.nupkg.sha512",
     "/Users/equitybank/.nuget/packages/system.security.cryptography.csp/4.3.0/system.security.cryptography.csp.4.3.0.nupkg.sha512",
     "/Users/equitybank/.nuget/packages/system.security.cryptography.encoding/4.3.0/system.security.cryptography.encoding.4.3.0.nupkg.sha512",
-    "/Users/equitybank/.nuget/packages/system.security.cryptography.pkcs/8.0.1/system.security.cryptography.pkcs.8.0.1.nupkg.sha512",
+    "/Users/equitybank/.nuget/packages/system.security.cryptography.pkcs/6.0.5/system.security.cryptography.pkcs.6.0.5.nupkg.sha512",
     "/Users/equitybank/.nuget/packages/system.security.cryptography.primitives/4.3.0/system.security.cryptography.primitives.4.3.0.nupkg.sha512",
     "/Users/equitybank/.nuget/packages/system.security.cryptography.protecteddata/6.0.0/system.security.cryptography.protecteddata.6.0.0.nupkg.sha512",
     "/Users/equitybank/.nuget/packages/system.security.cryptography.xml/6.0.2/system.security.cryptography.xml.6.0.2.nupkg.sha512",
@@ -181,18 +178,5 @@
     "/Users/equitybank/.nuget/packages/system.xml.readerwriter/4.3.0/system.xml.readerwriter.4.3.0.nupkg.sha512",
     "/Users/equitybank/.nuget/packages/system.xml.xmldocument/4.3.0/system.xml.xmldocument.4.3.0.nupkg.sha512"
   ],
-  "logs": [
-    {
-      "code": "NU1902",
-      "level": "Warning",
-      "message": "Package 'MailKit' 4.15.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-9j88-vvj5-vhgr",
-      "projectPath": "/Users/equitybank/Documents/Projet/Youth/YoungFormService/EquityYouthApp.csproj",
-      "warningLevel": 1,
-      "filePath": "/Users/equitybank/Documents/Projet/Youth/YoungFormService/EquityYouthApp.csproj",
-      "libraryId": "MailKit",
-      "targetGraphs": [
-        "net9.0"
-      ]
-    }
-  ]
+  "logs": []
 }

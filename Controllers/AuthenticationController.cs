@@ -317,7 +317,15 @@ public class AuthenticationController : ControllerBase
             {
                 p.PsiId,
                 p.PsiName,
-                p.Email
+                p.Email,
+                p.CreatedAt,
+                p.LockoutEnd,
+                p.IsPasswordActive,
+                p.LoginHistories,
+                p.UpdatedAt,
+                p.FailedLoginAttempts,
+                p.PasswordResetTokenExpireAt,
+                p.PasswordResetToken
             })
             .ToListAsync();
 
