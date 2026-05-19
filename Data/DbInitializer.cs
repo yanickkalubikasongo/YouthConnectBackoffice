@@ -481,7 +481,6 @@ namespace EquityYouthApp.Data
             );
            
         
-
             modelBuilder.Entity<City>().HasData(
                 // Bas-Uele
                 new City { CityId = Guid.Parse("b1b2c3d4-0001-4f5e-8a1b-111111111111"), CityName = "Buta", ProvinceId = Guid.Parse("a1b2c3d4-0001-4f5e-8a1b-111111111111"), CreatedAt = new DateTime(2026, 4, 16, 09, 30, 0, DateTimeKind.Utc) },
